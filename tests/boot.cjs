@@ -1,0 +1,19 @@
+const { JSDOM } = require("jsdom");
+const dom = new JSDOM("<!doctype html><html><body></body></html>", {
+  url: "http://localhost",
+});
+const { window } = dom;
+Object.assign(globalThis, {
+  window,
+  document: window.document,
+  HTMLElement: window.HTMLElement,
+  Node: window.Node,
+  getComputedStyle: window.getComputedStyle,
+});
+require.extensions[".png"] = (module, path) => {
+  module.exports = {
+    src: "/" + require("node:path").basename(path),
+    width: 1600,
+    height: 900,
+  };
+};

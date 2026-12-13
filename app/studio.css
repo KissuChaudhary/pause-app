@@ -1,0 +1,519 @@
+.section {
+  padding-block: clamp(84px, 10vw, 152px);
+}
+.caption {
+  color: #bc4216;
+  font-size: 14px;
+  font-weight: 660;
+  letter-spacing: -0.2px;
+  margin-bottom: 19px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.section h2,
+.controls h2,
+.end h2 {
+  font-size: clamp(43px, 4.5vw, 78px);
+}
+h2 em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  letter-spacing: -0.038em;
+}
+.studio,
+.customize {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: clamp(35px, 6vw, 110px);
+}
+.studio h2 em {
+  font-size: 0.88em;
+}
+.chapters {
+  margin-top: 39px;
+  min-height: 365px;
+}
+.chapters > div,
+.choice {
+  border-top: 1px solid var(--line);
+}
+.chapters button,
+.choice,
+.segment,
+.swatch,
+.workspace,
+.workspace button,
+.workspace > div div,
+.glass h3,
+.resource,
+.glassAction,
+.sampleProject > div,
+.sampleProject .sampleAction {
+  display: flex;
+  align-items: center;
+}
+.chapters button {
+  width: 100%;
+  text-align: left;
+  gap: 15px;
+  font-size: 19px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+  padding: 21px 0;
+  color: #706d68;
+}
+.chapters button[aria-pressed="true"],
+.chapters button:hover {
+  color: var(--ink);
+}
+.chapters button svg {
+  width: 21px;
+}
+.chapters button svg:last-child {
+  margin-left: auto;
+  width: 17px;
+  transition: transform 0.2s;
+}
+.chapters button[aria-pressed="true"] svg:first-child {
+  color: var(--hot);
+}
+.chapters button[aria-pressed="true"] svg:last-child {
+  transform: rotate(90deg);
+}
+.chapters p,
+.controls p,
+.faq p,
+.compare p,
+.end p {
+  color: var(--soft);
+  font-size: 17px;
+  line-height: 1.58;
+  letter-spacing: -0.23px;
+}
+.chapters p {
+  margin: -8px 0 22px 36px;
+  animation: enter 0.24s ease-out;
+  font-size: 16px;
+}
+.stage,
+.themeScene {
+  position: relative;
+  border-radius: 34px;
+  height: 620px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #924628;
+}
+.stage > img,
+.themeScene > img {
+  object-fit: cover;
+  z-index: -1;
+}
+.interactive {
+  position: absolute;
+  bottom: 24px;
+  color: #fff;
+  font-size: 12px;
+  text-shadow: 0 1px 3px #000;
+}
+.glass {
+  width: min(356px, 92%);
+  border-radius: 26px;
+  color: white;
+  background: linear-gradient(135deg, #211c1aab, #11100fe0);
+  border: 1px solid #ffffff4d;
+  backdrop-filter: blur(30px) saturate(0.85);
+  padding: 21px;
+  box-shadow:
+    0 24px 60px -8px #15070070,
+    inset 0 1px 1px #ffffff20;
+  animation: glassIn 0.33s cubic-bezier(0.2, 0.9, 0.23, 1.08);
+  font-size: 14px;
+}
+@keyframes glassIn {
+  from {
+    transform: translateY(10px) scale(0.965);
+    opacity: 0.25;
+  }
+}
+.glass h3 {
+  font-size: 20px;
+  letter-spacing: -0.65px;
+  font-weight: 580;
+  gap: 10px;
+  margin: 2px 0 19px;
+}
+.glass h3 svg {
+  width: 19px;
+}
+.glass p {
+  margin-bottom: 19px;
+  color: #fffd;
+  line-height: 1.6;
+}
+.workspace,
+.resource,
+.sampleProject {
+  border-radius: 15px;
+  background: #ffffff13;
+  padding: 13px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  gap: 9px;
+  font-weight: 500;
+  font-size: 13px;
+  width: 100%;
+}
+.workspace > div div {
+  gap: 4px;
+  margin-top: 7px;
+}
+.workspace strong {
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+.workspace small {
+  margin-left: 4px;
+  opacity: 0.8;
+}
+.workspace > span {
+  width: 100%;
+  border-top: 1px solid #fff2;
+  padding-top: 7px;
+  font-size: 12px;
+  color: #fffc;
+}
+.workspace button,
+.glassAction,
+.sampleProject .sampleAction {
+  margin-left: auto;
+  justify-content: center;
+  font-size: 12px;
+  letter-spacing: -0.16px;
+  background: #ffb585;
+  color: #291608;
+  font-weight: 650;
+  padding: 7px 12px;
+  gap: 4px;
+  border-radius: 20px;
+}
+.glass button:hover:enabled {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+.glass .appIcon {
+  height: 18px;
+  width: 18px;
+}
+.glassAction {
+  height: 40px;
+  font-size: 14px;
+  width: 100%;
+  margin-top: 19px;
+  border-radius: 12px;
+  gap: 7px;
+}
+.glassAction:disabled {
+  opacity: 0.5;
+}
+.glassAction svg {
+  width: 15px;
+}
+.resource small {
+  margin-left: auto;
+  font-size: 12px;
+  color: #ffcb9e;
+}
+.resource > span:last-child {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid #fffc;
+}
+.resource[aria-pressed="true"] > span:last-child {
+  background: #ffb585;
+  border: none;
+  color: #221b16;
+}
+.lineExample {
+  background: #171717;
+  border-radius: 8px;
+  padding: 18px 10px;
+  font:
+    12px/2 Consolas,
+    monospace;
+  overflow: auto;
+  color: #edd8b6;
+}
+.lineExample mark {
+  background: #612f18;
+  color: #ffd9b6;
+}
+.customize {
+  grid-template-columns: 1.15fr 0.85fr;
+  margin-bottom: clamp(90px, 10vw, 150px);
+}
+.themeScene {
+  height: 490px;
+  background: #8ca96b;
+}
+.controls p {
+  margin: 21px 0 30px;
+}
+.choice {
+  justify-content: space-between;
+  padding: 15px 0;
+  gap: 4px;
+}
+.choice strong {
+  font-weight: 580;
+  letter-spacing: -0.35px;
+  font-size: 15px;
+}
+.segment {
+  border-radius: 24px;
+  background: #efece7;
+  padding: 4px;
+}
+.segment button {
+  padding: 8px 13px;
+  font-weight: 580;
+  font-size: 13px;
+  letter-spacing: -0.15px;
+  border-radius: 20px;
+}
+.segment button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 3px #2415051a;
+}
+.swatch {
+  gap: 14px;
+  padding: 5px;
+}
+.swatch button {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.swatch button[aria-pressed="true"] {
+  outline: 1.5px solid #1d1c1b;
+  outline-offset: 3px;
+}
+.swatch button:hover {
+  transform: scale(1.1);
+}
+.sample {
+  width: min(380px, 80%);
+  transition:
+    color 0.24s,
+    background 0.24s;
+}
+.sample[data-theme="Light"] {
+  background: #fff;
+  color: #1c1a18;
+}
+.sample[data-theme="Black"] {
+  background: black;
+}
+.sample[data-theme="Graphite"] {
+  background: #252525;
+}
+.sample h3 {
+  animation: enter 0.24s ease-out;
+}
+.sample .brand {
+  font-size: 19px;
+  margin-bottom: 24px;
+}
+.sample .brand i {
+  background: currentColor;
+  box-shadow: -0.125em 0.125em var(--choice);
+}
+.sampleProject {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.sampleProject > div {
+  gap: 13px;
+}
+.sampleProject > div + div {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.sampleProject small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  opacity: 0.78;
+}
+.sampleProject strong {
+  font-size: 16px;
+  letter-spacing: -0.4px;
+}
+.sampleProject .sampleAction {
+  background: var(--choice);
+}
+.stackMini {
+  display: flex;
+  align-items: center;
+  padding-left: 9px;
+}
+.stackMini .appIcon {
+  box-sizing: content-box;
+  background-color: #373634;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px #ffffff78;
+  margin-left: -10px;
+  padding: 10px 6px;
+}
+.edgeSample {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  top: 42%;
+  width: 29px;
+  height: 77px;
+  padding: 11px 0;
+  font-size: 14px;
+  color: var(--choice);
+  background: #191715ed;
+  border-radius: 13px 0 0 13px;
+  animation: enter 0.24s;
+}
+.edgeSample.Left {
+  right: auto;
+  left: 0;
+  border-radius: 0 13px 13px 0;
+}
+@media (max-width: 1000px) {
+  .segment button {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .studio,
+  .customize {
+    gap: 30px;
+  }
+  .studio {
+    grid-template-columns: 1fr 1fr;
+  }
+  .customize {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 850px) {
+  .studio,
+  .customize {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+  .chapters {
+    min-height: 0;
+    margin-top: 26px;
+  }
+  .themeScene {
+    grid-row: 2;
+    height: 365px;
+  }
+  .stage {
+    height: 545px;
+  }
+  .themeScene,
+  .stage {
+    border-radius: 24px;
+  }
+  .controls h2 br {
+    display: none;
+  }
+  .controls h2 em:before {
+    content: " ";
+  }
+}
+@media (max-width: 480px) {
+  .caption {
+    margin-bottom: 14px;
+  }
+  .controls p {
+    font-size: 16px;
+  }
+  .chapters button {
+    padding: 17px 0;
+    font-size: 17px;
+  }
+  .chapters p {
+    font-size: 15px;
+  }
+  .sample {
+    padding: 15px;
+  }
+  .sample h3 {
+    animation: enter 0.24s ease-out;
+  }
+  .sample .brand {
+    font-size: 16px;
+  }
+  .sampleProject > div {
+    gap: 7px;
+  }
+  .sampleProject strong {
+    font-size: 14px;
+  }
+  .sampleProject small {
+    font-size: 10px;
+  }
+  .sample h3 {
+    font-size: 17px;
+  }
+  .sampleProject {
+    padding: 10px;
+    font-size: 11px;
+  }
+  .sampleProject .sampleAction,
+  .workspace button {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  .workspace {
+    padding: 11px;
+  }
+  .glass:not(.sample) {
+    padding: 16px;
+  }
+  .segment button {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .stackMini .appIcon:first-child {
+    display: none;
+  }
+  .workspace strong {
+    font-size: 14px;
+  }
+  .choice strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .workspace small,
+  .sampleProject .sampleAction svg {
+    display: none;
+  }
+  .sampleProject .sampleAction {
+    font-size: 10px;
+  }
+  .stackMini {
+    display: none;
+  }
+  .edgeSample {
+    width: 23px;
+  }
+}

@@ -1,0 +1,477 @@
+.demo {
+  width: min(1180px, 92%);
+  margin: auto;
+  position: relative;
+  scroll-margin-top: 4vh;
+}
+.deck {
+  width: min(465px, 95%);
+  background: linear-gradient(120deg, #342820ed, #11100ff5);
+  border: 1px solid #ffffff66;
+  border-radius: 30px;
+  padding: 22px;
+  box-shadow:
+    0 40px 66px -12px #17040199,
+    0 12px 22px #031e1436,
+    inset 0 0 0 1px #081d1740;
+  color: #fff;
+  text-align: left;
+  backdrop-filter: blur(20px);
+}
+.bar,
+.window,
+.context,
+.go,
+.hint,
+.progress,
+.tick,
+.backStep,
+.hint button {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 26px;
+  gap: 9px;
+}
+.deck .brand {
+  font-size: 20px;
+  letter-spacing: -0.84px;
+  gap: 8px;
+}
+.progress {
+  margin-left: auto;
+  font-size: 12px;
+  color: #ccd4c9;
+  gap: 7px;
+}
+.progress i {
+  background: var(--mint);
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  box-shadow: 0 0 8px #85ff9944;
+}
+.restart {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+}
+.scene {
+  animation: enter 0.25s ease-out;
+}
+.scene h2 {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+  font-weight: 590;
+  margin: 18px 0 14px;
+}
+.windows {
+  height: 127px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 88% 20%, #ff9259 0 13px, transparent 14px),
+    url("/waves.svg") bottom center/cover,
+    #493229;
+  overflow: hidden;
+  padding: 0 10px;
+  gap: 6px;
+}
+.window {
+  position: relative;
+  border-radius: 12px;
+  flex-direction: column;
+  height: 94px;
+  justify-content: center;
+  gap: 7px;
+  flex: 1 1 0;
+  max-width: 130px;
+  min-width: 0;
+  background: linear-gradient(145deg, #514b46, #1c1918 80%);
+  border: 1px solid #ffffff47;
+  font-size: 12px;
+  letter-spacing: -0.2px;
+  font-weight: 550;
+  box-shadow: 0 4px 14px #05160c55;
+  transition:
+    transform 0.23s,
+    opacity 0.2s,
+    border-color 0.2s;
+}
+.window[aria-pressed="false"] {
+  opacity: 0.65;
+  background: #221810cc;
+}
+.window[aria-pressed="true"] {
+  border-color: #ffb785aa;
+}
+.window:hover:enabled {
+  transform: translateY(-4px);
+  opacity: 1;
+  border-color: #fff;
+}
+.window:active:enabled {
+  transform: translateY(1px);
+}
+.window > span:nth-child(3) {
+  max-width: 98%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.window:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 1px;
+}
+.tick {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  height: 14px;
+  width: 14px;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+}
+[aria-pressed="true"] .tick {
+  color: #10261a;
+  background: var(--mint);
+  border: 0;
+}
+.dots {
+  position: absolute;
+  left: 7px;
+  top: 9px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #aaa;
+  box-shadow:
+    6px 0 #aaa,
+    12px 0 #aaa;
+}
+.appIcon {
+  width: 29px;
+  height: 29px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  position: relative;
+  vertical-align: middle;
+}
+.window .appIcon {
+  margin-top: 9px;
+}
+.appIcon svg {
+  max-height: 100%;
+  max-width: 100%;
+}
+.app1 {
+  background: conic-gradient(
+    from -55deg,
+    #f25b45 0 32%,
+    #ffc54b 32% 66%,
+    #45bf78 66%
+  );
+  border-radius: 50%;
+}
+.app1 i {
+  width: 52%;
+  height: 52%;
+  background: #3a87e9;
+  border: 1.6px solid white;
+  border-radius: 50%;
+}
+.app3 {
+  color: #72eca2;
+}
+.app4 {
+  color: #ff967e;
+}
+.app5 {
+  color: #c4d7e1;
+}
+.app6 {
+  color: #f8c667;
+}
+.context {
+  height: 45px;
+  margin: 13px 0;
+  gap: 12px;
+  font-size: 14px;
+  background: #ffffff0e;
+  padding: 0 13px;
+  border-radius: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.context span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.context svg {
+  color: var(--mint);
+  flex-shrink: 0;
+}
+label.context span {
+  color: #c8ccc3;
+  font-size: 13px;
+}
+.context input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+}
+.context:focus-within {
+  outline: 1px solid var(--mint);
+}
+.context input:focus {
+  outline: none;
+}
+.go {
+  background: var(--mint);
+  height: 44px;
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 13px;
+  color: #261408;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -0.3px;
+  position: relative;
+}
+.go > svg:nth-child(2) {
+  position: absolute;
+  right: 15px;
+  opacity: 0.65;
+}
+.go:disabled {
+  opacity: 0.55;
+}
+.go:enabled:hover {
+  background: #ffc19b;
+}
+.go:active {
+  transform: scale(0.986);
+}
+.hint,
+.hint button {
+  font-size: 12px;
+  color: #c5cdc5;
+  min-height: 20px;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+.hint {
+  margin-top: 10px;
+}
+.hint button:hover {
+  text-decoration: underline;
+  color: #fff;
+}
+.backStep {
+  background: #efece7;
+  color: #242220;
+  flex: none;
+  border-radius: 25px;
+  padding: 7px 13px;
+  font-size: 12px;
+  gap: 5px;
+}
+@media (max-width: 540px) {
+  .deck {
+    padding: 16px;
+    border-radius: 23px;
+  }
+  .windows {
+    height: 119px;
+    gap: 4px;
+    padding: 0 6px;
+  }
+  .window {
+    font-size: 10px;
+    height: 86px;
+  }
+  .appIcon {
+    width: 24px;
+    height: 24px;
+  }
+  .hint {
+    font-size: 11px;
+  }
+  .scene h2 {
+    font-size: 19px;
+  }
+  .progress {
+    font-size: 11px;
+  }
+  .context {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .windows:has(.window:nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 184px;
+    padding: 6px;
+  }
+  .windows:has(.window:nth-child(7)) {
+    height: 278px;
+  }
+}
+.deck {
+  position: relative;
+}
+.edge {
+  position: absolute;
+  right: -1px;
+  top: 34%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+.grip {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 66px;
+  padding: 10px 0;
+  background: #281a16;
+  border-radius: 13px 0 0 13px;
+  color: var(--mint);
+  box-shadow:
+    0 3px 14px #0004,
+    inset 0 0 0 1px #ffffff38;
+  font-size: 13px;
+  animation: slideIn 0.22s ease-out;
+}
+.grip[aria-expanded="true"],
+.grip:hover {
+  background: #674534;
+}
+.edgeCard {
+  position: absolute;
+  right: 100%;
+  width: min(250px, 67vw);
+  background: #211916fa;
+  box-shadow:
+    0 12px 36px #0008,
+    inset 0 0 0 1px #ffffff42;
+  border-radius: 17px;
+  padding: 15px;
+  animation: slideIn 0.21s cubic-bezier(0.2, 0.8, 0.25, 1.07);
+  font-size: 15px;
+}
+.edgeCard p {
+  font-size: 13px;
+  margin: 5px 0 15px;
+  color: #d0d8d0;
+  overflow-wrap: anywhere;
+}
+.edgeCard div,
+.edgeCard button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.edgeCard .appIcon {
+  width: 18px;
+  height: 18px;
+}
+.edgeCard button {
+  margin-left: auto;
+  padding: 8px 12px;
+  background: var(--mint);
+  font-weight: 650;
+  font-size: 13px;
+  color: #12291b;
+  border-radius: 15px;
+}
+.edgeCard button:hover {
+  background: #ffcfac;
+}
+.windows[data-state="1"] {
+  padding-right: 30px;
+}
+.window,
+.context:not(label) {
+  animation: enter 0.24s cubic-bezier(0.18, 0.8, 0.2, 1);
+}
+.window:nth-child(2) {
+  animation-duration: 0.27s;
+}
+.window:nth-child(3) {
+  animation-duration: 0.3s;
+}
+.window:nth-child(4) {
+  animation-duration: 0.33s;
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+@media (min-width: 541px) {
+  .windows:has(.window:nth-child(5)) .window {
+    font-size: 10px;
+  }
+}
+@media (max-width: 540px) {
+  .edge {
+    top: 29%;
+  }
+  .hint {
+    height: 32px;
+  }
+  .windows:has(.window:nth-child(5)) {
+    height: 119px;
+    gap: 4px;
+  }
+  .windows:has(.window:nth-child(5)) .window {
+    height: 51px;
+    gap: 2px;
+  }
+  .windows:has(.window:nth-child(5)) .appIcon {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+  }
+  .windows:has(.window:nth-child(5)) .dots {
+    display: none;
+  }
+}
+@media (max-width: 369px) {
+  .progress {
+    font-size: 10px;
+    gap: 3px;
+  }
+  .bar {
+    gap: 3px;
+  }
+  .deck .brand {
+    font-size: 17px;
+  }
+  .dots {
+    display: none;
+  }
+  .scene h2 {
+    font-size: 17px;
+  }
+  .backStep {
+    white-space: nowrap;
+  }
+  .edgeCard .appIcon {
+    width: 15px;
+    height: 15px;
+  }
+  .edgeCard button {
+    padding: 7px 9px;
+  }
+}

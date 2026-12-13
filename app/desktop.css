@@ -1,0 +1,431 @@
+.device {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  place-items: center;
+  overflow: hidden;
+  background: #f37348;
+  border: 8px solid #191818;
+  border-radius: 36px;
+  box-shadow:
+    0 0 0 1px #84807a,
+    0 0 0 3px #d2cdca,
+    0 0 0 4px #797773,
+    0 30px 65px -20px #4516064d,
+    0 10px 15px -8px #10040073;
+  min-height: clamp(560px, 49vw, 660px);
+  padding: 44px 0 72px;
+  animation: reveal 0.7s cubic-bezier(0.2, 0.9, 0.22, 1);
+}
+@keyframes reveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(28px);
+  }
+}
+.wallpaper,
+.desktopWindows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wallpaper {
+  z-index: -1;
+  user-select: none;
+}
+.wallpaper img {
+  object-fit: cover;
+}
+.desktopWindows {
+  animation: arrive 0.45s cubic-bezier(0.17, 0.9, 0.19, 1.04);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.9);
+  }
+}
+.pane {
+  position: absolute;
+  background: #fff;
+  color: #222;
+  border: 1px solid #fff5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 18px 46px -5px #48140361,
+    0 3px 7px #0002;
+  text-align: left;
+  font-size: 12px;
+}
+.pane {
+  transition:
+    transform 0.46s cubic-bezier(0.21, 0.86, 0.26, 1),
+    opacity 0.26s;
+}
+.pane[data-away="true"] {
+  transform: translate(76%, -8%) scale(0.16);
+  opacity: 0;
+  transition-timing-function: cubic-bezier(0.63, 0.03, 0.54, 0.96);
+}
+.website[data-away="true"],
+.paper[data-away="true"],
+.design[data-away="true"] {
+  transform: translate(162%, -9%) scale(0.16);
+}
+.pane.design {
+  transition-delay: 45ms;
+}
+[data-interruption="true"] :is(.paper, .portal) {
+  z-index: 1;
+}
+.pane.chat {
+  position: absolute;
+  bottom: 14%;
+  right: 6%;
+  background: #171717e8;
+  backdrop-filter: blur(20px);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #fff4;
+  padding: 13px 18px;
+  z-index: 2;
+}
+.chat div {
+  display: grid;
+  gap: 4px;
+}
+.chat span {
+  color: #ddd;
+}
+.chat .appIcon {
+  color: #7ceb9a;
+}
+@media (max-width: 1080px) {
+  .pane.chat {
+    right: 1%;
+    font-size: 10px;
+    padding: 10px;
+  }
+}
+.chromeBar,
+.taskbar,
+.taskbar aside {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chromeBar {
+  height: 36px;
+  padding: 0 13px;
+  font-size: 11px;
+  white-space: nowrap;
+  letter-spacing: 0.05px;
+}
+.chromeBar > svg {
+  width: 11px;
+}
+.chromeBar > svg:first-of-type {
+  margin-left: auto;
+}
+.pane .chromeBar .appIcon {
+  width: 16px;
+  height: 16px;
+}
+.website,
+.paper {
+  width: 44%;
+  top: 12%;
+  left: 4%;
+  background: #fcf9f4;
+}
+.address {
+  padding: 6px 14px;
+  background: #ebe8e3;
+  color: #504f49;
+  border-radius: 14px;
+  margin: 0 9px 10px;
+  font-size: 11px;
+}
+.valley {
+  position: relative;
+  height: clamp(280px, 25vw, 335px);
+  padding: 24px;
+  color: #143d25;
+}
+.valley img {
+  object-position: 20% bottom;
+}
+.valley strong {
+  position: relative;
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(54px, 6vw, 84px);
+  letter-spacing: -0.05em;
+}
+.valley sup {
+  font: 15px sans-serif;
+  vertical-align: top;
+  position: relative;
+  top: 16px;
+  left: 4px;
+}
+.valley span {
+  position: absolute;
+  left: 26px;
+  bottom: 24px;
+  padding: 8px 13px;
+  background: #fcf9ee;
+  border-radius: 24px;
+  font-size: 12px;
+}
+.editor,
+.portal {
+  top: 18%;
+  right: 4%;
+  width: 41%;
+  background: #222223;
+  color: #ededed;
+  border-color: #302e2d;
+}
+.editorBody {
+  padding: 0 0 10px 17%;
+  background: #18181a;
+  color: #ffe5be;
+  font:
+    12px/1.55 Consolas,
+    monospace;
+  white-space: pre;
+}
+.editorBody label {
+  display: block;
+  width: fit-content;
+  background: #272729;
+  color: #eee;
+  padding: 4px 9px;
+  margin-bottom: 12px;
+}
+.editorBody i {
+  font-style: normal;
+  color: #858381;
+  display: inline-block;
+  width: 25px;
+}
+.editorBody div:nth-child(3n + 1) {
+  color: #f7a583;
+}
+.editorBody div:nth-child(even) {
+  color: #a7d2d7;
+}
+.editorBody hr {
+  border: none;
+  border-top: 1px solid #343435;
+}
+.editorBody b {
+  color: #eee;
+  font: 10px sans-serif;
+}
+.editorBody p {
+  color: #7ade99;
+}
+.pane.design {
+  top: 61%;
+  left: 15%;
+  background: #171716;
+  color: white;
+  width: 26%;
+}
+.design > div + div {
+  padding: 12px;
+  display: flex;
+  gap: 5px;
+}
+.design i {
+  height: 66px;
+  flex: 1;
+  background: #ffc776;
+  border-radius: 5px;
+}
+.design i:nth-of-type(2) {
+  background: #fff4d2;
+}
+.design i:last-of-type {
+  background: #274a2f;
+}
+.paper > div + div,
+.portal > div + div {
+  padding: 32px 24px 72px;
+  width: min(100%, 310px);
+}
+.paper h3,
+.portal h3 {
+  font-size: 33px;
+  margin: 40px 0 16px;
+}
+.paper b,
+.portal svg {
+  float: right;
+}
+.paper hr {
+  margin: 18px 0;
+  opacity: 0.28;
+}
+.portal > div + div {
+  margin-left: auto;
+}
+.portal p {
+  margin-top: 18px;
+  border-bottom: 1px solid #555;
+  padding: 10px 0;
+}
+.taskbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45px;
+  background: #231710ab;
+  color: white;
+  backdrop-filter: blur(16px);
+  justify-content: center;
+  gap: 24px;
+  font-size: 21px;
+}
+.taskbar > svg,
+.taskbar .appIcon {
+  width: 24px;
+  height: 24px;
+}
+.taskbar > svg:first-child {
+  color: #64b8ff;
+}
+.taskbar aside {
+  position: absolute;
+  right: 15px;
+  font-size: 12px;
+  gap: 8px;
+}
+.taskbar aside svg {
+  width: 16px;
+}
+.story {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  min-height: 95px;
+  padding: 25px 5px 0;
+}
+.storyText {
+  animation: enter 0.25s;
+  display: grid;
+  gap: 4px;
+  margin-right: auto;
+  font-size: 15px;
+  color: var(--soft);
+}
+.storyText strong {
+  color: var(--ink);
+  font-size: 17px;
+  letter-spacing: -0.45px;
+}
+.storyKeys {
+  gap: 6px;
+}
+.timeline {
+  height: 4px;
+  background: #0003;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+.timeline i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  animation: fillTime 4s linear;
+}
+@keyframes fillTime {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 990px) {
+  .editorBody {
+    padding-left: 34%;
+  }
+  .website,
+  .paper {
+    left: 2%;
+  }
+  .editor,
+  .portal {
+    right: 2%;
+  }
+  .pane.design {
+    left: 7%;
+  }
+}
+@media (max-width: 800px) {
+  .desktopWindows,
+  .taskbar aside {
+    display: none;
+  }
+  .device {
+    padding: 26px 0 54px;
+    min-height: 480px;
+    border-radius: 25px;
+    border-width: 5px;
+  }
+  .taskbar {
+    gap: 18px;
+    height: 39px;
+  }
+  .taskbar > svg,
+  .taskbar .appIcon {
+    width: 19px;
+    height: 19px;
+  }
+  .story {
+    align-items: start;
+    min-height: 128px;
+  }
+  .storyKeys {
+    display: none;
+  }
+  .storyText {
+    font-size: 13px;
+  }
+  .storyText strong {
+    font-size: 15px;
+  }
+  .story .backStep {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 540px) {
+  .device {
+    min-height: 0;
+    padding: 23px 0 54px;
+  }
+  .hero .demo {
+    width: 94%;
+  }
+  .device .deck {
+    width: 94%;
+    padding: 15px 12px;
+  }
+  .story {
+    gap: 5px;
+  }
+  .taskbar {
+    gap: 14px;
+  }
+}
