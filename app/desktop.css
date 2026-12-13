@@ -160,7 +160,7 @@
 }
 .valley strong {
   position: relative;
-  font-family: "Instrument Serif", serif;
+  font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
   font-size: clamp(54px, 6vw, 84px);
@@ -415,7 +415,7 @@
     min-height: 0;
     padding: 23px 0 54px;
   }
-  .hero .demo {
+  .demo {
     width: 94%;
   }
   .device .deck {

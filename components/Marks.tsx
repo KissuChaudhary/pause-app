@@ -4,6 +4,9 @@ import {
   FolderClosed,
   Globe,
   Terminal,
+  NotebookPen,
+  CalendarDays,
+  Video,
 } from "lucide-react";
 
 export function Brand() {
@@ -30,20 +33,17 @@ export function Windows() {
     </svg>
   );
 }
-export const apps = [
-  "VS Code",
-  "Chrome",
-  "Figma",
-  "Chat",
-  "Invoice.pdf",
-  "Client portal",
-  "Project files",
-  "Terminal",
-];
 export function AppIcon({ id }: { id: number }) {
-  const Glyph = [MessageCircle, FileText, Globe, FolderClosed, Terminal][
-    id - 3
-  ];
+  const Glyph = [
+    MessageCircle,
+    FileText,
+    Globe,
+    FolderClosed,
+    Terminal,
+    NotebookPen,
+    CalendarDays,
+    Video,
+  ][id - 3];
   return (
     <span className={"appIcon app" + id} aria-hidden="true">
       {id === 0 ? (

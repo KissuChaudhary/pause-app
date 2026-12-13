@@ -17,6 +17,10 @@ Import the repository root using the Next.js preset and default build settings. 
 
 By default the preview buttons explain availability and link to the demo. Only set `NEXT_PUBLIC_DOWNLOAD_URL` to a public HTTPS URL after approving the Windows ZIP for distribution. Check the version, platform and signing information in `components/Release.tsx` before rebuilding. Never put a secret or expiring private URL into that variable.
 
+## Product walkthrough
+
+The top card starts at the end of a call. Change which windows should be put aside, return to the checkout project, then replay. Below it, Coding, Design and Research each load different demo windows and a next step. Visitors can control the four scenes or play a 16-second tour. All examples are browser illustrations. The Windows app only offers new windows it can identify, and the user confirms the switch.
+
 ## Manual checks
 
 1. Pause the default three windows, review the interruption and switch. The invoice and portal should park, chat should stay open and the note should return.

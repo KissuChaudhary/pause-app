@@ -46,17 +46,17 @@ const methods = [
   [
     "Ctrl + Alt + Tab",
     "Find one window",
-    "Jump from a call to your browser. The Windows switcher is already great at this.",
+    "Pick a single Chrome window from the switcher. Your invoice and portal are still there, and you’ll need to find your other project windows too.",
   ],
   [
     "Virtual desktops",
     "Separate routines",
-    "Keep work and home on different desktops when you know the split ahead of time.",
+    "Great when each project already has its own desktop. If a call takes you by surprise, you can also start a new desktop and move the windows you need.",
   ],
   [
     "Pause",
-    "Handle a surprise",
-    "Park the editor, browser and design. Keep chat open. After the call, put the invoice aside and return to checkout in one review.",
+    "Return to a task",
+    "Stay on this desktop. Pause compares the windows from before and after your call. It suggests just the new ones to park and brings your project back with your next step.",
   ],
 ];
 
@@ -66,7 +66,7 @@ export function Guide() {
       <section id="compare" className="compare">
         <div className="wrap section">
           <h2>
-            Why another <em>shortcut?</em>
+            Already use <em>virtual desktops?</em>
           </h2>
           <div className="methods">
             {methods.map(([name, title, body]) => (
@@ -128,9 +128,9 @@ export function Guide() {
           <Windows /> Windows 11 · x64 · Private preview
         </div>
         <h2>
-          Leave the windows.
+          When the call ends,
           <br />
-          <em>Keep the thought.</em>
+          <em>know where to start.</em>
         </h2>
         <p>Try the full return, right here in your browser.</p>
         <div className="heroActions">

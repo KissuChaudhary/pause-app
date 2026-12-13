@@ -12,47 +12,34 @@ import {
   Play,
   RotateCcw,
 } from "lucide-react";
-import { AppIcon, apps, Brand } from "./Marks";
+import { projects } from "./projects";
+import { AppIcon, Brand } from "./Marks";
 import { Edge } from "./Edge";
 
 const work = [0, 1, 2, 3],
   client = [4, 5];
-const labels = [
-  "Choose what to pause",
-  "A client needs an invoice",
-  "Back to Product launch",
-  "Welcome back",
-];
-const initialNote = "Finish the checkout animation";
+
 function count(n: number) {
   return n + " window" + (n === 1 ? "" : "s");
 }
 
-const scenes = [
-  ["Pause the project", "Leave chat open for the client.", "P"],
-  [
-    "Handle the interruption",
-    "The invoice and portal open. Your project waits at the edge.",
-    "",
-  ],
-  [
-    "Review what changed",
-    "Only the two new windows are suggested. Change either selection.",
-    "R",
-  ],
-  [
-    "Pick up where you left off",
-    "Your project and next step return together.",
-    "",
-  ],
-];
 export default function Demo({
+  index = 0,
   tour = false,
   stop = () => {},
 }: {
+  index?: number;
   tour?: boolean;
   stop?: () => void;
 }) {
+  const project = projects[index];
+  const { apps, icons, note: initialNote, title } = project;
+  const labels = [
+    "Choose what to pause",
+    project.interruption,
+    "Back to " + title,
+    "Welcome back",
+  ];
   const [step, go] = useState(0);
   const [selected, setSelected] = useState([0, 1, 2]);
   const [aside, setAside] = useState(client);
@@ -67,6 +54,26 @@ export default function Demo({
     }, 4000);
     return () => clearTimeout(timer);
   }, [tour, step, stop]);
+  const scenes = [
+    [
+      "Pause the project",
+      selected.includes(3)
+        ? apps[3] + " will pause too. Untick it to keep it open."
+        : "Keep " + apps[3].toLowerCase() + " open during the interruption.",
+      "P",
+    ],
+    ["Handle the interruption", project.detail, ""],
+    [
+      "Review what changed",
+      "Pause suggests the two new windows. Choose which to keep open.",
+      "R",
+    ],
+    [
+      "Pick up where you left off",
+      "Your project and next step return together.",
+      "",
+    ],
+  ];
   const shared = work.filter((id) => !selected.includes(id));
   const current =
     step === 0 ? work : step === 3 ? selected : [...client, ...shared];
@@ -166,8 +173,17 @@ export default function Demo({
         if (e.key !== "Tab") stop();
       }}
     >
+      <div className="demoHeading">
+        <strong>Try the {project.task} example</strong>
+        <span>Interactive demo · Your real windows stay untouched</span>
+      </div>
       <div className="device">
-        <Desktop step={step} selected={selected} parked={parked} />
+        <Desktop
+          project={project}
+          step={step}
+          selected={selected}
+          parked={parked}
+        />
         <div className="deck">
           <div className="bar">
             <Brand />
@@ -199,7 +215,7 @@ export default function Demo({
                   className="window"
                 >
                   <span className="dots" />
-                  <AppIcon id={id} />
+                  <AppIcon id={icons[id]} />
                   <span>{apps[id]}</span>
                   {canChoose && (
                     <span className="tick">
@@ -231,18 +247,18 @@ export default function Demo({
                 {step === 3 ? (
                   <>
                     <Check size={16} />
-                    <span>{note || "Product launch is back."}</span>
+                    <span>{note || title + " is back."}</span>
                   </>
                 ) : step === 2 ? (
                   <>
                     <ArrowLeft size={16} />
-                    <span>Check what to put aside</span>
+                    <span>{note || "Check what to put aside"}</span>
                   </>
                 ) : (
                   <>
                     <Layers size={16} />
                     <span>
-                      Product launch · {count(selected.length)} parked
+                      {title} · {count(selected.length)} parked
                     </span>
                   </>
                 )}
@@ -262,7 +278,12 @@ export default function Demo({
           </div>
         </div>
         {step === 1 && (
-          <Edge note={note} windows={selected} resume={() => resume(true)} />
+          <Edge
+            title={title}
+            note={note}
+            windows={selected.map((id) => icons[id])}
+            resume={() => resume(true)}
+          />
         )}
         {tour && (
           <div className="timeline" key={step}>
@@ -273,13 +294,7 @@ export default function Demo({
       <div className="story">
         <div className="storyText" key={step}>
           <strong>{scenes[step][0]}</strong>
-          <span>
-            {step === 0 && selected.includes(3)
-              ? "Chat will pause too. Untick it to keep talking."
-              : step === 2
-                ? "Review the windows that appeared. Change any selection."
-                : scenes[step][1]}
-          </span>
+          <span>{scenes[step][1]}</span>
         </div>
         <div className="storyKeys">
           {scenes[step][2] && (

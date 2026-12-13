@@ -3,10 +3,12 @@ import { Layers, Play } from "lucide-react";
 import { AppIcon } from "./Marks";
 
 export function Edge({
+  title,
   windows,
   note,
   resume,
 }: {
+  title: string;
   windows: number[];
   note: string;
   resume: () => void;
@@ -50,11 +52,11 @@ export function Edge({
       </button>
       {open && (
         <div className="edgeCard">
-          <strong>Product launch</strong>
+          <strong>{title}</strong>
           <p>{note || "Ready when you are."}</p>
           <div>
-            {windows.map((id) => (
-              <AppIcon key={id} id={id} />
+            {windows.map((id, i) => (
+              <AppIcon key={i} id={id} />
             ))}
             <button onClick={resume}>
               <Play size={12} />

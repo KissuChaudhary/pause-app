@@ -67,7 +67,7 @@ export function Appearance() {
       <div className="controls">
         <div className="caption">Appearance</div>
         <h2>
-          At home on
+          Make it fit
           <br />
           <em>your desktop.</em>
         </h2>

@@ -2,13 +2,14 @@
   box-sizing: border-box;
 }
 :root {
-  --bg: #fffdfa;
-  --ink: #191817;
+  --bg: #fbfbf8;
+  --ink: #15211f;
   --soft: #65625e;
   --line: #e6e2dc;
   --hot: #ec4d18;
   --mint: #ffab78;
-  --display: "Inter Tight Variable", Arial, sans-serif;
+  --display: "Manrope Variable", "Segoe UI", sans-serif;
+  --serif: "Newsreader Variable", Georgia, serif;
 }
 html {
   scroll-behavior: smooth;
@@ -17,7 +18,8 @@ html {
 body {
   color: var(--ink);
   background: var(--bg);
-  font-family: "DM Sans Variable", Arial, sans-serif;
+  font-family: var(--display);
+  font-weight: 485;
   margin: 0;
   -webkit-font-smoothing: antialiased;
 }
@@ -155,67 +157,6 @@ footer a:hover {
 .watch:active {
   transform: scale(0.97);
 }
-.hero {
-  text-align: center;
-  background: linear-gradient(var(--bg) 25%, #fff2e4 72%, var(--bg) 95%);
-}
-.intro {
-  margin: clamp(40px, 4.5vw, 78px) auto clamp(40px, 4vw, 68px);
-  width: 94%;
-  animation: enter 0.5s ease-out;
-}
-h1,
-h2,
-h3 {
-  font-family: var(--display);
-  font-weight: 605;
-  line-height: 1.03;
-  letter-spacing: -0.055em;
-  text-wrap: balance;
-}
-h1 {
-  font-size: clamp(52px, 7.1vw, 116px);
-  line-height: 1.08;
-  font-weight: 620;
-  letter-spacing: -0.049em;
-}
-.keycap {
-  display: inline-grid;
-  place-items: center;
-  vertical-align: 0.015em;
-  width: 1.11em;
-  height: 0.89em;
-  margin: 0 0.055em;
-  border-radius: 0.245em;
-  background: linear-gradient(152deg, #ff9b47 2%, #ff6222 50%, #fc4413);
-  color: #fff8e7;
-  box-shadow:
-    inset 0 0 0 2px #ffbb81,
-    inset 0 4px 6px #fffffead,
-    inset 0 -4px 7px #de220a66,
-    0 0.07em 0 #cc350b,
-    0 0.1em 0.05em #94310046,
-    0 0.18em 0.25em #d4450226;
-  transform: rotate(-9deg);
-  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.24, 1.5);
-}
-.keycap svg {
-  width: 0.65em;
-  height: 0.65em;
-  align-self: center;
-  filter: drop-shadow(0 -2px 1px #a12e1a66);
-}
-h1:hover .keycap {
-  transform: rotate(-2deg) translateY(0.055em);
-}
-.intro p {
-  font-size: clamp(18px, 1.43vw, 22px);
-  margin: 22px auto 25px;
-  line-height: 1.44;
-  letter-spacing: -0.43px;
-  color: var(--soft);
-  text-wrap: balance;
-}
 .heroActions {
   gap: 14px;
   justify-content: center;
@@ -312,24 +253,6 @@ kbd {
     font-size: 13px;
     padding: 0 15px;
   }
-  .intro {
-    margin: 30px auto 36px;
-  }
-  h1 {
-    font-size: clamp(45px, 11.25vw, 74px);
-  }
-  h1 span:last-child {
-    display: block;
-  }
-  .wide {
-    display: none;
-  }
-  .intro p {
-    max-width: 460px;
-    font-size: 16px;
-    margin: 17px auto 21px;
-    letter-spacing: -0.33px;
-  }
   .heroActions {
     gap: 9px;
   }
@@ -347,9 +270,6 @@ kbd {
 @media (max-width: 367px) {
   .watch span {
     display: none;
-  }
-  h1 {
-    font-size: 11.4vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {

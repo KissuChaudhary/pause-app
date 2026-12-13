@@ -29,7 +29,7 @@
 }
 .compare h3 {
   font-size: clamp(23px, 2vw, 32px);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.022em;
   margin: 28px 0 13px;
   line-height: 1.14;
 }
@@ -182,7 +182,7 @@ details[open] p {
 .end {
   padding: 80px 5% 110px;
   text-align: center;
-  background: linear-gradient(var(--bg), #ffe4d2);
+  background: linear-gradient(var(--bg), #dbe9ed);
 }
 .end .caption {
   justify-content: center;

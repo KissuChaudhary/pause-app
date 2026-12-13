@@ -8,15 +8,14 @@
     "start": "next start",
     "check": "tsc --noEmit",
     "lint": "eslint app components",
-    "test": "node --require ./tests/boot.cjs --import tsx --test tests/demo.test.tsx"
+    "test": "node --require ./tests/boot.cjs --import tsx --test tests/demo.test.tsx tests/journeys.test.tsx"
   },
   "engines": {
     "node": ">=22.0.0"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/inter-tight": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "lucide-react": "^1.91.0",
     "next": "^16.5.1",
     "react": "^19.3.1",

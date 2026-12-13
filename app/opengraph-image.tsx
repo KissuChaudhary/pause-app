@@ -2,13 +2,13 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const alt = "Pause for Windows. A back button for work.";
+export const alt = "Pause for Windows. A back button for your work.";
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
 
 export default async function ShareImage() {
   const wall = (
-    await readFile(path.join(process.cwd(), "public", "ember.png"))
+    await readFile(path.join(process.cwd(), "public", "ridge.png"))
   ).toString("base64");
   return new ImageResponse(
     <div
@@ -19,7 +19,7 @@ export default async function ShareImage() {
         backgroundImage: "url(data:image/png;base64," + wall + ")",
         backgroundSize: "cover",
         color: "#181612",
-        padding: "52px",
+        padding: "42px 78px 262px",
       }}
     >
       <div
@@ -28,9 +28,9 @@ export default async function ShareImage() {
           flexDirection: "column",
           width: "100%",
           height: "100%",
-          background: "#fffbf6",
+          background: "transparent",
           borderRadius: "42px",
-          padding: "56px 70px",
+          padding: "0 0",
           justifyContent: "space-between",
         }}
       >
@@ -62,16 +62,16 @@ export default async function ShareImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            fontSize: 112,
+            fontSize: 99,
             lineHeight: 1,
-            letterSpacing: -7,
+            letterSpacing: -3,
             fontWeight: 700,
           }}
         >
           <span>A back button</span>
-          <span>for work.</span>
+          <span>for your work.</span>
         </div>
-        <div style={{ display: "flex", fontSize: 27, color: "#65574e" }}>
+        <div style={{ display: "flex", fontSize: 27, color: "#243b36" }}>
           For Windows 11　·　Try the interactive demo
         </div>
       </div>

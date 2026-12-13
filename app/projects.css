@@ -1,0 +1,134 @@
+.app8,
+.app9,
+.app10 {
+  color: #a2d6ff;
+}
+.altPane .chromeBar {
+  background: #282825;
+  color: #fff;
+}
+.altPane:is(.portal, .paper) > div + div {
+  padding: 24px;
+  width: 100%;
+  margin: 0;
+}
+.altPane:is(.portal, .editor) {
+  text-align: right;
+}
+.altPane:is(.portal, .editor) .chromeBar {
+  justify-content: end;
+}
+.altPane.chat .chromeBar {
+  display: none;
+}
+.altPane.design {
+  min-width: 185px;
+}
+.altPane.design > div + div {
+  display: flex;
+  padding: 16px;
+  gap: 12px;
+  align-items: center;
+}
+.altPane.design .mockFiles .appIcon {
+  width: 22px;
+  height: 22px;
+}
+.altPane.design .mockFiles {
+  justify-content: start;
+}
+.altPane .artProof {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  height: 335px;
+  padding: 30px;
+  background:
+    radial-gradient(ellipse at 25% 30%, #bde2bd 0 35%, transparent 35.5%),
+    #41856e;
+  color: #ffe094;
+}
+.altPane .art1 {
+  background: linear-gradient(45deg, #273e31 25%, #f4b86a 25% 55%, #fff9d0 55%);
+  color: #3d332c;
+}
+.altPane .art4,
+.altPane .art5 {
+  background:
+    radial-gradient(circle at 74% 55%, #ff9224 0 38%, transparent 38.3%),
+    #a72f12;
+  color: white;
+}
+.artProof strong {
+  font: italic clamp(40px, 5vw, 69px) var(--serif);
+  letter-spacing: -0.03em;
+}
+.artProof span {
+  color: inherit;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.altPane .pageProof {
+  background: #fffdf4;
+  color: #272421;
+  min-height: 290px;
+  padding: 28px;
+}
+.pageProof strong {
+  font: italic 31px var(--serif);
+}
+.textLines {
+  height: 59px;
+  width: 100%;
+  background: repeating-linear-gradient(transparent 0 8px, #d6d8d7 8px 11px);
+  margin-block: 15px;
+}
+.altPane.design .pageProof {
+  min-height: 70px;
+  display: block;
+}
+.design .pageProof strong {
+  font-size: 18px;
+}
+.design .barChart,
+.design .textLines {
+  display: none;
+}
+.barChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 84px;
+}
+.editor .barChart {
+  justify-content: end;
+}
+.barChart i {
+  background: #4e9d87;
+  width: 25px;
+  border-radius: 4px 4px 0 0;
+}
+.barChart i:nth-child(2n) {
+  background: #ffc58a;
+}
+.altPane .people {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  background: #232526;
+}
+.people span {
+  display: grid;
+  place-items: center;
+  height: 122px;
+  background: #476052;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 26px;
+  color: #fff;
+}
+.people span:nth-child(3n) {
+  background: #944c35;
+}

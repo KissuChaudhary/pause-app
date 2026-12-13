@@ -1,0 +1,233 @@
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 590;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  word-spacing: 0.02em;
+}
+h1 em,
+h2 em {
+  font-family: var(--serif);
+  font-weight: 420;
+  font-style: italic;
+  letter-spacing: -0.022em;
+  word-spacing: 0.035em;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #cfdfed;
+}
+.hero .ridge {
+  object-fit: cover;
+  object-position: 50% 63%;
+  z-index: -2;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 44% 33% at 27% 51%, #f2f6f9bb, transparent),
+    linear-gradient(#f2faf94d 0%, transparent 75%);
+}
+.hero .wrap {
+  width: min(1300px, 88%);
+}
+.navbar {
+  padding: clamp(18px, 2.2vw, 34px) 0;
+}
+.navbar .brand {
+  font-size: 29px;
+  font-weight: 800;
+}
+.navbar nav {
+  font-size: 14px;
+  font-weight: 650;
+  gap: clamp(16px, 2.3vw, 35px);
+}
+.navbar nav a:hover {
+  color: #93411b;
+}
+.navbar .btn.small {
+  height: 42px;
+  font-weight: 640;
+}
+.frame {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: clamp(660px, calc(100svh - 100px), 940px);
+  padding: 22px 0 clamp(148px, 12vw, 225px);
+}
+.intro {
+  animation: enter 0.55s ease-out;
+  position: relative;
+}
+.system {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 14px;
+  letter-spacing: 0.005em;
+  margin-bottom: 26px;
+}
+.system svg {
+  width: 15px;
+  height: 15px;
+}
+h1 {
+  font-size: clamp(58px, 6.18vw, 94px);
+  font-weight: 560;
+  letter-spacing: -0.034em;
+  word-spacing: 0.042em;
+  line-height: 1.08;
+}
+h1 em {
+  display: inline-block;
+  font-size: 1.09em;
+  margin-top: 0.065em;
+  font-weight: 430;
+  letter-spacing: -0.025em;
+  word-spacing: 0.06em;
+  line-height: 1;
+}
+.intro p {
+  font-size: clamp(17px, 1.29vw, 20px);
+  line-height: 1.59;
+  max-width: 26em;
+  color: #33433f;
+  margin: 15px 0 28px;
+  text-wrap: pretty;
+  letter-spacing: -0.015em;
+  font-weight: 520;
+}
+.intro .heroActions {
+  justify-content: flex-start;
+  gap: 13px;
+}
+.intro .btn {
+  font-size: 15px;
+  font-weight: 670;
+}
+.intro .watch {
+  border: 1px solid #fff9;
+  background: #ffffffad;
+  box-shadow: 0 2px 7px #0825140d;
+  backdrop-filter: blur(13px);
+  font-size: 14px;
+  font-weight: 680;
+}
+.intro .watch svg {
+  width: 12px;
+}
+.intro .watch:hover {
+  background: white;
+}
+.intro .watch span {
+  font-size: 12px;
+  color: #535855;
+}
+@media (min-aspect-ratio: 2/1) {
+  .hero .ridge {
+    object-position: 50% 53%;
+  }
+}
+@media (max-width: 1120px) {
+  .hero .wrap {
+    width: 91%;
+  }
+  .frame {
+    grid-template-columns: 0.95fr 1fr;
+  }
+  .intro p {
+    max-width: 95%;
+  }
+  .intro .btn,
+  .intro .watch {
+    padding-inline: 18px;
+  }
+  .hero .ridge {
+    object-position: center bottom;
+  }
+}
+@media (max-width: 920px) {
+  .hero .wrap {
+    width: 92%;
+  }
+  .navbar nav {
+    display: none;
+  }
+  .frame {
+    grid-template-columns: 1fr;
+    text-align: center;
+    min-height: 0;
+    padding: 36px 0 95px;
+    gap: 36px;
+  }
+  h1 {
+    font-size: clamp(45px, 9.2vw, 73px);
+  }
+  .system,
+  .intro .heroActions {
+    justify-content: center;
+  }
+  .system {
+    margin-bottom: 18px;
+    font-size: 13px;
+  }
+  .intro p {
+    max-width: 465px;
+    width: 94%;
+    margin: 10px auto 22px;
+    font-size: 16px;
+  }
+  .hero .ridge {
+    object-position: 57% 85%;
+  }
+  .hero:before {
+    background: linear-gradient(#edf6ff45, #edf6ff5c 38%, transparent 68%);
+  }
+}
+@media (max-width: 560px) {
+  .navbar .brand {
+    font-size: 23px;
+  }
+  .navbar .btn.small {
+    font-size: 12px;
+    height: 35px;
+  }
+  .frame {
+    padding: 22px 0 74px;
+    gap: 30px;
+  }
+  .intro p {
+    font-size: 15px;
+    max-width: 355px;
+  }
+  .intro .heroActions {
+    gap: 9px;
+  }
+  .intro .watch,
+  .intro .btn {
+    padding-inline: 15px;
+    font-size: 13px;
+  }
+  .system {
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+  .system svg {
+    width: 13px;
+    height: 13px;
+  }
+  h1 {
+    font-size: clamp(39px, 11.75vw, 60px);
+  }
+}

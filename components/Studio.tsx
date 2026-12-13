@@ -196,9 +196,8 @@ export function Studio() {
       <div>
         <div className="caption">Beyond window switching</div>
         <h2>
-          Save your place.
-          <br />
-          <em>And your train of thought.</em>
+          Remember more
+          <br /> <em>than windows.</em>
         </h2>
         <div className="chapters">
           {stories.map(([Icon, title, copy], i) => (
