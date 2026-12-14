@@ -133,7 +133,7 @@ test("FAQ explains the free Windows release and the browser demo remains availab
   const end = container.querySelector<HTMLElement>("#preview")!;
   within(end).getByRole("button", { name: "Try it live" });
   within(faq).getByText(/All features are included/);
-  within(faq).getByText(/extract the whole ZIP and open Pause.exe/);
+  within(faq).getByText(/run Pause-0.8.0-Setup.exe to install per-user/);
   assert.doesNotMatch(
     container.textContent || "",
     /private preview|private testing/i,
@@ -142,10 +142,11 @@ test("FAQ explains the free Windows release and the browser demo remains availab
 
 test("all download actions link directly to the same public Windows release", () => {
   const { container } = render(<Home />);
-  const filename = "Pause-0.8.0-win-x64.zip";
+  const filename = "Pause-0.8.0-Setup.exe";
+  const portable = "Pause-0.8.0-win-x64.zip";
   const releases = "https://github.com/KissuChaudhary/pause-app/releases";
   const downloads = screen.getAllByRole("link", {
-    name: /Download Pause free for Windows 11 x64/,
+    name: /Download Pause installer free for Windows 11 x64/,
   });
   assert.equal(downloads.length, 3);
   for (const link of downloads) {
@@ -155,7 +156,16 @@ test("all download actions link directly to the same public Windows release", ()
     );
     assert.equal(link.getAttribute("download"), filename);
   }
-  const notes = container.querySelectorAll(".releaseInfo a");
+  const portableLinks = screen.getAllByRole("link", { name: "Portable ZIP" });
+  assert.equal(portableLinks.length, 2);
+  for (const link of portableLinks) {
+    assert.equal(
+      link.getAttribute("href"),
+      releases + "/download/v0.8.0/" + portable,
+    );
+    assert.equal(link.getAttribute("download"), portable);
+  }
+  const notes = screen.getAllByRole("link", { name: "v0.8.0" });
   assert.equal(notes.length, 2);
   for (const link of notes)
     assert.equal(link.getAttribute("href"), releases + "/tag/v0.8.0");

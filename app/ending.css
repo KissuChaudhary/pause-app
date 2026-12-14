@@ -168,7 +168,8 @@
   mask-image: linear-gradient(transparent, #000 32%);
 }
 .tide img {
-  object-fit: fill;
+  object-fit: cover;
+  object-position: bottom center;
   transform-origin: bottom;
 }
 .preview {
@@ -285,25 +286,25 @@ footer a {
   align-items: center;
   gap: 6px;
 }
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .conversation {
     display: block;
-    max-width: 570px;
+    max-width: 640px;
   }
   .questionTitle {
     position: static;
     text-align: center;
     padding: 0;
-    margin-bottom: 46px;
+    margin-bottom: 44px;
   }
   .questionTitle h2 br {
     display: none;
   }
   .questionTitle h2 {
-    font-size: clamp(36px, 9vw, 55px);
+    font-size: clamp(36px, 8.5vw, 55px);
   }
   .talkArt {
-    margin: 0 auto 24px;
+    margin: 0 auto 22px;
     width: 132px;
   }
   .exchange dd {
@@ -314,7 +315,7 @@ footer a {
     padding: 0.94em 1.11em;
   }
   .preview {
-    padding-bottom: 155px;
+    padding: 76px 16px 140px;
   }
   .tide {
     top: auto;
@@ -324,6 +325,7 @@ footer a {
     padding: 16px 18px;
     gap: 15px;
     font-size: 13px;
+    flex-wrap: wrap;
   }
   footer .brand {
     font-size: 18px;
@@ -384,7 +386,7 @@ footer a {
       }
     }
   }
-  @media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
     .threadProgress {
       display: block;
     }

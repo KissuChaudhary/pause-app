@@ -314,6 +314,9 @@
 }
 .nextUp {
   bottom: 11%;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
   opacity: var(--note);
   border-radius: 99px;
@@ -390,14 +393,14 @@
 }
 @media (max-aspect-ratio: 11/10) {
   .cinema {
-    inset: 0 0 31%;
+    inset: 0 0 33%;
   }
   .stageFrame {
-    width: min(89vw, 75svh);
+    width: min(89vw, 72svh);
     aspect-ratio: 1.24;
   }
   .captions {
-    inset: 67% 3% 4%;
+    inset: 68% 3% 3%;
   }
   .captions section {
     gap: 15px;
@@ -428,9 +431,12 @@
   }
 }
 @media (max-aspect-ratio: 3/4) {
+  .cinema {
+    inset: 0 0 37%;
+  }
   .stageFrame {
-    width: min(87vw, 48svh);
-    aspect-ratio: 0.82;
+    width: min(88vw, 46svh);
+    aspect-ratio: 0.85;
   }
   .monitor .selection {
     font-size: 3.4cqw;

@@ -2,8 +2,10 @@ import { Windows } from "./Marks";
 
 const version = "0.8.0";
 const releases = "https://github.com/KissuChaudhary/pause-app/releases";
-const file = `Pause-${version}-win-x64.zip`;
+const file = `Pause-${version}-Setup.exe`;
+const portableFile = `Pause-${version}-win-x64.zip`;
 const download = `${releases}/download/v${version}/${file}`;
+const portableDownload = `${releases}/download/v${version}/${portableFile}`;
 
 export function Release({ compact = false }: { compact?: boolean }) {
   return (
@@ -11,7 +13,7 @@ export function Release({ compact = false }: { compact?: boolean }) {
       className={compact ? "btn small" : "btn"}
       href={download}
       download={file}
-      aria-label="Download Pause free for Windows 11 x64 (unsigned ZIP, 140 MB)"
+      aria-label="Download Pause installer free for Windows 11 x64 (unsigned EXE, 72 MB)"
     >
       <Windows />
       {compact ? "Get Pause free" : "Download free"}
@@ -22,8 +24,11 @@ export function Release({ compact = false }: { compact?: boolean }) {
 export function ReleaseInfo() {
   return (
     <small className="releaseInfo">
-      Windows 11 x64 · Unsigned ZIP · 140 MB ·{" "}
-      <a href={`${releases}/tag/v${version}`}>v{version}</a>
+      Windows 11 x64 · Unsigned installer (.exe, 72 MB) ·{" "}
+      <a href={portableDownload} download={portableFile}>
+        Portable ZIP
+      </a>{" "}
+      · <a href={`${releases}/tag/v${version}`}>v{version}</a>
     </small>
   );
 }

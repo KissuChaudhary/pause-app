@@ -396,7 +396,10 @@
   }
   .story {
     align-items: start;
-    min-height: 128px;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    min-height: auto;
+    padding-top: 16px;
   }
   .storyKeys {
     display: none;

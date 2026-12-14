@@ -106,6 +106,10 @@ h2 span {
 }
 .bindings div {
   padding: 13px 0;
+  gap: 12px;
+}
+.bindings div + div {
+  border-top: 1px solid #f0e4d8;
 }
 kbd {
   min-width: 36px;
@@ -119,6 +123,8 @@ body:has(dialog[open]) {
   width: min(1250px, 96%);
   max-width: 96vw;
   max-height: 94svh;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 26px 0 20px;
   letter-spacing: normal;
   font-size: 16px;
@@ -132,7 +138,7 @@ body:has(dialog[open]) {
   justify-content: space-between;
   font-size: 14px;
   gap: 12px;
-  padding: 0 35px 21px 0;
+  padding: 0 44px 21px 0;
   color: #696764;
 }
 .demoHeading strong {
@@ -145,20 +151,68 @@ body:has(dialog[open]) {
   position: absolute;
   top: 18px;
   background: #eee;
+  color: #181719;
   border-radius: 50%;
-  padding: 7px;
+  width: 34px;
+  height: 34px;
   display: grid;
+  place-items: center;
   z-index: 5;
 }
+@media (max-width: 900px) {
+  .stackText {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+    gap: clamp(44px, 8vw, 64px);
+    margin-top: clamp(52px, 8vw, 84px);
+  }
+  .tomorrowRow {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 28px;
+    margin-top: clamp(56px, 8vw, 88px);
+  }
+  .features article h3,
+  .stackText h3 {
+    font-size: clamp(24px, 5vw, 34px);
+    margin: 20px 0 10px;
+  }
+  .stackText h3,
+  .tomorrowRow h3 {
+    margin: 0;
+  }
+  .keyArea .wrap {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 32px;
+  }
+  .keyArea h2 br {
+    display: none;
+  }
+  .bindings {
+    width: min(520px, 100%);
+    text-align: left;
+  }
+}
 @media (max-width: 800px) {
-  .stackText,
-  .pair,
-  .tomorrowRow,
+  .why {
+    margin: clamp(64px, 11vw, 108px) auto 42px;
+  }
+  .why p,
+  .examples > p {
+    margin-top: 16px;
+  }
   .demoHeading {
     flex-direction: column;
     align-items: flex-start;
-    font-size: 12px;
-    gap: 6px;
+    font-size: 13px;
+    gap: 4px;
+    padding: 0 42px 14px 0;
   }
   .playground {
     padding: 18px 0;
@@ -167,10 +221,19 @@ body:has(dialog[open]) {
     right: 12px;
     top: 12px;
   }
+  .examples {
+    margin: clamp(64px, 10vw, 96px) auto;
+  }
   .examples .btn {
     font-size: 14px;
-    padding-inline: 14px;
+    padding-inline: 16px;
     height: 44px;
+  }
+}
+@media (max-width: 440px) {
+  .bindings div {
+    flex-wrap: wrap;
+    row-gap: 8px;
   }
 }
 @supports (animation-timeline: view()) {

@@ -161,6 +161,7 @@ footer a:hover {
 .heroActions {
   gap: 14px;
   justify-content: center;
+  flex-wrap: wrap;
 }
 .watch {
   box-shadow:
@@ -171,6 +172,10 @@ footer a:hover {
   font-size: 15px;
   padding-inline: 20px;
   gap: 8px;
+}
+.releaseInfo {
+  line-height: 1.5;
+  padding-inline: 12px;
 }
 .releaseInfo a,
 .setupLink {
@@ -246,7 +251,7 @@ kbd {
     transform: translateY(10px);
   }
 }
-@media (max-width: 890px) {
+@media (max-width: 940px) {
   nav {
     display: none;
   }

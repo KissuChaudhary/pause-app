@@ -62,9 +62,10 @@
 }
 .opening h1 {
   position: absolute;
-  top: 29%;
+  top: 28%;
   width: 100%;
-  font-size: min(7.05vw, 10.6svh, 124px);
+  padding-inline: 16px;
+  font-size: min(7.05vw, 10.2svh, 124px);
   font-weight: 795;
   line-height: 1.015;
   letter-spacing: -0.058em;
@@ -76,8 +77,9 @@
 }
 .pitch {
   position: absolute;
-  top: 62%;
+  top: 63%;
   width: 100%;
+  padding-inline: 16px;
   transform: translateY(calc(13svh * var(--intro)));
 }
 .pitch > p {
@@ -253,7 +255,7 @@
 .projectChip {
   position: absolute;
   left: 50%;
-  top: 51%;
+  top: 49%;
   pointer-events: none;
   z-index: 3;
   transform: translate(-50%, -50%) translateY(calc(-12svh * var(--dock)))
@@ -383,95 +385,120 @@
     font-size: 13px;
   }
   .opening h1 {
-    font-size: 11.95vw;
-    top: 27%;
+    font-size: clamp(36px, 11vw, 58px);
+    top: 24%;
   }
   .silk {
     inset: 0 -10%;
     opacity: calc(0.72 - var(--silk));
   }
   .folder {
-    --x: -35vw;
-    --y: -11svh;
-    --size: min(24vw, 110px);
+    --x: -38vw;
+    --y: -15svh;
+    --size: min(20vw, 92px);
   }
   .bubble {
-    --x: 34vw;
-    --y: -12svh;
-    --size: min(18vw, 85px);
+    --x: 37vw;
+    --y: -16svh;
+    --size: min(16vw, 74px);
   }
   .keycap {
-    --x: -36vw;
-    --size: min(18vw, 85px);
-    --y: 33svh;
+    --x: -38vw;
+    --size: min(16vw, 74px);
+    --y: 35svh;
   }
   .alarm {
-    --x: 36vw;
-    --size: min(21vw, 98px);
-    --y: 34svh;
+    --x: 38vw;
+    --size: min(18vw, 84px);
+    --y: 36svh;
   }
   .pearl {
-    --x: -29vw;
-    --y: -34svh;
-    --size: 16px;
+    --x: -31vw;
+    --y: -35svh;
+    --size: 15px;
   }
   .glint {
-    --x: 28vw;
-    --y: -34svh;
-    --size: 22px;
+    --x: 30vw;
+    --y: -35svh;
+    --size: 20px;
   }
   .spark,
   .bead {
     display: none;
   }
+  .projectChip {
+    top: 46%;
+  }
   .pitch {
-    top: 59%;
+    top: 60%;
   }
   .pitch > p {
-    font-size: clamp(16px, 4.5vw, 20px);
-    width: 90%;
-    max-width: 385px;
+    font-size: clamp(15px, 4.3vw, 19px);
+    width: 100%;
+    max-width: 370px;
+    margin-bottom: 18px;
   }
   .wide {
     display: none;
   }
   .chipInner {
-    font-size: 13px;
+    font-size: clamp(12px, 3.2vw, 14px);
+    max-width: 92vw;
   }
   .pitch > small {
-    margin-top: 16px;
+    margin-top: 14px;
     font-size: 12px;
   }
   .scrollHint {
-    bottom: 4%;
+    bottom: 3%;
   }
 }
 @media (max-height: 700px) and (min-width: 681px) {
   .opening h1 {
-    font-size: min(7.4vw, 65px);
+    top: 26%;
+    font-size: min(7.1vw, 62px);
+  }
+  .projectChip {
+    top: 47%;
+  }
+  .pitch {
+    top: 61%;
   }
   .scrollHint {
     bottom: 2%;
   }
   .pitch > small {
-    margin-top: 12px;
+    margin-top: 10px;
   }
   .pitch > p {
-    margin-bottom: 15px;
+    margin-bottom: 14px;
   }
 }
-@media (max-height: 670px) and (max-width: 680px) {
+@media (max-height: 740px) and (max-width: 680px) {
   .keycap,
   .alarm {
     display: none;
   }
   .opening h1 {
-    font-size: min(11.5vw, 55px);
+    top: 23%;
+    font-size: clamp(32px, 10.4vw, 52px);
+  }
+  .projectChip {
+    top: 45%;
+  }
+  .pitch {
+    top: 59%;
+  }
+}
+@media (max-width: 440px) {
+  .folder,
+  .bubble {
+    opacity: clamp(0, calc(2.4 - 2.4 * var(--t)), 0.65);
   }
 }
 @media (max-width: 370px) {
   .heroActions > :is(a, button) {
-    padding: 0 11px;
+    padding: 0 12px;
     font-size: 13px;
   }
   .pitch > p {

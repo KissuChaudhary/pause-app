@@ -6,7 +6,7 @@ const questions = [
   ],
   [
     "How do I install Pause?",
-    "On Windows 11 x64, extract the whole ZIP and open Pause.exe. The app is unsigned, so Windows may show a publisher warning. Press Ctrl + Alt + P to start. For updates, quit Pause from the tray and extract the new version into a fresh folder.",
+    "On Windows 11 x64, run Pause-0.8.0-Setup.exe to install per-user without an administrator prompt (or use the portable ZIP). The installer is unsigned, so Windows SmartScreen may show a publisher warning—choose More info, then Run anyway. Press Ctrl + Alt + P to start. For updates, quit Pause from the tray before running the new installer.",
   ],
   [
     "How does Pause know what changed?",

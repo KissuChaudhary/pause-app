@@ -5,7 +5,7 @@ export function Guide() {
       <div className="keyArea">
         <div className="wrap">
           <h2>
-            Keep your hands
+            Keep your hands{" "}
             <br />
             on the keys<span>.</span>
           </h2>

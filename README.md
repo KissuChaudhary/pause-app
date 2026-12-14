@@ -15,9 +15,9 @@ Use Node.js 24.15 or newer on the 24.x LTS line and npm. Run `npm ci`, then `npm
 
 Import the repository root using the Next.js preset and default build settings. No secrets or environment variables are required for the public download. The fonts and illustrations ship with this repository. Social cards use the Vercel production host automatically. For a custom domain set `SITE_URL` to the full HTTPS origin before deploying.
 
-[Download Pause 0.8.0 for Windows 11 x64](https://github.com/KissuChaudhary/pause-app/releases/download/v0.8.0/Pause-0.8.0-win-x64.zip) for free. Extract the entire ZIP and open Pause.exe. This portable build is unsigned. [Release notes and checksum](https://github.com/KissuChaudhary/pause-app/releases/tag/v0.8.0).
+[Download Pause 0.8.0 for Windows 11 x64](https://github.com/KissuChaudhary/pause-app/releases/download/v0.8.0/Pause-0.8.0-Setup.exe) for free. Run the per-user installer (no administrator prompt required), or use the [portable ZIP](https://github.com/KissuChaudhary/pause-app/releases/download/v0.8.0/Pause-0.8.0-win-x64.zip). Both builds are unsigned. [Release notes and checksums](https://github.com/KissuChaudhary/pause-app/releases/tag/v0.8.0).
 
-For a new release, publish the ZIP and its SHA-256 file on GitHub Releases first. Verify the public download, then update the version and size in `components/Release.tsx` and check the download tests. The GitHub source archives contain this website only.
+For a new release, publish the `.exe` installer, portable ZIP and their SHA-256 files on GitHub Releases first. Verify the public downloads, then update the version and size in `components/Release.tsx` and check the download tests. The GitHub source archives contain this website only.
 
 ## Product walkthrough
 

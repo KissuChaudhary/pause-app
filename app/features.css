@@ -100,7 +100,8 @@
     linear-gradient(120deg, #ff692d, #ffbb77);
 }
 .codeSheet {
-  font-size: 3.15cqw;
+  font-size: clamp(10.5px, 3.15cqw, 17px);
+  max-width: 88%;
   transform: rotate(-5deg);
   padding: 1.65em;
   background: linear-gradient(140deg, #2a2725, #100f0e);
@@ -131,13 +132,13 @@
 }
 .locator {
   position: absolute;
-  right: 9%;
-  bottom: 14%;
+  right: 7%;
+  bottom: 10%;
   color: #201610;
   background: white;
   border-radius: 4em;
-  padding: 0.88em 1.3em;
-  font-size: 3cqw;
+  padding: 0.82em 1.25em;
+  font-size: clamp(11px, 2.95cqw, 16px);
   transform: rotate(4deg);
 }
 .process {
@@ -157,11 +158,11 @@
 .nudge,
 .locations {
   position: absolute;
-  width: 72%;
-  font-size: 3.2cqw;
+  width: 74%;
+  font-size: clamp(11.5px, 3.2cqw, 18px);
 }
 .nudge {
-  bottom: 10%;
+  bottom: 9%;
   padding: 1.25em 1.6em;
   background: linear-gradient(155deg, #3a241dd6, #160f0aea);
 }
@@ -192,8 +193,8 @@
   aspect-ratio: 1.49;
 }
 .locations {
-  width: 66%;
-  font-size: 3cqw;
+  width: 68%;
+  font-size: clamp(11.5px, 3cqw, 18px);
 }
 .locations > div {
   margin-bottom: 1em;
@@ -219,20 +220,20 @@
 }
 @media (max-width: 800px) {
   .coast {
-    aspect-ratio: 1.1;
+    aspect-ratio: 1.08;
   }
   .ticket {
-    font-size: 2.8cqw;
-    width: 57cqw;
-    --drop: 2%;
+    font-size: clamp(10.5px, 2.75cqw, 15px);
+    width: 60cqw;
+    --drop: 1%;
   }
   .ticket:first-child {
-    --shift: -26%;
-    --drop: -57%;
+    --shift: -20%;
+    --drop: -52%;
   }
   .ticket:last-child {
-    --shift: 26%;
-    --drop: 63%;
+    --shift: 20%;
+    --drop: 54%;
     z-index: 2;
   }
   .coast .spine {
@@ -242,6 +243,37 @@
   .coast .spine span {
     width: 2.6cqw;
     height: 2.8cqw;
+  }
+  .tomorrow {
+    aspect-ratio: 1.32;
+  }
+  .locations {
+    width: 82%;
+    font-size: clamp(12px, 3.2cqw, 17px);
+  }
+}
+@media (max-width: 480px) {
+  .coast {
+    aspect-ratio: 0.96;
+  }
+  .ticket {
+    width: 68cqw;
+    padding: 1.15em;
+  }
+  .ticket:first-child {
+    --shift: -14%;
+    --drop: -50%;
+  }
+  .ticket:last-child {
+    --shift: 14%;
+    --drop: 52%;
+  }
+  .nudge {
+    width: 84%;
+    padding: 1.1em 1.3em;
+  }
+  .codeSheet {
+    padding: 1.25em;
   }
 }
 @supports (animation-timeline: view()) {
