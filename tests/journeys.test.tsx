@@ -133,7 +133,7 @@ test("FAQ explains the free Windows release and the browser demo remains availab
   const end = container.querySelector<HTMLElement>("#preview")!;
   within(end).getByRole("button", { name: "Try it live" });
   within(faq).getByText(/All features are included/);
-  within(faq).getByText(/run Pause-0.8.0-Setup.exe to install per-user/);
+  within(faq).getByText(/run Pause-0.1-Setup.exe to install per-user/);
   assert.doesNotMatch(
     container.textContent || "",
     /private preview|private testing/i,
@@ -141,9 +141,9 @@ test("FAQ explains the free Windows release and the browser demo remains availab
 });
 
 test("all download actions link directly to the same public Windows release", () => {
-  const { container } = render(<Home />);
-  const filename = "Pause-0.8.0-Setup.exe";
-  const portable = "Pause-0.8.0-win-x64.zip";
+  render(<Home />);
+  const filename = "Pause-0.1-Setup.exe";
+  const portable = "Pause-0.1-win-x64.zip";
   const releases = "https://github.com/KissuChaudhary/pause-app/releases";
   const downloads = screen.getAllByRole("link", {
     name: /Download Pause installer free for Windows 11 x64/,
@@ -152,7 +152,7 @@ test("all download actions link directly to the same public Windows release", ()
   for (const link of downloads) {
     assert.equal(
       link.getAttribute("href"),
-      releases + "/download/v0.8.0/" + filename,
+      releases + "/download/v0.1/" + filename,
     );
     assert.equal(link.getAttribute("download"), filename);
   }
@@ -161,12 +161,12 @@ test("all download actions link directly to the same public Windows release", ()
   for (const link of portableLinks) {
     assert.equal(
       link.getAttribute("href"),
-      releases + "/download/v0.8.0/" + portable,
+      releases + "/download/v0.1/" + portable,
     );
     assert.equal(link.getAttribute("download"), portable);
   }
-  const notes = screen.getAllByRole("link", { name: "v0.8.0" });
+  const notes = screen.getAllByRole("link", { name: "v0.1" });
   assert.equal(notes.length, 2);
   for (const link of notes)
-    assert.equal(link.getAttribute("href"), releases + "/tag/v0.8.0");
+    assert.equal(link.getAttribute("href"), releases + "/tag/v0.1");
 });

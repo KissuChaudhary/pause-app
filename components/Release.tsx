@@ -1,6 +1,6 @@
 import { Windows } from "./Marks";
 
-const version = "0.8.0";
+const version = "0.1";
 const releases = "https://github.com/KissuChaudhary/pause-app/releases";
 const file = `Pause-${version}-Setup.exe`;
 const portableFile = `Pause-${version}-win-x64.zip`;
