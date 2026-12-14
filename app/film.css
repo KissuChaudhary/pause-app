@@ -13,7 +13,6 @@
   --caption: 0;
   --wash: 0;
   --finish: 0;
-  --progress: 0;
 }
 .pin:before,
 .pin:after {
@@ -363,20 +362,6 @@
   color: #9e3b0d;
   font-size: clamp(13px, 1.8svh, 17px);
   font-weight: 730;
-}
-.meter {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-}
-.meter i {
-  display: block;
-  height: 100%;
-  background: #ff692b;
-  transform-origin: left;
-  transform: scaleX(var(--progress));
 }
 @container (max-width:810px) {
   .monitor .pane {

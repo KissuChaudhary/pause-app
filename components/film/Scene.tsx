@@ -98,9 +98,6 @@ export function Scene() {
           </section>
         ))}
       </div>
-      <div className="meter" aria-hidden="true">
-        <i />
-      </div>
     </>
   );
 }

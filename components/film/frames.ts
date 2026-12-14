@@ -40,7 +40,6 @@ export function frame(position: number) {
   const chapter = [1.37, 2.32, 3.18, 4.18].filter((at) => p >= at).length;
   return {
     chapter,
-    progress: p / 5,
     intro: ramp(0, 0.49),
     silk: ramp(0.07, 0.91),
     collect: ramp(0.07, 0.8),
