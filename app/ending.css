@@ -1,0 +1,418 @@
+.conversation {
+  display: grid;
+  grid-template-columns: 40fr 60fr;
+  gap: 7%;
+  align-items: start;
+  padding-block: clamp(80px, 10vw, 156px) 40px;
+  view-timeline: --conversation;
+}
+.questionTitle {
+  position: sticky;
+  top: calc(50svh - 168px);
+  padding-left: 3%;
+}
+.questionTitle h2,
+.preview h2 {
+  font-size: clamp(45px, 5.1vw, 79px);
+  font-weight: 790;
+  letter-spacing: -0.062em;
+  line-height: 0.99;
+}
+.talkArt {
+  position: relative;
+  width: clamp(152px, 15vw, 210px);
+  aspect-ratio: 1.23;
+  margin: 0 0 22px -5%;
+}
+.bubbleArt {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 80%;
+  aspect-ratio: 1;
+  background: url(/objects.png) 100% 0 / 200%;
+  rotate: -6deg;
+  filter: drop-shadow(0 16px 14px #d5461826);
+}
+.replyArt {
+  position: absolute;
+  bottom: 5%;
+  right: 0;
+  rotate: 9deg;
+  width: 49%;
+  height: 39%;
+  border-radius: 32% / 49%;
+  background: linear-gradient(160deg, #535151, #151313 65%);
+  box-shadow:
+    inset 0 2px 3px #fff7,
+    0 9px 16px #45190538;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8%;
+}
+.replyArt:after {
+  content: "";
+  width: 19%;
+  height: 32%;
+  position: absolute;
+  bottom: -17%;
+  right: 13%;
+  clip-path: polygon(0 0, 75% 0, 100% 100%);
+  background: #151313;
+}
+.replyArt i {
+  width: 11%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  animation: typing 1.8s infinite;
+}
+.replyArt i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.replyArt i:last-child {
+  animation-delay: 0.28s;
+}
+@keyframes typing {
+  0%,
+  38%,
+  100% {
+    translate: 0 0;
+    opacity: 0.78;
+  }
+  18% {
+    translate: 0 -45%;
+    opacity: 1;
+  }
+}
+.threadProgress {
+  display: none;
+  width: 110px;
+  height: 4px;
+  background: #f0edea;
+  border-radius: 6px;
+  margin-top: 32px;
+  overflow: hidden;
+}
+.threadProgress div {
+  height: 100%;
+  background: var(--hot);
+  transform-origin: left;
+}
+.conversation dl {
+  margin: 0;
+}
+.exchange + .exchange {
+  margin-top: clamp(35px, 4vw, 56px);
+}
+.exchange dt {
+  width: fit-content;
+  max-width: 92%;
+  margin-left: auto;
+  padding: 0.8em 1.24em;
+  background: linear-gradient(160deg, #373633, #141312);
+  box-shadow:
+    inset 0 1px 2px #ffffff50,
+    0 6px 10px #2612000e;
+  border-radius: 1.4em 1.4em 0.35em 1.4em;
+  color: white;
+  font-weight: 650;
+  font-size: clamp(16px, 1.35vw, 20px);
+  letter-spacing: -0.025em;
+}
+.exchange dd {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin: 14px 0 0;
+  color: #3d3834;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  font-weight: 530;
+  font-size: clamp(15px, 1.22vw, 18px);
+  max-width: 92%;
+}
+.avatar {
+  width: 2.34em;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 36%;
+  display: grid;
+  place-items: center;
+  font-size: 1.1em;
+  background: linear-gradient(145deg, #fff, #fff6eb);
+  box-shadow:
+    0 0 0 1px #edd9ca,
+    0 3px 7px #3e1d0b13;
+}
+.exchange dd > span:last-child {
+  padding: 1.05em 1.28em;
+  background: #f7f5f2;
+  border-radius: 1.4em 1.4em 1.4em 0.35em;
+}
+.finale {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(20px, 2.8vw, 48px);
+  view-timeline: --end;
+}
+.tide {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(100%, 82svh);
+  z-index: -1;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 32%);
+}
+.tide img {
+  object-fit: fill;
+  transform-origin: bottom;
+}
+.preview {
+  scroll-margin-top: -28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(86px, 9svh, 150px) 15px clamp(135px, 17svh, 230px);
+}
+.appTile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0 auto clamp(30px, 3.3vw, 58px);
+  width: 1.75em;
+  aspect-ratio: 1;
+  font-size: clamp(55px, 5.35vw, 87px);
+  background: linear-gradient(155deg, #fff 18%, #fffaf6 48%, #ffeee0);
+  border-radius: 26%;
+  box-shadow:
+    0 0 0 1px #eee3da,
+    inset 0 0 4px 3px white,
+    inset 0 -5px 8px #efcab7,
+    0 4px 0 #eddac8,
+    0 6px 0 #d2ac91,
+    0 18px 22px -8px #71290940,
+    0 28px 40px -8px #ff8c3852;
+  rotate: -8deg;
+}
+.appTile .mark {
+  filter: drop-shadow(0 3px 3px #c938083d);
+}
+.preview h2 {
+  font-size: clamp(49px, 6vw, 99px);
+}
+.preview > p {
+  margin: 23px 0 32px;
+  font-size: clamp(18px, 1.7vw, 26px);
+  letter-spacing: -0.035em;
+  color: #524c48;
+}
+.preview > small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  font-size: 14px;
+  color: #655e58;
+}
+.preview .heroActions {
+  flex-wrap: wrap;
+}
+.preview .heroActions > .btn {
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 17px;
+}
+@media (max-width: 400px) {
+  .preview .heroActions > .btn {
+    font-size: 15px;
+    min-height: 48px;
+    padding: 0 19px;
+  }
+}
+@media (max-width: 360px) {
+  .avatar {
+    font-size: 14px;
+  }
+  .exchange dd {
+    font-size: 14px;
+  }
+  .exchange dt {
+    font-size: 15px;
+  }
+  .preview h2 {
+    font-size: 44px;
+  }
+}
+@media (max-width: 550px) {
+  .bindings span {
+    gap: 4px;
+  }
+  .bindings kbd {
+    min-width: 28px;
+    padding: 5px 7px;
+  }
+}
+footer.wrap {
+  gap: 25px;
+  font-size: 14px;
+  font-weight: 650;
+  width: min(94%, 1060px);
+  padding: 18px 25px;
+  border-radius: 27px;
+  background: #ffffffbf;
+  border: 1px solid #fff9;
+  box-shadow:
+    0 4px 24px #a240130f,
+    inset 0 1px 1px #fff;
+  backdrop-filter: blur(24px) saturate(145%);
+}
+footer span:nth-child(2) {
+  margin-right: auto;
+  font-size: 13px;
+  color: #534538;
+  font-weight: 550;
+}
+footer .brand {
+  font-size: 21px;
+  gap: 6px;
+}
+footer a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 800px) {
+  .conversation {
+    display: block;
+    max-width: 570px;
+  }
+  .questionTitle {
+    position: static;
+    text-align: center;
+    padding: 0;
+    margin-bottom: 46px;
+  }
+  .questionTitle h2 br {
+    display: none;
+  }
+  .questionTitle h2 {
+    font-size: clamp(36px, 9vw, 55px);
+  }
+  .talkArt {
+    margin: 0 auto 24px;
+    width: 132px;
+  }
+  .exchange dd {
+    gap: 8px;
+    max-width: 98%;
+  }
+  .exchange dd > span:last-child {
+    padding: 0.94em 1.11em;
+  }
+  .preview {
+    padding-bottom: 155px;
+  }
+  .tide {
+    top: auto;
+    height: 58%;
+  }
+  footer.wrap {
+    padding: 16px 18px;
+    gap: 15px;
+    font-size: 13px;
+  }
+  footer .brand {
+    font-size: 18px;
+  }
+  footer span:nth-child(2) {
+    display: none;
+  }
+  footer a:first-child {
+    margin-right: auto;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .exchange dt,
+    .exchange dd,
+    .appTile,
+    .preview > h2,
+    .preview > p {
+      animation: messageIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 23%;
+      transform-origin: bottom right;
+    }
+    .exchange dd {
+      transform-origin: bottom left;
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes messageIn {
+      from {
+        transform: translateY(45px) scale(0.88);
+        opacity: 0.03;
+      }
+    }
+    .appTile {
+      animation-name: turnKey;
+      animation-range: entry 0% cover 36%;
+    }
+    @keyframes turnKey {
+      from {
+        transform: perspective(600px) rotateX(48deg) rotate(37deg)
+          translateY(85%) scale(0.62);
+        opacity: 0.3;
+      }
+    }
+    .preview > h2,
+    .preview > p {
+      transform-origin: 50% 50%;
+      animation-range: entry 0% cover 28%;
+    }
+    .tide img {
+      animation: tideIn linear both;
+      animation-timeline: --end;
+      animation-range: entry 0% entry 96%;
+    }
+    @keyframes tideIn {
+      from {
+        transform: translateY(22%) scale(1.12);
+      }
+    }
+  }
+  @media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+    .threadProgress {
+      display: block;
+    }
+    .threadProgress div {
+      animation: readThrough linear both;
+      animation-timeline: --conversation;
+      animation-range: entry 45% exit 50%;
+    }
+    @keyframes readThrough {
+      from {
+        transform: scaleX(0.025);
+      }
+    }
+    .talkArt {
+      animation: talk linear both;
+      animation-timeline: --conversation;
+      animation-range: entry 45% exit 50%;
+    }
+    @keyframes talk {
+      from {
+        rotate: -9deg;
+      }
+      to {
+        rotate: 7deg;
+      }
+    }
+  }
+}

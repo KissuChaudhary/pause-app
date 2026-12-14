@@ -30,6 +30,8 @@
   pointer-events: none;
 }
 .wallpaper {
+  border-radius: inherit;
+  overflow: hidden;
   z-index: -1;
   user-select: none;
 }

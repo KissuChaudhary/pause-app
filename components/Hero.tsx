@@ -1,100 +1,77 @@
 "use client";
-import { useState } from "react";
 import Image from "next/image";
-import { ArrowDown, Play, Square } from "lucide-react";
-import ridge from "../public/ridge.png";
-import Demo from "./Demo";
-import { QuickReturn } from "./QuickReturn";
-import { Windows, Brand } from "./Marks";
-import { Release } from "./Release";
-
-import { Story } from "./Story";
+import { Mouse, ArrowDown } from "lucide-react";
+import { Brand, Windows } from "./Marks";
+import { Scene, ProjectChip } from "./film/Scene";
+import { useFilm } from "./film/useFilm";
+import { TryDemo } from "./TryDemo";
+import ribbons from "../public/ribbons.png";
 
 export function Hero() {
-  const [index, choose] = useState(0);
-  const [tour, play] = useState(false);
-  const [run, restart] = useState(0);
-  function start() {
-    if (tour) {
-      play(false);
-      return;
-    }
-    restart(run + 1);
-    play(true);
-    document.getElementById("demo")?.scrollIntoView({ block: "center" });
-  }
+  const ref = useFilm();
   return (
-    <>
-      <section className="hero" id="top">
-        <Image
-          className="ridge"
-          alt=""
-          src={ridge}
-          fill
-          sizes="100vw"
-          preload
-        />
-        <header className="wrap navbar">
-          <a href="#top" aria-label="Pause home">
-            <Brand />
-          </a>
-          <nav aria-label="Main">
-            <a href="#story">How it works</a>
-            <a href="#inside">Features</a>
-            <a href="#compare">Why Pause?</a>
-            <a href="#faq">FAQ</a>
-          </nav>
-          <Release compact />
-        </header>
-        <div className="wrap frame">
-          <div className="intro">
-            <div className="system">
-              <Windows /> For Windows 11
+    <section ref={ref} id="top" className="reel">
+      <div id="how" />
+      <div className="pin">
+        <div className="silk">
+          <Image src={ribbons} fill alt="" sizes="100vw" preload />
+        </div>
+        <div aria-hidden="true" className="props">
+          {[
+            "folder",
+            "bubble",
+            "keycap",
+            "alarm",
+            "pearl",
+            "spark",
+            "bead",
+            "glint",
+          ].map((name) => (
+            <div key={name} className={"prop " + name}>
+              <i />
             </div>
-            <h1>
-              A back button <br />
-              <em>for your work.</em>
-            </h1>
+          ))}
+        </div>
+        <div className="opening">
+          <header className="navbar wrap">
+            <Brand />
+            <nav>
+              <a href="#how">How it works</a>
+              <a href="#features">Features</a>
+              <a href="#answers">Questions</a>
+            </nav>
+            <a className="btn small" href="#preview">
+              <Windows />
+              {process.env.NEXT_PUBLIC_DOWNLOAD_URL
+                ? "Get Pause"
+                : "Windows preview"}
+            </a>
+          </header>
+          <h1>
+            A back button
+            <br />
+            for your work<span>.</span>
+          </h1>
+          <div className="pitch">
             <p>
-              Park a project when a call comes in. Pause spots the windows you
-              opened during the call, so you can put them aside and return to
-              your layout and next step.
+              Put a project aside. Get your windows, layout
+              <br className="wide" /> and next step back together.
             </p>
             <div className="heroActions">
-              <a className="btn" href="#demo" onClick={() => play(false)}>
-                Try the demo <ArrowDown size={17} />
+              <TryDemo />
+              <a className="watch" href="#how">
+                See how it works <ArrowDown size={16} />
               </a>
-              <button className="watch" onClick={start}>
-                {tour ? (
-                  <>
-                    <Square size={12} fill="currentColor" />
-                    Stop tour
-                  </>
-                ) : (
-                  <>
-                    <Play size={13} fill="currentColor" />
-                    Watch tour <span>0:16</span>
-                  </>
-                )}
-              </button>
             </div>
+            <small>Windows 11 · Private preview</small>
           </div>
-          <QuickReturn />
+          <a className="scrollHint" href="#how">
+            <Mouse size={19} /> Scroll to explore
+          </a>
         </div>
-      </section>
-      <Story
-        index={index}
-        set={(i) => {
-          play(false);
-          choose(i);
-        }}
-      />
-      <Demo
-        index={index}
-        key={index + "-" + run}
-        tour={tour}
-        stop={() => play(false)}
-      />
-    </>
+        <ProjectChip />
+        <Scene />
+      </div>
+    </section>
   );
 }

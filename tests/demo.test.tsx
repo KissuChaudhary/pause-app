@@ -8,9 +8,6 @@ import {
   cleanup,
 } from "@testing-library/react";
 import Demo from "../components/Demo";
-import { Appearance } from "../components/Appearance";
-import { Studio } from "../components/Studio";
-import { Shortcuts } from "../components/Shortcuts";
 afterEach(cleanup);
 const btn = (name: string | RegExp) => screen.getByRole("button", { name });
 const click = (name: string | RegExp) => fireEvent.click(btn(name));
@@ -71,36 +68,6 @@ test("empty selection blocks Enter", () => {
   fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
   assert.ok(btn("Pause 0 windows").hasAttribute("disabled"));
 });
-test("appearance responds to theme, color and side", () => {
-  render(<Appearance />);
-  for (const item of ["Light", "Peach", "Left", "Hidden"]) {
-    click(item);
-    assert.equal(btn(item).getAttribute("aria-pressed"), "true");
-  }
-});
-test("feature examples can be explored separately", () => {
-  render(<Studio />);
-  click("Resume Field notes");
-  click("Replay preview");
-  click("Right back to line 42");
-  click("Preview saved position");
-  btn("Back to details");
-  click("Wait for a build");
-  click("Simulate process exit");
-  click("Snooze 15 min");
-  screen.getByText("Reminder snoozed");
-  click("A starting point for tomorrow");
-  btn("Review 2 locations");
-  click(/Checkout.tsx/);
-  click("Review 3 locations");
-  btn("Back to selection");
-});
-test("emergency restore shows the extra key", () => {
-  render(<Shortcuts />);
-  click("Bring back all");
-  screen.getByText("Shift");
-});
-
 test("the illustrated desktop respects the selected group", () => {
   const { container } = render(<Demo />);
   const hidden = (name: string) =>
@@ -114,13 +81,6 @@ test("the illustrated desktop respects the selected group", () => {
   click("Pause 2 windows & switch");
   assert.equal(hidden("editor"), "false");
   assert.equal(hidden("paper"), "true");
-});
-test("the theme preview can be resumed and reset", () => {
-  render(<Appearance />);
-  click("Resume");
-  screen.getByText("3 windows resumed");
-  click("Reset");
-  btn("Resume");
 });
 test("tour advances through all four scenes and stops after 16s", (context) => {
   context.mock.timers.enable({ apis: ["setTimeout"] });

@@ -1,6 +1,7 @@
 const { JSDOM } = require("jsdom");
 const dom = new JSDOM("<!doctype html><html><body></body></html>", {
   url: "http://localhost",
+  pretendToBeVisual: true,
 });
 const { window } = dom;
 Object.assign(globalThis, {

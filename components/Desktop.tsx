@@ -30,8 +30,9 @@ type SceneProps = {
   step: number;
   selected: number[];
   parked: number[];
+  film?: boolean;
 };
-export function Desktop({ project, step, selected, parked }: SceneProps) {
+export function Desktop({ project, step, selected, parked, film }: SceneProps) {
   const interruption = step === 1 || step === 2;
   function away(id: number) {
     if (step === 0) return id >= 4;
@@ -136,11 +137,22 @@ export function Desktop({ project, step, selected, parked }: SceneProps) {
               <div>
                 <strong>Client chat</strong>
                 <span>
-                  {step === 0
-                    ? "Could you send my invoice?"
-                    : step === 3
-                      ? "Thanks for the quick reply!"
-                      : "I’ll need it for the meeting."}
+                  {film ? (
+                    <>
+                      <span className="requestText">
+                        Could you send my invoice?
+                      </span>
+                      <span className="thanksText">
+                        Thanks for the quick reply!
+                      </span>
+                    </>
+                  ) : step === 0 ? (
+                    "Could you send my invoice?"
+                  ) : step === 3 ? (
+                    "Thanks for the quick reply!"
+                  ) : (
+                    "I’ll need it for the meeting."
+                  )}
                 </span>
               </div>
             </div>
@@ -161,7 +173,14 @@ export function Desktop({ project, step, selected, parked }: SceneProps) {
           <Wifi />
           <Volume2 />
           <BatteryFull />
-          9:41 AM
+          {film ? (
+            <>
+              <span className="requestText">9:41 AM</span>
+              <span className="thanksText">10:02 AM</span>
+            </>
+          ) : (
+            "9:41 AM"
+          )}
         </aside>
       </div>
     </div>

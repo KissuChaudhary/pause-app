@@ -163,7 +163,7 @@ export default function Demo({
   ][step];
   return (
     <section
-      id="demo"
+      id="interactive"
       aria-label="Interactive browser demo"
       className="demo"
       onPointerDownCapture={(e) => {

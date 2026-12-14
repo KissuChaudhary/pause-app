@@ -3,12 +3,12 @@ import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/newsreader/standard-italic.css";
 import "./globals.css";
 import "./desktop.css";
-import "./studio.css";
+import "./features.css";
 import "./demo.css";
 import "./guide.css";
 import "./hero.css";
-import "./return.css";
-import "./walkthrough.css";
+import "./film.css";
+import "./ending.css";
 import "./projects.css";
 
 const domain =

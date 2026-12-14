@@ -2,11 +2,11 @@
   box-sizing: border-box;
 }
 :root {
-  --bg: #fbfbf8;
-  --ink: #15211f;
+  --bg: #fff;
+  --ink: #0d0c0c;
   --soft: #65625e;
   --line: #e6e2dc;
-  --hot: #ec4d18;
+  --hot: #ff531a;
   --mint: #ffab78;
   --display: "Manrope Variable", "Segoe UI", sans-serif;
   --serif: "Newsreader Variable", Georgia, serif;
@@ -16,6 +16,7 @@ html {
   scroll-padding-top: 28px;
 }
 body {
+  overflow-x: clip;
   color: var(--ink);
   background: var(--bg);
   font-family: var(--display);
@@ -130,7 +131,7 @@ footer a:hover {
   background: linear-gradient(#333, #171614);
   height: 50px;
   padding: 0 24px;
-  font-weight: 600;
+  font-weight: 710;
   letter-spacing: -0.32px;
   border-radius: 999px;
   color: #fff;
@@ -256,7 +257,7 @@ kbd {
   .heroActions {
     gap: 9px;
   }
-  .heroActions > * {
+  .heroActions > :is(a, button) {
     height: 44px;
     padding: 0 16px;
     font-size: 14px;
