@@ -22,7 +22,7 @@ test("the complete story, shortcuts, comparisons and answers render before inter
     screen.getByRole("heading", { name: title });
     screen.getByText(body);
   }
-  assert.equal(container.querySelectorAll("dd").length, 6);
+  assert.equal(container.querySelectorAll("dd").length, 8);
   assert.equal(container.querySelectorAll(".bindings div").length, 4);
   screen.getByText("Shift");
   screen.getByText(/Virtual desktops are handy/);
@@ -122,18 +122,41 @@ test("research keeps meeting notes open and resets when reopened", () => {
   scene.getByDisplayValue("Check the sample size in table 3");
 });
 
-test("FAQ stays readable and the final action offers a browser demo before release", () => {
+test("FAQ explains the free Windows release and the browser demo remains available", () => {
   const { container } = render(<Home />);
   const faq = screen.getByRole("region", {
     name: "Frequently asked questions",
   });
-  assert.equal(faq.querySelectorAll("dt").length, 6);
+  assert.equal(faq.querySelectorAll("dt").length, 8);
   assert.equal(faq.querySelectorAll("button,summary").length, 0);
   assert.ok(faq.textContent?.includes("stay on your PC"));
   const end = container.querySelector<HTMLElement>("#preview")!;
-  within(end).getByRole("button", { name: "Try Pause in your browser" });
-  if (!process.env.NEXT_PUBLIC_DOWNLOAD_URL) {
-    assert.match(end.textContent || "", /Private preview/);
-    assert.equal(end.querySelector("a[download]"), null);
+  within(end).getByRole("button", { name: "Try it live" });
+  within(faq).getByText(/All features are included/);
+  within(faq).getByText(/extract the whole ZIP and open Pause.exe/);
+  assert.doesNotMatch(
+    container.textContent || "",
+    /private preview|private testing/i,
+  );
+});
+
+test("all download actions link directly to the same public Windows release", () => {
+  const { container } = render(<Home />);
+  const filename = "Pause-0.8.0-win-x64.zip";
+  const releases = "https://github.com/KissuChaudhary/pause-app/releases";
+  const downloads = screen.getAllByRole("link", {
+    name: /Download Pause free for Windows 11 x64/,
+  });
+  assert.equal(downloads.length, 3);
+  for (const link of downloads) {
+    assert.equal(
+      link.getAttribute("href"),
+      releases + "/download/v0.8.0/" + filename,
+    );
+    assert.equal(link.getAttribute("download"), filename);
   }
+  const notes = container.querySelectorAll(".releaseInfo a");
+  assert.equal(notes.length, 2);
+  for (const link of notes)
+    assert.equal(link.getAttribute("href"), releases + "/tag/v0.8.0");
 });

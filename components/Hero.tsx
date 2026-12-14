@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
-import { Mouse, ArrowDown } from "lucide-react";
-import { Brand, Windows } from "./Marks";
+import { Mouse } from "lucide-react";
+import { Brand } from "./Marks";
+import { Release, ReleaseInfo } from "./Release";
 import { Scene, ProjectChip } from "./film/Scene";
 import { useFilm } from "./film/useFilm";
 import { TryDemo } from "./TryDemo";
@@ -40,12 +41,7 @@ export function Hero() {
               <a href="#features">Features</a>
               <a href="#answers">Questions</a>
             </nav>
-            <a className="btn small" href="#preview">
-              <Windows />
-              {process.env.NEXT_PUBLIC_DOWNLOAD_URL
-                ? "Get Pause"
-                : "Windows preview"}
-            </a>
+            <Release compact />
           </header>
           <h1>
             A back button
@@ -58,12 +54,10 @@ export function Hero() {
               <br className="wide" /> and next step back together.
             </p>
             <div className="heroActions">
-              <TryDemo />
-              <a className="watch" href="#how">
-                See how it works <ArrowDown size={16} />
-              </a>
+              <Release />
+              <TryDemo secondary />
             </div>
-            <small>Windows 11 · Private preview</small>
+            <ReleaseInfo />
           </div>
           <a className="scrollHint" href="#how">
             <Mouse size={19} /> Scroll to explore

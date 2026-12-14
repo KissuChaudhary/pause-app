@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   ),
   title: "Pause for Windows — A back button for your work",
   description:
-    "Pause a project on Windows 11. Review what opened during an interruption, put it aside and get your windows and next step back. Try three interactive examples.",
+    "Download Pause free for Windows 11. Put a group of windows aside and bring back your layout and next step. All features included. No account required.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

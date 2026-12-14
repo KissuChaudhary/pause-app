@@ -172,10 +172,19 @@ footer a:hover {
   padding-inline: 20px;
   gap: 8px;
 }
-.watch span {
-  font-size: 13px;
-  color: #75716b;
-  font-variant-numeric: tabular-nums;
+.releaseInfo a,
+.setupLink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.setupLink {
+  font-size: 14px;
+  margin-top: 12px;
+  font-weight: 640;
+}
+.releaseInfo a:hover,
+.setupLink:hover {
+  color: #a43c08;
 }
 dialog {
   width: min(425px, 92%);

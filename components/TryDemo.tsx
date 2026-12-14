@@ -4,9 +4,11 @@ import { MousePointer2, X } from "lucide-react";
 import Demo from "./Demo";
 export function TryDemo({
   index = 0,
+  secondary = false,
   label = "Try it live",
 }: {
   index?: number;
+  secondary?: boolean;
   label?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -14,7 +16,7 @@ export function TryDemo({
   return (
     <>
       <button
-        className="btn"
+        className={secondary ? "watch" : "btn"}
         onClick={() => {
           set(true);
           ref.current?.showModal();

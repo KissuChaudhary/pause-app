@@ -1,6 +1,14 @@
 import { Mark } from "./Marks";
 const questions = [
   [
+    "Is the whole app free?",
+    "Yes. All features are included. No account, subscription or license key. You can use Pause for personal projects or work.",
+  ],
+  [
+    "How do I install Pause?",
+    "On Windows 11 x64, extract the whole ZIP and open Pause.exe. The app is unsigned, so Windows may show a publisher warning. Press Ctrl + Alt + P to start. For updates, quit Pause from the tray and extract the new version into a fresh folder.",
+  ],
+  [
     "How does Pause know what changed?",
     "It compares open windows when you pause and when you return. A window you restore from the taskbar can count as new. A new tab inside an existing window won’t. You get the final say.",
   ],
@@ -51,7 +59,11 @@ export function Questions() {
       </div>
       <dl>
         {questions.map(([q, a]) => (
-          <div className="exchange" key={q}>
+          <div
+            className="exchange"
+            key={q}
+            id={q === "How do I install Pause?" ? "install" : undefined}
+          >
             <dt>{q}</dt>
             <dd>
               <span className="avatar">

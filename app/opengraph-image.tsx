@@ -74,7 +74,7 @@ export default async function ShareImage() {
           <span>for your work.</span>
         </div>
         <div style={{ display: "flex", fontSize: 27, color: "#243b36" }}>
-          For Windows 11　·　Pause a project and pick up where you left off
+          Free for Windows 11　·　All features included
         </div>
       </div>
     </div>,

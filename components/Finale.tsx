@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import tide from "../public/tide.png";
-import { Brand, Mark, Windows } from "./Marks";
+import { Brand, Mark } from "./Marks";
 import { TryDemo } from "./TryDemo";
-import { Release } from "./Release";
+import { Release, ReleaseInfo } from "./Release";
 export function Finale() {
   return (
     <div className="finale">
@@ -21,15 +21,13 @@ export function Finale() {
         </h2>
         <p>Your project will be right here.</p>
         <div className="heroActions">
-          <TryDemo label="Try Pause in your browser" />
-          {process.env.NEXT_PUBLIC_DOWNLOAD_URL && <Release />}
+          <Release />
+          <TryDemo secondary />
         </div>
-        <small>
-          <Windows /> Windows 11 x64 ·{" "}
-          {process.env.NEXT_PUBLIC_DOWNLOAD_URL
-            ? "Portable preview"
-            : "Private preview · v0.8"}
-        </small>
+        <ReleaseInfo />
+        <a className="setupLink" href="#install">
+          How to install Pause
+        </a>
       </section>
       <footer className="wrap">
         <a href="#top">

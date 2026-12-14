@@ -213,10 +213,7 @@
   color: #524c48;
 }
 .preview > small {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+  display: block;
   margin-top: 22px;
   font-size: 14px;
   color: #655e58;
@@ -224,13 +221,13 @@
 .preview .heroActions {
   flex-wrap: wrap;
 }
-.preview .heroActions > .btn {
+.preview .heroActions > :is(.btn, .watch) {
   min-height: 54px;
   padding: 0 28px;
   font-size: 17px;
 }
 @media (max-width: 400px) {
-  .preview .heroActions > .btn {
+  .preview .heroActions > :is(.btn, .watch) {
     font-size: 15px;
     min-height: 48px;
     padding: 0 19px;
