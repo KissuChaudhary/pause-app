@@ -295,6 +295,16 @@
     padding: 1.15em;
     width: 88%;
   }
+  .workActions button {
+    font-size: 0.84em;
+    gap: 0.24em;
+    padding-inline: 0.42em;
+    white-space: nowrap;
+  }
+  .sampleWork span {
+    font-size: 0.81em;
+    text-align: center;
+  }
   .sampleTop small {
     font-size: 0.78em;
   }

@@ -58,7 +58,7 @@ function Code() {
       </div>
       <span className="locator">
         <MapPin size={19} />
-        Line 42, column 5
+        Line 42, column 7
       </span>
     </div>
   );
@@ -110,8 +110,9 @@ export function Features() {
           <Code />
           <h3>Remember the exact line.</h3>
           <p>
-            Attach a link, folder or file to your project. The optional VS Code
-            extension lets you copy a line and column to open again later.
+            Copy your position with the optional VS Code extension and paste it
+            into Attach. Click the filename on the workspace to jump back to
+            that line and column.
           </p>
         </article>
       </div>
@@ -120,17 +121,17 @@ export function Features() {
         <article>
           <h3>Leave a starting point for tomorrow.</h3>
           <p>
-            Save a checkpoint before shutdown. Next time, review the files,
-            folders and links you attached. Pause flags files whose size or
-            timestamp changed.
+            Leave yourself a note like “Finish the checkout animation.” Attach
+            the files you’ll need and click <strong>Keep for later</strong>.
           </p>
           <p>
-            Set a focus timer to return to the project, or leave a cue that
-            appears when you reopen a folder.
+            After you resume, your note and files stay together under
+            <strong> Saved for later</strong>. If a file changed, Pause flags it
+            before you reopen it.
           </p>
           <p>
-            Save your edits first. A checkpoint can’t recreate a closed tab or a
-            running process.
+            Restarted Windows? Open History to choose which apps and files to
+            reopen. Save your edits before you quit.
           </p>
         </article>
       </div>

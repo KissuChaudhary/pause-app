@@ -198,6 +198,7 @@ export function Workspace() {
   const [parked, setParked] = useState<string[]>([]);
   const [last, setLast] = useState<string[]>([]);
   const paused = parked.length > 0;
+  const [kept, setKept] = useState(false);
   function change(next: string[]) {
     setLast(parked);
     setParked(next);
@@ -229,9 +230,16 @@ export function Workspace() {
             ),
           )}
         </div>
-        <span>Next · Finish the checkout animation</span>
+        <span aria-live="polite">
+          {kept ? "Saved for later" : "Next"} · Finish the checkout animation
+        </span>
       </div>
       <div className="workActions">
+        {paused && (
+          <button aria-pressed={kept} onClick={() => setKept(!kept)}>
+            {kept ? <><Check /> Saved</> : "Keep for later"}
+          </button>
+        )}
         {last.length > 0 && (
           <button
             onClick={() => {

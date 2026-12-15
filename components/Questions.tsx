@@ -16,7 +16,7 @@ const questions = [
       before opening it. On Windows 11 x64, run Pause-0.1-Setup.exe to install
       per-user or extract the ZIP and open Pause.exe. Updating? Quit Pause from
       the tray first. After installing, open Settings → System and look for
-      Pause 0.1 · Notch 00.6.
+      Pause 0.1 · Notch 00.7.1.
     </>,
   ],
   [
@@ -37,7 +37,7 @@ const questions = [
   ],
   [
     "Will it remember a project after a restart?",
-    "Save a checkpoint for files, folders, links and a next step. Session snapshots also let you review apps and locations to reopen after a Windows restart. Neither can recover unsaved edits or running processes.",
+    "Yes. Choose Keep for later on a workspace to save a next step, even without attachments. Find it in Workspaces under Saved for later. After a Windows restart, History also lets you review a previous session and choose what to reopen. Save your documents first. Pause can’t recover unsaved edits or running processes.",
   ],
   [
     "Can I change how the notch looks?",

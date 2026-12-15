@@ -31,7 +31,7 @@ test("the complete story, shortcuts, comparisons and answers render before inter
   screen.getByText("Shift");
   screen.getByText(/When a quick question/);
   screen.getByRole("heading", { name: "Peek. Pull. Let go." });
-  screen.getByText(/Pause 0.1 · Notch 00.6/);
+  screen.getByText(/Pause 0.1 · Notch 00.7.1/);
   screen.getByRole("heading", {
     name: /The utility notch Windows 11 is missing/,
   });
@@ -248,12 +248,15 @@ test("the six sample tools change only their own sample data", () => {
   click("Close demo");
   demo = open("workspaces");
   click("Pause 3 windows");
+  click("Keep for later");
+  demo.getByText("Saved for later · Finish the checkout animation");
   click("Resume Figma");
   demo.getByText("2 parked");
   click("Undo");
   demo.getByText("3 parked");
   click("Resume project");
   demo.getByText("Checkout redesign");
+  demo.getByText("Saved for later · Finish the checkout animation");
   for (const link of container.querySelectorAll('a[href^="/features#"]')) {
     assert.ok(
       collection.some((g) => link.getAttribute("href") === "/features#" + g.id),
@@ -300,6 +303,12 @@ test("every category has a working anchor, and search can narrow and restore the
     screen.getByText(result);
     assert.equal(container.querySelectorAll(".appPreview").length, 0);
   }
+  filter("Keep for later");
+  screen.getByText("Keep for later");
+  filter("update baseline");
+  screen.getByText("Review changes");
+  filter("session snapshots");
+  screen.getByText("Control session snapshots");
   filter("OCR");
   screen.getByText("Copy text offline");
   filter("pdf rotate");

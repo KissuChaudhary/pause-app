@@ -48,6 +48,10 @@ export const collection: Group[] = [
         "Type a note and press Enter to pause. Drop in files, folders or a link, or set a reminder. Press F2 on a parked workspace to edit its name, note or reminder in place.",
       ],
       [
+        "Keep for later",
+        "Click an attached filename on the workspace to open it. Choose Keep for later to keep the next step and attachments after Resume. Open Saved on the card or find the copy under Saved for later in Workspaces.",
+      ],
+      [
         "Resume alongside your work",
         "Resume brings back a project in its previous layout and leaves your current windows alone. Click a smaller project’s name to resume it, or drag from Resume to another row and release there.",
       ],
@@ -262,7 +266,7 @@ export const collection: Group[] = [
     items: [
       [
         "Quick jump",
-        "Find an open window, resume a workspace or look up a checkpoint, Shelf item, cue or agent. Start timers and create cues from the same keyboard-driven search.",
+        "Find an open window, resume a workspace or look up a saved project, Shelf item, cue or agent. Start timers and create cues from the same keyboard-driven search.",
       ],
       [
         "Calculate and convert",
@@ -284,26 +288,39 @@ export const collection: Group[] = [
   },
   {
     id: "continuity",
-    name: "Checkpoints",
+    name: "Saved work",
     icon: PanelsTopLeft,
-    heading: "Leave a starting point for tomorrow.",
-    path: "Folder icon  /  Checkpoints & Recent",
+    heading: "Pick up where you left off.",
+    path: "Workspaces → Saved for later  /  View history",
     items: [
       [
-        "Remember locations",
-        "Attach up to 12 local files, folders or web links to a project. The optional bundled VS Code extension copies a saved file’s line and column for later.",
+        "Save a next step",
+        "Choose Keep for later on a workspace, or open History → New saved item to start with just a note. These saved copies are your checkpoints. Recent returns last until you quit.",
+      ],
+      [
+        "Attach files and folders",
+        "Drop files, folders or a web link onto a workspace or into the pause review. Attach accepts up to 12 locations. If one can’t be added, the others stay. Undo removes the batch.",
+      ],
+      [
+        "Return to a line in VS Code",
+        "Use Pause: Copy working position in the optional VS Code extension. Paste the path, line and column into Attach and press Enter. Click the filename on the workspace to jump back.",
+      ],
+      [
+        "Find and edit saved work",
+        "Workspaces shows up to three recent saved copies after you resume. Search by name, note or filename in History or with Ctrl + Alt + K. Press F2 to edit a saved copy. Undo a deletion within eight seconds.",
       ],
       [
         "Review changes",
-        "Check names, sizes and timestamps for changes since you attached a file or folder. Review recent returns, then choose which locations to reopen.",
+        "Pause checks names, sizes and modification times when you revisit saved work. Changed files start unchecked. Choose Open saved position to revisit a line that may have moved, Update baseline to compare future changes from now, or Locate to replace a missing path.",
       ],
       [
-        "Save a checkpoint",
-        "Keep a named set of resources and the next step after you close the apps. Changed items need explicit selection. Clearing recent returns leaves saved checkpoints intact.",
+        "Review a previous session",
+        "After a restart, open History and choose a session. Only unchanged, verified local attachments start selected. Apps, links and loose Shelf items wait for your choice. Retry failed skips successful requests. Save your edits before restarting.",
+        "recovery",
       ],
       [
-        "Session snapshots",
-        "Take a snapshot now or enable automatic snapshots. After a Windows restart, review which available apps and locations to reopen. Save edits first. A snapshot can’t restore unsaved content or a running process.",
+        "Control session snapshots",
+        "Save snapshot captures app names and paths, parked projects, notes and saved locations on this PC. Pause keeps up to five snapshots and omits window titles. In Settings → Behavior, switch off automatic snapshots or choose whether to include Shelf locations. Shelf starts off for new users.",
       ],
     ],
   },

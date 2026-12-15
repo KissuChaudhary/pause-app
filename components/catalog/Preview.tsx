@@ -6,7 +6,7 @@ const previews: Record<string, Shot[]> = {
     [
       "workspace-home",
       447,
-      "Workspace Home with Quick pause, Resume and Switch",
+      "A parked workspace with Resume, Switch and Keep for later",
     ],
   ],
   switch: [
@@ -52,7 +52,10 @@ const previews: Record<string, Shot[]> = {
     ],
   ],
   continuity: [
-    ["checkpoints", 493, "Two saved checkpoints and their next steps"],
+    ["saved-work", 513, "History with a recent return, saved work and a previous session"],
+  ],
+  recovery: [
+    ["previous-session", 513, "Three ready files selected and a changed editor position left unchecked"],
   ],
   developers: [
     [
