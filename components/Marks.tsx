@@ -21,7 +21,7 @@ export function Brand() {
   return (
     <span className="brand">
       <Mark />
-      Pause
+      Midstep
     </span>
   );
 }

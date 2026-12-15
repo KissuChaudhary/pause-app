@@ -30,7 +30,7 @@ export function Local() {
           <h3>It stays on your PC.</h3>
           <p>
             OCR, redaction and PDF tools process files locally. Clipboard
-            history is off by default. Pause sends no usage telemetry.
+            history is off by default. Midstep sends no usage telemetry.
           </p>
         </article>
       </div>

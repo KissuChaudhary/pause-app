@@ -87,7 +87,7 @@ export const collection: Group[] = [
     items: [
       [
         "Catch a screenshot",
-        "Start a snip in Pause or use Windows Snipping Tool. When the screenshot saves, a thumbnail appears in the notch. Hover to keep it there or drag it into another app.",
+        "Start a snip in Midstep or use Windows Snipping Tool. When the screenshot saves, a thumbnail appears in the notch. Hover to keep it there or drag it into another app.",
       ],
       [
         "Copy text offline",
@@ -166,7 +166,7 @@ export const collection: Group[] = [
     items: [
       [
         "Compress images",
-        "Drop an image on Compress and check the size savings before sharing the copy. Pause keeps transparency where needed and reports when an image is already small.",
+        "Drop an image on Compress and check the size savings before sharing the copy. Midstep keeps transparency where needed and reports when an image is already small.",
       ],
       [
         "Convert and strip metadata",
@@ -249,11 +249,11 @@ export const collection: Group[] = [
       ],
       [
         "Context cues",
-        "Create a reminder from the active app. Match an app, part of a window title or a folder, or leave it open to any context. Add a time like “in 25m” or “tomorrow 9am”.",
+        "Press Ctrl + Alt + C in a document or folder. Write your note, check the target and press Enter. In the Midstep preview, add “in 25m” to wait for both the time and the matching document.",
       ],
       [
         "Act when ready",
-        "Defer, reactivate, complete or delete a cue. Snooze a reminder or review pending notifications in the header while your current draft stays in place.",
+        "Snooze a cue or mark it done. In the Midstep preview, click a verified folder to open it, undo a completion or restore a note from Completed for up to 14 days (50 notes).",
       ],
     ],
   },
@@ -303,7 +303,7 @@ export const collection: Group[] = [
       ],
       [
         "Return to a line in VS Code",
-        "Use Pause: Copy working position in the optional VS Code extension. Paste the path, line and column into Attach and press Enter. Click the filename on the workspace to jump back.",
+        "Run Copy working position in the optional VS Code extension. Look under Midstep or, in earlier versions, Pause. Paste the path, line and column into Attach and press Enter. Click the filename on the workspace to jump back.",
       ],
       [
         "Find and edit saved work",
@@ -311,7 +311,7 @@ export const collection: Group[] = [
       ],
       [
         "Review changes",
-        "Pause checks names, sizes and modification times when you revisit saved work. Changed files start unchecked. Choose Open saved position to revisit a line that may have moved, Update baseline to compare future changes from now, or Locate to replace a missing path.",
+        "Midstep checks names, sizes and modification times when you revisit saved work. Changed files start unchecked. Choose Open saved position to revisit a line that may have moved, Update baseline to compare future changes from now, or Locate to replace a missing path.",
       ],
       [
         "Review a previous session",
@@ -320,7 +320,7 @@ export const collection: Group[] = [
       ],
       [
         "Control session snapshots",
-        "Save snapshot captures app names and paths, parked projects, notes and saved locations on this PC. Pause keeps up to five snapshots and omits window titles. In Settings → Behavior, switch off automatic snapshots or choose whether to include Shelf locations. Shelf starts off for new users.",
+        "Save snapshot captures app names and paths, parked projects, notes and saved locations on this PC. Midstep keeps up to five snapshots and omits window titles. In Settings → Behavior, switch off automatic snapshots or choose whether to include Shelf locations. Shelf starts off for new users.",
       ],
     ],
   },
@@ -333,7 +333,7 @@ export const collection: Group[] = [
     items: [
       [
         "Follow a running job",
-        "Pick a process by name or PID while parking a project. Pause alerts you when it exits so you can check the result. An exit alone doesn’t indicate success.",
+        "Pick a process by name or PID while parking a project. Midstep alerts you when it exits so you can check the result. An exit alone doesn’t indicate success.",
       ],
       [
         "Coding agent alerts",
@@ -370,7 +370,7 @@ export const collection: Group[] = [
       ],
       [
         "Movement and controls",
-        "Choose hover or click only. Choose Glide or reduced motion, hide Pause in fullscreen and start it with Windows. Hover or focus an icon to see its hint in the header.",
+        "Choose hover or click only. Choose Glide or reduced motion, hide Midstep in fullscreen and start it with Windows. Hover or focus an icon to see its hint in the header.",
       ],
       [
         "Set your shortcuts",

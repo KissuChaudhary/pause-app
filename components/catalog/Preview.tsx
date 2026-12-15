@@ -69,8 +69,8 @@ const previews: Record<string, Shot[]> = {
   focus: [
     [
       "editor",
-      363,
-      "The context cue editor with an optional app, window title, folder and time",
+      241,
+      "Midstep New cue composer targeting Estimate.xlsx in Excel when you return, with time chip and Edit rule",
     ],
   ],
   pdf: [["pdf", 479, "The PDF Studio merge queue and output filename"]],

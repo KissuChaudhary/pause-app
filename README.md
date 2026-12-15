@@ -1,6 +1,6 @@
-# Pause for Windows
+# Midstep for Windows
 
-Next.js landing page for the Pause desktop utility. The browser demo uses fictional windows and temporary React state. It never reads or changes the visitor’s desktop. Refresh to clear the demo.
+Next.js landing page for the Midstep (formerly Pause) desktop utility. The browser demo uses fictional windows and temporary React state. It never reads or changes the visitor’s desktop. Refresh to clear the demo.
 
 ## Local development
 
@@ -15,7 +15,7 @@ Use Node.js 24.15 or newer on the 24.x LTS line and npm. Run `npm ci`, then `npm
 
 Import the repository root using the Next.js preset and default build settings. No secrets or environment variables are required for the public download. The fonts and illustrations ship with this repository. Social cards use the Vercel production host automatically. For a custom domain set `SITE_URL` to the full HTTPS origin before deploying.
 
-[Download Pause 0.1 for Windows 11 x64](https://github.com/KissuChaudhary/pause-app/releases/download/v0.1/Pause-0.1-Setup.exe) for free. Run the per-user installer (no administrator prompt required), or use the [portable ZIP](https://github.com/KissuChaudhary/pause-app/releases/download/v0.1/Pause-0.1-win-x64.zip). Both builds are unsigned. [Release notes and checksums](https://github.com/KissuChaudhary/pause-app/releases/tag/v0.1).
+[Download Pause 0.1 (public release before Midstep cutover) for Windows 11 x64](https://github.com/KissuChaudhary/pause-app/releases/download/v0.1/Pause-0.1-Setup.exe) for free. Run the per-user installer (no administrator prompt required), or use the [portable ZIP](https://github.com/KissuChaudhary/pause-app/releases/download/v0.1/Pause-0.1-win-x64.zip). Both builds are unsigned. [Release notes and checksums](https://github.com/KissuChaudhary/pause-app/releases/tag/v0.1).
 
 For a new release, publish the `.exe` installer, portable ZIP and their SHA-256 files on GitHub Releases first. Verify the public downloads, then update the version and size in `components/Release.tsx` and check the download tests. The GitHub source archives contain this website only.
 

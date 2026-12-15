@@ -33,7 +33,7 @@ export function Finale() {
         <a href="#top">
           <Brand />
         </a>
-        <span>© 2026 Pause</span>
+        <span>© 2026 Midstep</span>
         <a href="/features">Features</a>
         <a href="#answers">FAQ</a>
         <a href="#top">

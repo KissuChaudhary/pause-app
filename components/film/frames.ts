@@ -51,7 +51,7 @@ export const tools = {
     before: "live",
     after: "muted",
     height: 447,
-    point: [24, 63],
+    point: [24, 65],
   },
   commands: {
     id: "commands",

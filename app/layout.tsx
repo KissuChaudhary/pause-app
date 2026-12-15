@@ -21,11 +21,12 @@ const domain =
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.SITE_URL ||
-      (domain ? "https://" + domain : "http://localhost:3000"),
+      (domain ? "https://" + domain : "https://midstep.app"),
   ),
-  title: "Pause — The utility notch Windows 11 is missing",
+  applicationName: "Midstep",
+  title: "Midstep — The utility notch Windows 11 is missing",
   description:
-    "Park a workspace, catch coding agent alerts, merge PDFs and redact screenshots from one notch. Free for Windows 11, with local processing and no account.",
+    "Midstep for Windows 11. Park a workspace, catch coding agent alerts, merge PDFs and redact screenshots from one notch. Free for Windows 11, with local processing and no account.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

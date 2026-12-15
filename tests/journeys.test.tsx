@@ -32,6 +32,8 @@ test("the complete story, shortcuts, comparisons and answers render before inter
   screen.getByText(/When a quick question/);
   screen.getByRole("heading", { name: "Peek. Pull. Let go." });
   screen.getByText(/Pause 0.1 · Notch 00.7.1/);
+  screen.getByText(/Midstep is the new name for Pause/);
+  assert.ok(screen.getAllByText("Midstep").length > 0);
   screen.getByRole("heading", {
     name: /The utility notch Windows 11 is missing/,
   });

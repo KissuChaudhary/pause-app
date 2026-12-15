@@ -7,16 +7,16 @@ import { Directory } from "../../components/catalog/Directory";
 import "./directory.css";
 
 export const metadata: Metadata = {
-  title: "All features — Pause for Windows",
+  title: "All features — Midstep for Windows",
   description:
-    "Find every tool in the Pause notch. Browse workspace switching, local PDF and image tools, calls, focus, clipboard, developer tools and Windows shortcuts.",
+    "Find every tool in the Midstep notch. Browse workspace switching, local PDF and image tools, calls, focus, clipboard, developer tools and Windows shortcuts.",
 };
 export default function FeaturesPage() {
   return (
     <main id="top" className="directory">
       <div className="directoryBanner">
         <header className="navbar wrap">
-          <Link href="/" aria-label="Pause home">
+          <Link href="/" aria-label="Midstep home">
             <Brand />
           </Link>
           <nav>
@@ -32,13 +32,13 @@ export default function FeaturesPage() {
           <h1>
             Inside the notch<span>.</span>
           </h1>
-          <p>Every Pause tool and where to find it.</p>
+          <p>Every Midstep tool and where to find it.</p>
         </div>
       </div>
       <Directory />
       <div className="directoryEnd">
         <h2>
-          Put Pause to work<span>.</span>
+          Put Midstep to work<span>.</span>
         </h2>
         <div className="heroActions">
           <Release />

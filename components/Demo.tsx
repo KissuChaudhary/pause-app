@@ -65,7 +65,7 @@ export default function Demo({
     ["Handle the interruption", project.detail, ""],
     [
       "Review what changed",
-      "Pause suggests the two new windows. Choose which to keep open.",
+      "Midstep suggests the two new windows. Choose which to keep open.",
       "R",
     ],
     [

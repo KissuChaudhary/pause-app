@@ -17,7 +17,7 @@ export function Release({ compact = false }: { compact?: boolean }) {
       aria-label="Download Pause installer free for Windows 11 x64 (unsigned EXE, 73 MB)"
     >
       <Windows />
-      {compact ? "Get Pause free" : "Download free"}
+      {compact ? "Get Midstep free" : "Download free"}
     </a>
   );
 }
@@ -25,7 +25,7 @@ export function Release({ compact = false }: { compact?: boolean }) {
 export function ReleaseInfo() {
   return (
     <small className="releaseInfo">
-      Windows 11 x64 · Unsigned installer (.exe, 73 MB) ·{" "}
+      Windows 11 x64 · Pause 0.1 · Unsigned EXE, 73 MB ·{" "}
       <a href={portableDownload} download={portableFile}>
         Portable ZIP
       </a>{" "}

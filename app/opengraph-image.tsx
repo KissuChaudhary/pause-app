@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 export const alt =
-  "Pause for Windows. The utility notch Windows 11 is missing.";
+  "Midstep for Windows. The utility notch Windows 11 is missing.";
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
 
@@ -58,7 +58,7 @@ export default async function ShareImage() {
               />
             ))}
           </div>
-          Pause
+          Midstep
         </div>
         <div
           style={{

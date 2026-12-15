@@ -126,7 +126,7 @@ export function Features() {
           </p>
           <p>
             After you resume, your note and files stay together under
-            <strong> Saved for later</strong>. If a file changed, Pause flags it
+            <strong> Saved for later</strong>. If a file changed, Midstep flags it
             before you reopen it.
           </p>
           <p>
@@ -138,7 +138,7 @@ export function Features() {
       <div className="examples" id="demo">
         <h2>Take a detour.</h2>
         <p>
-          See which windows Pause suggests when you switch back. Your real
+          See which windows Midstep suggests when you switch back. Your real
           desktop stays untouched.
         </p>
         <div>

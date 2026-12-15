@@ -28,7 +28,7 @@ export function TryDemo({
       <dialog
         className="playground"
         ref={ref}
-        aria-label="Try Pause in your browser"
+        aria-label="Try Midstep in your browser"
         onClose={() => set(false)}
         onClick={(e) => {
           if (e.target === ref.current) ref.current.close();

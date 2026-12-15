@@ -1,5 +1,5 @@
 import { Mark } from "./Marks";
-const installQuestion = "Why is Pause unsigned? How do I install it?";
+const installQuestion = "Why does the download still say Pause?";
 const questions = [
   [
     "Is the whole app free?",
@@ -8,7 +8,8 @@ const questions = [
   [
     installQuestion,
     <>
-      Pause v0.1 ships without a code-signing certificate. Windows may show an
+      Midstep is the new name for Pause. The public v0.1 download still uses the
+      Pause name. It’s unsigned, so Windows may show an
       unknown publisher warning. Compare the file’s SHA-256 hash with the{" "}
       <a href="https://github.com/KissuChaudhary/pause-app/releases/tag/v0.1">
         release checksums
@@ -24,12 +25,12 @@ const questions = [
     "Hover at the top of your screen for a peek. Click to keep the notch open, or pull down and release over a tool. Drag a file there to see what you can do with it. Ctrl + Alt + K opens Command Studio.",
   ],
   [
-    "Does Pause upload my files?",
+    "Does Midstep upload my files?",
     "Your files, screenshots and notes stay on your PC. Text recognition, image tools and PDF processing run locally. Clipboard history is optional. Checking for updates or downloading a tool pack needs an internet connection. Connected coding tools use their own services.",
   ],
   [
-    "What does Pause do to my windows?",
-    "Pause minimizes windows without closing them. Press Ctrl + Alt + P to choose which ones. Right-click your chat or call window to keep it open just this time, until it closes, or every time you pause.",
+    "What does Midstep do to my windows?",
+    "Midstep minimizes windows without closing them. Press Ctrl + Alt + P to choose which ones. Right-click your chat or call window to keep it open just this time, until it closes, or every time you pause.",
   ],
   [
     "Can I get my windows back?",
@@ -37,11 +38,11 @@ const questions = [
   ],
   [
     "Will it remember a project after a restart?",
-    "Yes. Choose Keep for later on a workspace to save a next step, even without attachments. Find it in Workspaces under Saved for later. After a Windows restart, History also lets you review a previous session and choose what to reopen. Save your documents first. Pause can’t recover unsaved edits or running processes.",
+    "Yes. Choose Keep for later on a workspace to save a next step, even without attachments. Find it in Workspaces under Saved for later. After a Windows restart, History also lets you review a previous session and choose what to reopen. Save your documents first. Midstep can’t recover unsaved edits or running processes.",
   ],
   [
     "Can I change how the notch looks?",
-    "Choose a top notch or a floating Island, set its size, theme and accent, and switch between Glide and reduced motion. You can also turn off hover or hide Pause in fullscreen.",
+    "Choose a top notch or a floating Island, set its size, theme and accent, and switch between Glide and reduced motion. You can also turn off hover or hide Midstep in fullscreen.",
   ],
 ] as const;
 export function Questions() {
