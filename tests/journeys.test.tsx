@@ -30,6 +30,8 @@ test("the complete story, shortcuts, comparisons and answers render before inter
   assert.equal(container.querySelectorAll(".bindings div").length, 7);
   screen.getByText("Shift");
   screen.getByText(/When a quick question/);
+  screen.getByRole("heading", { name: "Peek. Pull. Let go." });
+  screen.getByText(/Pause 0.1 · Notch 00.6/);
   screen.getByRole("heading", {
     name: /The utility notch Windows 11 is missing/,
   });
@@ -246,6 +248,10 @@ test("the six sample tools change only their own sample data", () => {
   click("Close demo");
   demo = open("workspaces");
   click("Pause 3 windows");
+  click("Resume Figma");
+  demo.getByText("2 parked");
+  click("Undo");
+  demo.getByText("3 parked");
   click("Resume project");
   demo.getByText("Checkout redesign");
   for (const link of container.querySelectorAll('a[href^="/features#"]')) {
@@ -280,6 +286,19 @@ test("every category has a working anchor, and search can narrow and restore the
     const link = screen.getByRole("link", { name: group.name });
     assert.equal(link.getAttribute("href"), "#" + group.id);
     assert.ok(container.querySelector("#" + group.id));
+  }
+  assert.equal(container.querySelectorAll("#workspaces img").length, 2);
+  for (const [query, result] of [
+    ["quick pause", "Quick pause"],
+    ["keep open", "Keep an app open"],
+    ["one window", "Return one window"],
+    ["move windows", "Add or move windows"],
+    ["pull down", "Pull down to jump"],
+    ["ctrl + tab", "Navigate by keyboard"],
+  ]) {
+    filter(query);
+    screen.getByText(result);
+    assert.equal(container.querySelectorAll(".appPreview").length, 0);
   }
   filter("OCR");
   screen.getByText("Copy text offline");

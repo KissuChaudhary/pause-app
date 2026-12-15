@@ -14,7 +14,7 @@ function DeskStack() {
       <NativeScreen tool={tools.workspaces} />
       <Image src={coast} alt="" fill sizes="(max-width:800px) 100vw, 1150px" />
       <div className="shelf">
-        {["Product launch", "Client invoice", "Field notes"].map((name, i) => (
+        {["Storefront", "Client proposal", "Field notes"].map((name, i) => (
           <div className="ticket" key={name}>
             <Brand />
             <strong>{name}</strong>
@@ -30,8 +30,8 @@ function DeskStack() {
             <small>
               {
                 [
-                  "Finish the checkout animation",
-                  "Send the revised total",
+                  "Review the checkout flow",
+                  "Send the revised estimate",
                   "Choose three cover photos",
                 ][i]
               }
@@ -97,7 +97,8 @@ export function Features() {
           }
         >
           When a quick question turns into a second project, park the first one.
-          Get a nudge when your build finishes and pick up where you left off.
+          Keep chat open, leave a next step and pick up right where you left
+          off.
         </PillarIntro>
       </div>
       <Scene tool={tools.workspaces}>
@@ -136,8 +137,8 @@ export function Features() {
       <div className="examples" id="demo">
         <h2>Take a detour.</h2>
         <p>
-          Try a workspace switch in your browser. Your real desktop stays
-          untouched.
+          See which windows Pause suggests when you switch back. Your real
+          desktop stays untouched.
         </p>
         <div>
           <TryDemo label="Checkout" />

@@ -15,12 +15,13 @@ const questions = [
       </a>{" "}
       before opening it. On Windows 11 x64, run Pause-0.1-Setup.exe to install
       per-user or extract the ZIP and open Pause.exe. Updating? Quit Pause from
-      the tray first.
+      the tray first. After installing, open Settings → System and look for
+      Pause 0.1 · Notch 00.6.
     </>,
   ],
   [
     "Where do I start?",
-    "Move to the top of your screen to open the notch. Drag a file there to see what you can do with it, or press Ctrl + Alt + K to find a tool. Ctrl + Alt + P parks a project.",
+    "Hover at the top of your screen for a peek. Click to keep the notch open, or pull down and release over a tool. Drag a file there to see what you can do with it. Ctrl + Alt + K opens Command Studio.",
   ],
   [
     "Does Pause upload my files?",
@@ -28,11 +29,11 @@ const questions = [
   ],
   [
     "What does Pause do to my windows?",
-    "It minimizes the windows you choose. They stay on the taskbar. When you switch back, Pause suggests newly visible windows to park. You decide what stays open.",
+    "Pause minimizes windows without closing them. Press Ctrl + Alt + P to choose which ones. Right-click your chat or call window to keep it open just this time, until it closes, or every time you pause.",
   ],
   [
     "Can I get my windows back?",
-    "Yes. Resume a project, open an individual window from the taskbar or choose Bring back all in the tray. Undo reverses the last supported action. Save your edits as usual.",
+    "Yes. Resume a group alongside your current work, or click its thumbnail to bring back one window. Switch lets you park the interruption first. Press Ctrl + Alt + Shift + R to restore all available groups.",
   ],
   [
     "Will it remember a project after a restart?",

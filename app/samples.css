@@ -261,7 +261,24 @@
   height: 100%;
 }
 .sampleWork > div {
-  margin-bottom: 0.85em;
+  margin-block: 0.7em;
+  min-height: 4.4em;
+}
+.sampleWork button {
+  flex-direction: column;
+  min-width: 5.8em;
+  font-size: 0.8em;
+}
+.sampleWork button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.workActions {
+  display: flex;
+  gap: 0.5em;
+}
+.workActions .doIt {
+  flex: 1;
 }
 .sampleWork .appIcon {
   width: 2.1em;

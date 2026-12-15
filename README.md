@@ -25,6 +25,13 @@ The stacked dock jumps to feature demonstrations. The six comparisons under the 
 
 The hands-on samples cover screenshot redaction, PDF order, mic and volume controls, agent alerts, color formats and workspace parking. The workspace examples cover checkout, design and research. The /features directory shows all entries before filtering. Edit components/catalog/collection.ts to update the guide. The screenshots in public/notch come from native test fixtures. The Windows app only offers windows it can identify, and the user confirms the switch.
 
+## After each feature update
+
+1. Compare the tested Windows build with the homepage, interactive examples, shortcut list, FAQ and searchable feature guide. Show the most useful new action on the homepage and keep the exact controls and exceptions in the guide.
+2. Refresh affected screenshots with native fixtures using sample data. Preserve the top edge and remove only transparent canvas padding. Check the scroll sequence in both directions, reduced motion, and desktop and mobile layouts.
+3. Check the linked release before promising availability. When publishing downloads, verify both public binaries against the tested build and update the release notes, installer size, version check and SHA-256 files together.
+4. Run the tests, type check, lint and production build. Verify the deployed homepage, guide search, affected interactive example and download links.
+
 ## Manual checks
 
 1. Scroll in both directions, stopping at each transition. Check that each dock link lands on the correct tool, the action reverses and captions fit on narrow screens.

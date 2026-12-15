@@ -69,6 +69,16 @@ function matches(query: string) {
     .filter((group) => group.items.length > 0);
 }
 
+function itemGroups(items: Group["items"], filtered: boolean) {
+  const parts: { preview?: string; rows: Group["items"] }[] = [];
+  for (const row of items) {
+    const preview = filtered ? undefined : row[2];
+    if (!parts.length || preview) parts.push({ preview, rows: [] });
+    parts[parts.length - 1].rows.push(row);
+  }
+  return parts;
+}
+
 export function Directory() {
   const [term, search] = useState("");
   const [active, setActive] = useState(collection[0].id);
@@ -154,14 +164,19 @@ export function Directory() {
                 <h2>{heading}</h2>
                 <p>{path}</p>
                 {!term.trim() && <Preview section={id} />}
-                <dl>
-                  {items.map(([title, description]) => (
-                    <div key={title}>
-                      <dt>{title}</dt>
-                      <dd>{description}</dd>
-                    </div>
-                  ))}
-                </dl>
+                {itemGroups(items, !!term.trim()).map(({ preview, rows }) => (
+                  <div key={preview ?? id}>
+                    {preview && <Preview section={preview} />}
+                    <dl>
+                      {rows.map(([title, description]) => (
+                        <div key={title}>
+                          <dt>{title}</dt>
+                          <dd>{description}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
                 <a className="backIndex" href="#top">
                   Back to categories ↑
                 </a>

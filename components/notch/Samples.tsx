@@ -194,32 +194,66 @@ export function ColorStudio() {
 }
 
 export function Workspace() {
-  const [paused, pause] = useState(false);
+  const apps = ["VS Code", "Chrome", "Figma"];
+  const [parked, setParked] = useState<string[]>([]);
+  const [last, setLast] = useState<string[]>([]);
+  const paused = parked.length > 0;
+  function change(next: string[]) {
+    setLast(parked);
+    setParked(next);
+  }
   return (
     <>
-      <Top title="Product launch" detail={paused ? "Parked" : "3 windows"} />
+      <Top
+        title="Product launch"
+        detail={paused ? parked.length + " parked" : "3 windows"}
+      />
       <div className="sampleWork">
+        <strong aria-live="polite">
+          {paused ? "Bring back one window" : "Checkout redesign"}
+        </strong>
         <div>
-          {[0, 1, 2].map((i) => (
-            <AppIcon key={i} id={i} />
-          ))}
+          {apps.map((name, i) =>
+            paused ? (
+              <button
+                key={name}
+                aria-label={"Resume " + name}
+                disabled={!parked.includes(name)}
+                onClick={() => change(parked.filter((app) => app !== name))}
+              >
+                <AppIcon id={i} />
+                {parked.includes(name) ? name : "Open"}
+              </button>
+            ) : (
+              <AppIcon key={name} id={i} />
+            ),
+          )}
         </div>
-        <strong>{paused ? "Ready when you are" : "Checkout redesign"}</strong>
         <span>Next · Finish the checkout animation</span>
       </div>
-      <button className="doIt" onClick={() => pause(!paused)}>
-        {paused ? (
-          <>
-            <Play />
-            Resume project
-          </>
-        ) : (
-          <>
-            <Pause />
-            Pause 3 windows
-          </>
+      <div className="workActions">
+        {last.length > 0 && (
+          <button
+            onClick={() => {
+              setParked(last);
+              setLast([]);
+            }}
+          >
+            Undo
+          </button>
         )}
-      </button>
+        <button className="doIt" onClick={() => change(paused ? [] : apps)}>
+          {paused ? (
+            <>
+              <Play /> Resume project
+            </>
+          ) : (
+            <>
+              <Pause /> Pause 3 windows
+            </>
+          )}
+        </button>
+      </div>
     </>
   );
 }

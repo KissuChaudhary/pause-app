@@ -12,6 +12,12 @@ Object.assign(globalThis, {
   Node: window.Node,
   getComputedStyle: window.getComputedStyle,
 });
+require.extensions[".css"] = (module) => {
+  module.exports = new Proxy(
+    {},
+    { get: (_, key) => (key === "__esModule" ? false : key) },
+  );
+};
 require.extensions[".png"] = (module, path) => {
   module.exports = {
     src: "/" + require("node:path").basename(path),

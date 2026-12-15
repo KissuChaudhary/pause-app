@@ -14,8 +14,8 @@ export function Guide() {
               ["Mute microphone", "M"],
               ["New context cue", "C"],
               ["Pause windows", "P"],
-              ["Review your return", "R"],
-              ["See parked projects", "D"],
+              ["Review a switch", "R"],
+              ["Open Workspaces", "D"],
               ["Bring back all", "Shift R"],
             ].map(([title, suffix]) => (
               <div key={title}>

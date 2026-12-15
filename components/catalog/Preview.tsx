@@ -3,7 +3,18 @@ import Image from "next/image";
 type Shot = [file: string, height: number, description: string];
 const previews: Record<string, Shot[]> = {
   workspaces: [
-    ["projects", 447, "Two parked workspaces with notes and Resume controls"],
+    [
+      "workspace-home",
+      447,
+      "Workspace Home with Quick pause, Resume and Switch",
+    ],
+  ],
+  switch: [
+    [
+      "workspace-switch",
+      607,
+      "Switching to Storefront with three of seven windows selected to pause",
+    ],
   ],
   capture: [
     [

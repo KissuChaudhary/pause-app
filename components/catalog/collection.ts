@@ -20,7 +20,7 @@ export type Group = {
   icon: LucideIcon;
   heading: string;
   path: string;
-  items: [string, string][];
+  items: [title: string, description: string, preview?: string][];
 };
 
 export const collection: Group[] = [
@@ -28,28 +28,49 @@ export const collection: Group[] = [
     id: "workspaces",
     name: "Workspaces",
     icon: LayoutGrid,
-    heading: "Pick up exactly where you paused.",
-    path: "Workspaces  /  Ctrl + Alt + P",
+    heading: "Pause a project. Keep the call open.",
+    path: "Work  /  Ctrl + Alt + D",
     items: [
       [
-        "Park windows together",
-        "Pick the apps that belong together, including covered windows on your current desktop. Spread overlapping previews apart or switch back to Layout. Select all, clear the list or leave chat open.",
+        "Quick pause",
+        "One click puts the eligible windows on this desktop aside. They stay open on the taskbar. Use Pause windows (Ctrl + Alt + P) to choose them yourself.",
+      ],
+      [
+        "Choose windows",
+        "Pick windows on a miniature desktop, including ones hidden behind others. Larger sets switch to tiles, then a searchable list above 16 windows. Double-click to select just one, drag across tiles, or select by app or display.",
+      ],
+      [
+        "Keep an app open",
+        "Right-click a window to leave it out this time, until it closes, or every time you pause that app. You can still select it manually. Remove saved rules in Settings → Behavior.",
       ],
       [
         "Leave a next step",
-        "Name the project and jot down the next thing to do. Set a reminder for later, tomorrow or a specific local time. Editing the card keeps the windows in place.",
+        "Type a note and press Enter to pause. Drop in files, folders or a link, or set a reminder. Press F2 on a parked workspace to edit its name, note or reminder in place.",
       ],
       [
-        "Review a switch",
-        "Ctrl + Alt + R suggests windows that appeared while you were away. Adjust the selection, then switch back. Work through several interruptions in reverse order.",
+        "Resume alongside your work",
+        "Resume brings back a project in its previous layout and leaves your current windows alone. Click a smaller project’s name to resume it, or drag from Resume to another row and release there.",
       ],
       [
-        "Resume just one project",
-        "Open the notch with Ctrl + Alt + D. Resume a group in its previous layout alongside the apps you have open. Restoring a window yourself releases it from the group.",
+        "Switch back",
+        "Ctrl + Alt + R suggests windows that appeared since you paused. Check the selection and press Enter to park those windows and return. Repeat to unwind interruptions in reverse order. After a restart, pick windows manually.",
+        "switch",
       ],
       [
-        "Undo and bring back all",
-        "Undo the last supported action from the tray or use Ctrl + Alt + Shift + R to restore all available groups. Removing a card leaves its apps running.",
+        "Return one window",
+        "Click a workspace thumbnail and pick a single window. The rest stay parked. Opening a window from the taskbar also releases it from the group.",
+      ],
+      [
+        "Add or move windows",
+        "Forgot a window? Open the thumbnail and choose Add windows. Use the menu beside a parked window to move it into another workspace, leaving at least one behind.",
+      ],
+      [
+        "Switch from the keyboard",
+        "Press Ctrl + Alt + D and use ↑ or ↓ to pick a project. Enter resumes it. Shift + Enter reviews a switch. For a quicker return, hold D while choosing and release it to resume. Esc cancels.",
+      ],
+      [
+        "Undo or bring back all",
+        "Ungroup leaves the windows minimized. In Workspaces, Ctrl + Z undoes the last supported change while the windows are available. Undo also lives in the tray. Ctrl + Alt + Shift + R restores all available groups.",
       ],
     ],
   },
@@ -309,18 +330,30 @@ export const collection: Group[] = [
   },
   {
     id: "settings",
-    name: "Personalization",
+    name: "Notch & settings",
     icon: SlidersHorizontal,
     heading: "Make the notch yours.",
-    path: "Settings  /  Appearance, Behavior and System",
+    path: "Top of your screen  /  Settings",
     items: [
+      [
+        "Peek without leaving your app",
+        "Hover or press and hold to see the current activity. Use the round button to pause a timer, resume a project or control playback. Move away to dismiss the peek, or click the resting notch to keep the panel open.",
+      ],
+      [
+        "Pull down to jump",
+        "Drag down from the notch and release over Work, Focus, Media, Cues or Shelf. For example, pull to Shelf to find a download in one gesture.",
+      ],
+      [
+        "Navigate by keyboard",
+        "With the panel open, press 1–5 for those five sections, Ctrl + Tab to cycle forward or Ctrl + Shift + Tab to go back. Press / to search. These shortcuts pause while you type in a field. In menus, use arrows, Enter and Esc.",
+      ],
       [
         "Notch or Island",
         "Dock to the top edge or leave a little space above the Island. Pick Small, Default or Large. Choose Frost, Black, Light, Graphite or Auto and one of six accents.",
       ],
       [
         "Movement and controls",
-        "Use hover or click only. Choose Glide or reduced motion, hide Pause in fullscreen and start it with Windows. Hover or focus an icon to see its hint in the header.",
+        "Choose hover or click only. Choose Glide or reduced motion, hide Pause in fullscreen and start it with Windows. Hover or focus an icon to see its hint in the header.",
       ],
       [
         "Set your shortcuts",

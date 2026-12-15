@@ -1,3 +1,4 @@
+import { NotchPeek } from "./film/NotchPeek";
 import {
   ArrowRight,
   Files,
@@ -51,6 +52,7 @@ export function Detours() {
       <h2>
         One notch instead of <span>ten detours.</span>
       </h2>
+      <NotchPeek />
       <div className="comparisons">
         {comparisons.map(([Icon, id, before, after]) => (
           <a key={id} href={"#show-" + id}>
