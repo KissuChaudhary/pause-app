@@ -223,3 +223,33 @@ export function Workspace() {
     </>
   );
 }
+
+export function Agent() {
+  const [opened, jump] = useState(false);
+  return (
+    <>
+      <Top
+        title={opened ? "Terminal" : "Focus & agents"}
+        detail="Product launch"
+      />
+      <div className="agentPreview" role="status">
+        {opened ? (
+          <>
+            <b>Claude Code</b>
+            <code>Run the test suite?</code>
+            <span>Review the request in the terminal.</span>
+          </>
+        ) : (
+          <>
+            <b>Claude Code</b>
+            <strong>Run the test suite</strong>
+            <span>Needs approval</span>
+          </>
+        )}
+      </div>
+      <button className="doIt" onClick={() => jump(!opened)}>
+        {opened ? "Back to alert" : "Jump to terminal"}
+      </button>
+    </>
+  );
+}

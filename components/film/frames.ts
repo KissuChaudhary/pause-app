@@ -1,91 +1,98 @@
-export const beats = [
-  {
-    id: "capture",
-    label: "Capture",
-    name: "Screenshots",
-    title: "Share the receipt. Hide the address.",
-    body: "Drag over private details to blur them. Copy the redacted screenshot or pin it above your work. The original stays intact.",
-    before: "capture",
-    after: "redacted",
-    height: 483,
-    point: [88, 74],
-  },
-  {
-    id: "pdf",
-    label: "PDFs",
-    name: "PDF Studio",
-    title: "Two PDFs. One attachment.",
-    body: "Drop two files on the notch. Reorder, merge and drag the result into an email. The optional PDF Pack runs locally.",
-    before: "pdf",
-    after: "merged",
-    height: 479,
-    point: [86, 92],
-  },
-  {
-    id: "audio",
-    label: "Audio",
-    name: "Media & meetings",
-    title: "Am I on mute?",
-    body: "Check your mic at a glance. Mute with Ctrl + Alt + M, change headphones or turn down the music without leaving your call.",
-    before: "live",
-    after: "muted",
-    height: 447,
-    point: [24, 63],
-  },
-  {
-    id: "commands",
-    label: "Colors",
-    name: "Color picker",
-    title: "That color. Exactly.",
-    body: "Pick a pixel anywhere on your screen. Pause gives you its HEX, RGB and HSL values, ready to paste into your design.",
-    before: "violet",
-    after: "orange",
-    height: 457,
-    point: [84, 19],
-  },
-  {
+export const tools = {
+  workspaces: {
     id: "workspaces",
-    label: "Projects",
+    label: "Workspaces",
     name: "Workspaces",
-    title: "Right where you left off.",
-    body: "Park a group of windows with a note for later. Resume the project when you’re ready and the windows return to their places.",
+    title: "Three interruptions deep?",
+    body: "Park the windows that belong together. Leave chat open, add a note and bring the project back in one move. Meeting Mode parks distractions and quiets file alerts during a call.",
     before: "projects",
     after: "project",
     height: 447,
     point: [82, 48],
   },
-] as const;
+  developers: {
+    id: "developers",
+    label: "Agents & Commands",
+    name: "Coding agents",
+    title: "Let the terminal call you back.",
+    body: "Get a nudge when a build ends or an agent needs approval. Connect Claude Code, Codex CLI or Gemini CLI with local hooks. Jump back when it’s your turn.",
+    before: "working",
+    after: "agents",
+    height: 447,
+  },
+  pdf: {
+    id: "pdf",
+    label: "Drop & PDFs",
+    name: "PDF Studio",
+    title: "Two PDFs. One attachment.",
+    body: "Drop files on the notch, drag them into order and merge. Pull the result straight into your email. The optional PDF Pack works offline.",
+    before: "pdf",
+    after: "merged",
+    height: 479,
+    point: [86, 92],
+  },
+  capture: {
+    id: "capture",
+    label: "Screenshots",
+    name: "Screenshots",
+    title: "Share the receipt. Hide the address.",
+    body: "Drag over private details to pixelate a copy. Extract text with local OCR or pin the screenshot above your work. The original stays intact.",
+    before: "capture",
+    after: "redacted",
+    height: 483,
+    point: [88, 74],
+  },
+  audio: {
+    id: "audio",
+    label: "Calls & Mic",
+    name: "Audio",
+    title: "Am I on mute?",
+    body: "See which app is using your mic or camera when Windows reports it. Mute with Ctrl + Alt + M, switch headphones or scroll over the notch to adjust volume.",
+    before: "live",
+    after: "muted",
+    height: 447,
+    point: [24, 63],
+  },
+  commands: {
+    id: "commands",
+    label: "Colors",
+    name: "Color picker",
+    title: "That color. Exactly.",
+    body: "Pick a pixel anywhere on screen and copy its HEX, RGB or HSL value. Turn on local clipboard history to keep swatches, images and text close by.",
+    before: "violet",
+    after: "orange",
+    height: 457,
+    point: [84, 19],
+  },
+} as const;
+export type Beat = (typeof tools)[keyof typeof tools];
+export const dock = [
+  tools.workspaces,
+  tools.pdf,
+  tools.capture,
+  tools.audio,
+  tools.developers,
+];
 
-export type Beat = (typeof beats)[number];
-export const end = beats.length + 0.55;
-const clamp = (v: number) => Math.max(0, Math.min(1, v));
 function ramp(p: number, a: number, b: number) {
-  const t = clamp((p - a) / (b - a));
+  const t = Math.min(1, Math.max(0, (p - a) / (b - a)));
   return t * t * (3 - 2 * t);
 }
-
-// One scroll unit per tool. Dock links land on whole numbers, before the action.
-export function frame(position: number) {
-  const p = Math.min(end, Math.max(0, position));
+export function frame(p: number) {
   return {
-    intro: ramp(p, 0, 0.48),
-    silk: ramp(p, 0.07, 0.86),
-    collect: ramp(p, 0.06, 0.68),
-    trail: ramp(p, 0.18, 0.76),
-    dock: ramp(p, 0.52, 0.88),
-    displayScale: ramp(p, 0.42, 0.88),
-    unfold: ramp(p, 0.72, 0.96),
-    progress: clamp((p - 0.75) / (end - 0.75)),
+    silk: ramp(p, 0, 0.84),
+    collect: ramp(p, 0.05, 0.61),
+    trail: ramp(p, 0.15, 0.68),
+    dock: ramp(p, 0.27, 0.59),
   };
 }
-
-export function moment(position: number, index: number) {
-  const t = position - index - 1;
+// The top of each card moves from the bottom edge to the top of the viewport.
+export function moment(p: number) {
   return {
-    active: t >= -0.25 && (t < 0.75 || index === beats.length - 1) ? 1 : 0,
-    reach: ramp(t, 0, 0.23),
-    press: ramp(t, 0.18, 0.24) - ramp(t, 0.24, 0.32),
-    action: t >= 0.25 ? 1 : 0,
-    pointer: ramp(t, 0, 0.08) - ramp(t, 0.35, 0.48),
+    unfold: ramp(p, 0.03, 0.31),
+    reach: ramp(p, 0.24, 0.45),
+    press: ramp(p, 0.41, 0.46) - ramp(p, 0.46, 0.53),
+    action: p >= 0.46 ? 1 : 0,
+    pointer: ramp(p, 0.24, 0.32) - ramp(p, 0.51, 0.61),
   };
 }

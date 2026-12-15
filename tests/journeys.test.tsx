@@ -10,7 +10,7 @@ import {
 import Home from "../app/page";
 import { Directory } from "../components/catalog/Directory";
 import { collection } from "../components/catalog/collection";
-import { frame, beats, moment, end } from "../components/film/frames";
+import { frame, dock, moment, tools } from "../components/film/frames";
 import { TryDemo } from "../components/TryDemo";
 afterEach(cleanup);
 
@@ -22,7 +22,7 @@ test("the complete story, shortcuts, comparisons and answers render before inter
     ),
     null,
   );
-  for (const { title, body } of beats) {
+  for (const { title, body } of Object.values(tools)) {
     screen.getByRole("heading", { name: title });
     screen.getByText(body);
   }
@@ -30,10 +30,12 @@ test("the complete story, shortcuts, comparisons and answers render before inter
   assert.equal(container.querySelectorAll(".bindings div").length, 7);
   screen.getByText("Shift");
   screen.getByText(/When a quick question/);
-  screen.getByRole("heading", { name: /A top drawer for Windows/ });
+  screen.getByRole("heading", {
+    name: /The utility notch Windows 11 is missing/,
+  });
   for (const title of [
     /Remember the exact line/,
-    /Step away from a build/,
+    /Let the terminal call you back/,
     /Three interruptions/,
     /Leave a starting point/,
   ])
@@ -45,15 +47,15 @@ test("the complete story, shortcuts, comparisons and answers render before inter
 test("each dock link leads to a scroll scene with a native before and after", () => {
   const { container } = render(<Home />);
   assert.equal(container.querySelector(".toolSwitch,[role=tab]"), null);
-  assert.equal(container.querySelectorAll(".chapter").length, 5);
-  for (const tool of beats) {
+  assert.equal(container.querySelectorAll(".chapter").length, 6);
+  for (const tool of dock) {
     assert.equal(
       screen
         .getByRole("link", { name: "See " + tool.label })
         .getAttribute("href"),
       "#show-" + tool.id,
     );
-    const chapter = container.querySelector("#scene-" + tool.id)!;
+    const chapter = container.querySelector("#show-" + tool.id)!;
     const shots = [...chapter.querySelectorAll(".nativeShot img")].map((im) =>
       im.getAttribute("src"),
     );
@@ -67,29 +69,43 @@ test("each dock link leads to a scroll scene with a native before and after", ()
     );
   }
 });
-test("each scroll stop resolves to one tool and the same state in either direction", () => {
-  const positions = Array.from({ length: 556 }, (_, i) => i / 100);
-  function sample(p: number) {
-    return [frame(p), ...beats.map((_, i) => moment(p, i))];
+test("scrolling back reverses the native demo and restores the hero", () => {
+  const positions = Array.from({ length: 301 }, (_, i) => (i - 100) / 100);
+  for (const sample of [frame, moment]) {
+    const forward = positions.map((p) => sample(p));
+    assert.deepEqual(
+      forward,
+      [...positions]
+        .reverse()
+        .map((p) => sample(p))
+        .reverse(),
+    );
+    for (const state of forward)
+      for (const n of Object.values(state) as number[])
+        assert.ok(n >= 0 && n <= 1);
   }
-  const forward = positions.map(sample);
-  assert.deepEqual(forward, positions.reverse().map(sample).reverse());
-  for (const [p, states] of forward.entries()) {
-    for (const state of states)
-      for (const n of Object.values(state)) assert.ok(n >= 0 && n <= 1);
-    if (p >= 75)
-      assert.equal(
-        states.slice(1).filter((s) => "active" in s && s.active).length,
-        1,
-      );
-  }
-  beats.forEach((_, i) => {
-    assert.equal(moment(i + 1, i).active, 1);
-    assert.equal(moment(i + 1, i).action, 0);
-    assert.equal(moment(i + 1.45, i).action, 1);
-  });
+  assert.equal(moment(0.35).action, 0);
+  assert.equal(moment(0.65).action, 1);
+  assert.equal(moment(1).pointer, 0);
   assert.deepEqual(frame(-1), frame(0));
-  assert.deepEqual(frame(12), frame(end));
+});
+test("six comparisons lead into three jobs before the final category link", () => {
+  const { container } = render(<Home />);
+  assert.equal(container.querySelectorAll(".comparisons a").length, 6);
+  assert.deepEqual(
+    [...container.querySelectorAll(".pillarName")].map((el) => el.textContent),
+    ["Park & Return", "Drop & Fix", "Ask & Control"],
+  );
+  assert.equal(
+    container.querySelector(".preview .exploreLink")?.getAttribute("href"),
+    "/features",
+  );
+  assert.equal(
+    container
+      .querySelector(".pitch .releaseInfo a:last-child")
+      ?.getAttribute("href"),
+    "/#install",
+  );
 });
 function openDemo(index: number) {
   const { container } = render(<TryDemo index={index} />);
@@ -180,11 +196,11 @@ test("all download actions link directly to the same public Windows release", ()
     assert.equal(link.getAttribute("href"), releases + "/tag/v0.1");
 });
 
-test("the five sample tools change only their own sample data", () => {
+test("the six sample tools change only their own sample data", () => {
   const { container } = render(<Home />);
   function open(label: string) {
     const dialog = container.querySelector<HTMLDialogElement>(
-      "#scene-" + label + " dialog",
+      "#show-" + label + " dialog",
     )!;
     dialog.showModal = () => dialog.setAttribute("open", "");
     dialog.close = () => {
@@ -222,6 +238,12 @@ test("the five sample tools change only their own sample data", () => {
   click("RGB");
   demo.getByText("82, 216, 143");
   click("Close demo");
+  demo = open("developers");
+  click("Jump to terminal");
+  demo.getByText("Run the test suite?");
+  click("Back to alert");
+  demo.getByText("Needs approval");
+  click("Close demo");
   demo = open("workspaces");
   click("Pause 3 windows");
   click("Resume project");
@@ -239,6 +261,17 @@ test("every category has a working anchor, and search can narrow and restore the
   const filter = (value: string) =>
     fireEvent.change(search, { target: { value } });
   assert.equal(collection.length, 12);
+  assert.equal(container.querySelectorAll(".categorySet").length, 3);
+  assert.equal(container.querySelectorAll(".categorySet a").length, 12);
+  assert.equal(
+    container.querySelectorAll(".guideSection:has(.appPreview)").length,
+    12,
+  );
+  assert.equal(container.querySelectorAll("#developers img").length, 2);
+  assert.equal(
+    container.querySelector("#clipboard .guideBadge")?.textContent,
+    "Opt-in",
+  );
   assert.equal(
     container.querySelectorAll("dt").length,
     collection.reduce((n, g) => n + g.items.length, 0),

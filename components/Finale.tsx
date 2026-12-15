@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowUp } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, ArrowUp } from "lucide-react";
 import tide from "../public/tide.png";
 import { Brand, Mark } from "./Marks";
 import { TryDemo } from "./TryDemo";
@@ -19,14 +20,14 @@ export function Finale() {
           within reach<span>.</span>
         </h2>
         <p>Free for Windows 11. No account needed.</p>
+        <Link className="exploreLink" href="/features">
+          Explore all 12 feature categories <ArrowUpRight size={17} />
+        </Link>
         <div className="heroActions">
           <Release />
           <TryDemo secondary />
         </div>
         <ReleaseInfo />
-        <a className="setupLink" href="#install">
-          How to install Pause
-        </a>
       </section>
       <footer className="wrap">
         <a href="#top">

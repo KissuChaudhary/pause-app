@@ -291,7 +291,7 @@ export const collection: Group[] = [
     name: "Developer tools",
     icon: CodeXml,
     heading: "Know when a job needs you.",
-    path: "Focus & agents  /  Settings → Agents",
+    path: "Settings → Agents  /  Command Studio → Dev Ports",
     items: [
       [
         "Follow a running job",

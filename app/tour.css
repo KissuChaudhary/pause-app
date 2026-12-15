@@ -48,6 +48,15 @@
   --top: #79dbb6;
   --bottom: #148c62;
 }
+.toolTile[data-tool="shelf"] {
+  --top: #ffce51;
+  --bottom: #e97a00;
+}
+.toolTile[data-tool="calculator"] {
+  --top: #7fd9e6;
+  --bottom: #128592;
+}
+.toolTile[data-tool="developers"],
 .toolTile[data-tool="commands"] {
   --top: #c1a0ff;
   --bottom: #7550df;
@@ -64,7 +73,8 @@
 }
 .toolDock span {
   position: absolute;
-  top: calc(100% + 1.65em);
+  top: calc(100% + 1.55em);
+  white-space: nowrap;
   color: #39312b;
   font-size: 0.75em;
   font-weight: 760;
@@ -94,7 +104,7 @@
     font-size: clamp(12px, 3.4vw, 15px);
   }
   .pitch > p {
-    max-width: 330px;
+    max-width: 345px;
     text-wrap: balance;
   }
   .pitch > small {
@@ -124,7 +134,8 @@
 }
 @media (max-height: 720px) {
   .toolDock span {
-    display: none;
+    top: calc(100% + 1.4em);
+    font-size: 10px;
   }
 }
 @media (max-width: 355px) {

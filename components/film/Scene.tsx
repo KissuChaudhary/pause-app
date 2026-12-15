@@ -1,90 +1,73 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MousePointer2 } from "lucide-react";
-import { Taskbar } from "../Desktop";
-import { beats, type Beat } from "./frames";
-import { Tile } from "./ToolDock";
 import { SampleDemo } from "../notch/SampleDemo";
+import type { Beat } from "./frames";
+import { Tile } from "./ToolDock";
+import { Taskbar } from "../Desktop";
 import ember from "../../public/ember.png";
 
-function NativeScreen({ tool }: { tool: Beat }) {
-  const [x, y] = tool.point;
+export function NativeScreen({ tool }: { tool: Beat }) {
+  const [x, y] = "point" in tool ? tool.point : [0, 0];
   return (
-    <div className="screenClip">
-      <div
-        className="nativeShot"
-        style={{ "--x": x + "%", "--y": y + "%" } as CSSProperties}
-      >
-        {[tool.before, tool.after].map((file) => (
-          <Image
-            key={file}
-            loading="eager"
-            fetchPriority="low"
-            unoptimized
-            width={704}
-            height={tool.height}
-            src={"/notch/" + file + ".png"}
-            alt=""
-          />
-        ))}
+    <div
+      className="nativeShot"
+      aria-hidden
+      style={{ "--x": x + "%", "--y": y + "%" } as CSSProperties}
+    >
+      {[tool.before, tool.after].map((file) => (
+        <Image
+          key={file}
+          unoptimized
+          width={704}
+          height={tool.height}
+          src={"/notch/" + file + ".png"}
+          alt=""
+        />
+      ))}
+      {"point" in tool && (
         <MousePointer2
           className="filmPointer"
           fill="#17171b"
           color="white"
           strokeWidth={1.6}
         />
-      </div>
+      )}
     </div>
   );
 }
 
-export function Scene() {
+export function Scene({
+  tool,
+  children,
+}: {
+  tool: Beat;
+  children?: ReactNode;
+}) {
   return (
-    <>
-      <div className="cinema" aria-hidden>
-        <div className="stageFrame">
-          <div className="monitor">
-            <Image
-              src={ember}
-              alt=""
-              fill
-              sizes="(max-width:800px) 95vw, 1080px"
-            />
-            <Taskbar icons={[0, 2, 3, 4, 5]} time="7:40 AM" />
-          </div>
+    <article className="chapter" id={"show-" + tool.id} data-tool={tool.id}>
+      {children ?? (
+        <div className="art screenArt" data-film="">
+          <Image src={ember} alt="" fill sizes="(max-width:900px) 90vw,560px" />
+          <NativeScreen tool={tool} />
+          <Taskbar icons={[0, 2, 3, 4, 5]} />
+          <Tile tool={tool} />
+        </div>
+      )}
+      <div className="sceneBody">
+        <h3>{tool.title}</h3>
+        <p>{tool.body}</p>
+        <div className="sceneActions">
+          <SampleDemo tool={tool} />
+          <Link href={"/features#" + tool.id}>
+            {tool.id === "developers"
+              ? "Agent alerts & Dev Ports"
+              : "Learn more"}
+            <ArrowUpRight size={16} />
+          </Link>
         </div>
       </div>
-      {beats.map((tool, index) => (
-        <article
-          id={"scene-" + tool.id}
-          className="chapter"
-          key={tool.id}
-          data-tool={tool.id}
-          style={{ "--step": index + 1 } as CSSProperties}
-        >
-          <div className="cinema" aria-hidden>
-            <div className="stageFrame">
-              <NativeScreen tool={tool} />
-              <Tile tool={tool} />
-            </div>
-          </div>
-          <div className="caption">
-            <small>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              {tool.name}
-            </small>
-            <h2>{tool.title}</h2>
-            <p>{tool.body}</p>
-            <div className="sceneActions">
-              <SampleDemo tool={tool} />
-              <Link href={"/features#" + tool.id}>
-                Learn more <ArrowUpRight size={16} />
-              </Link>
-            </div>
-          </div>
-        </article>
-      ))}
-    </>
+    </article>
   );
 }

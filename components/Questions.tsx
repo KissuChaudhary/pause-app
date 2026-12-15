@@ -1,12 +1,22 @@
 import { Mark } from "./Marks";
+const installQuestion = "Why is Pause unsigned? How do I install it?";
 const questions = [
   [
     "Is the whole app free?",
     "Yes. All features are included for personal and work use. No subscription, license key or account. The optional PDF and Media packs are free too.",
   ],
   [
-    "How do I install Pause?",
-    "On Windows 11 x64, run Pause-0.1-Setup.exe to install per-user or extract the portable ZIP and open Pause.exe. Both are unsigned. Check the SHA-256 checksum on the release page before running. Updating? Quit Pause from the tray first.",
+    installQuestion,
+    <>
+      Pause v0.1 ships without a code-signing certificate. Windows may show an
+      unknown publisher warning. Compare the file’s SHA-256 hash with the{" "}
+      <a href="https://github.com/KissuChaudhary/pause-app/releases/tag/v0.1">
+        release checksums
+      </a>{" "}
+      before opening it. On Windows 11 x64, run Pause-0.1-Setup.exe to install
+      per-user or extract the ZIP and open Pause.exe. Updating? Quit Pause from
+      the tray first.
+    </>,
   ],
   [
     "Where do I start?",
@@ -14,7 +24,7 @@ const questions = [
   ],
   [
     "Does Pause upload my files?",
-    "Your files, screenshots and notes stay on your PC. Text recognition, image tools and PDF processing run locally. Clipboard history is optional. Downloading a tool pack needs an internet connection.",
+    "Your files, screenshots and notes stay on your PC. Text recognition, image tools and PDF processing run locally. Clipboard history is optional. Checking for updates or downloading a tool pack needs an internet connection. Connected coding tools use their own services.",
   ],
   [
     "What does Pause do to my windows?",
@@ -32,7 +42,7 @@ const questions = [
     "Can I change how the notch looks?",
     "Choose a top notch or a floating Island, set its size, theme and accent, and switch between Glide and reduced motion. You can also turn off hover or hide Pause in fullscreen.",
   ],
-];
+] as const;
 export function Questions() {
   return (
     <section
@@ -61,7 +71,7 @@ export function Questions() {
           <div
             className="exchange"
             key={q}
-            id={q === "How do I install Pause?" ? "install" : undefined}
+            id={q === installQuestion ? "install" : undefined}
           >
             <dt>{q}</dt>
             <dd>

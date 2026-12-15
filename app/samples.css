@@ -318,3 +318,34 @@ html:has(.sampleDialog[open]) {
   border-radius: 50%;
   background: #180c0112;
 }
+
+.agentPreview {
+  display: grid;
+  align-content: center;
+  gap: 0.6em;
+  background: #ffffff0c;
+  border-radius: 1em;
+  text-align: left;
+  padding: 1.25em;
+}
+.agentPreview b {
+  font-size: 0.86em;
+  color: #bcbcc3;
+}
+.agentPreview strong,
+.agentPreview code {
+  font-size: 1.16em;
+}
+.agentPreview span {
+  color: #ffbb8d;
+  font-size: 0.88em;
+}
+.agentPreview span:before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 0.55em;
+}

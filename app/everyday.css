@@ -1,15 +1,3 @@
-.everyday article > a {
-  display: inline-flex;
-  gap: 5px;
-  align-items: center;
-  margin-top: 18px;
-  color: #a63b0c;
-  font-weight: 700;
-}
-.everyday article > a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .dropArt {
   background:
     radial-gradient(ellipse at 45% 15%, #fffbef, transparent 70%),
@@ -164,19 +152,6 @@
   }
 }
 
-@media (min-width: 761px) {
-  .everyday article {
-    display: flex;
-    flex-direction: column;
-  }
-  .everyday article p {
-    flex: 1;
-  }
-  .everyday article > a {
-    align-self: start;
-  }
-}
-
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .features .art,
@@ -190,8 +165,6 @@
     }
     .dropFile,
     .answerKeys,
-    .ticket,
-    .alarmObject,
     .locator,
     .locations {
       animation: unpack linear both;

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Windows } from "./Marks";
 
 const version = "0.1";
@@ -24,11 +25,12 @@ export function Release({ compact = false }: { compact?: boolean }) {
 export function ReleaseInfo() {
   return (
     <small className="releaseInfo">
-      Windows 11 x64 · Unsigned installer (.exe, 72 MB) ·{" "}
+      Windows 11 x64 · Unsigned installer (.exe, 72 MB) ·{" "}
       <a href={portableDownload} download={portableFile}>
         Portable ZIP
       </a>{" "}
-      · <a href={`${releases}/tag/v${version}`}>v{version}</a>
+      · <a href={`${releases}/tag/v${version}`}>v{version}</a> ·{" "}
+      <Link href="/#install">Why unsigned?</Link>
     </small>
   );
 }

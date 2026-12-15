@@ -1,5 +1,8 @@
 import Image from "next/image";
-import { Check, Clock3, FolderOpen, MapPin } from "lucide-react";
+import { Scene, NativeScreen } from "./film/Scene";
+import { tools } from "./film/frames";
+import { PillarIntro } from "./PillarIntro";
+import { Check, FolderOpen, MapPin } from "lucide-react";
 import { AppIcon, Brand } from "./Marks";
 import { TryDemo } from "./TryDemo";
 import coast from "../public/coast.png";
@@ -7,7 +10,8 @@ import valley from "../public/valley.png";
 
 function DeskStack() {
   return (
-    <div className="art coast">
+    <div className="art coast" data-film="">
+      <NativeScreen tool={tools.workspaces} />
       <Image src={coast} alt="" fill sizes="(max-width:800px) 100vw, 1150px" />
       <div className="shelf">
         {["Product launch", "Client invoice", "Field notes"].map((name, i) => (
@@ -59,22 +63,6 @@ function Code() {
     </div>
   );
 }
-function Build() {
-  return (
-    <div className="art process">
-      <div className="alarmObject" />
-      <div className="nudge">
-        <div>
-          <Clock3 size={19} />
-          Product launch <small>Now</small>
-        </div>
-        <strong>Process ended</strong>
-        <p>Check the build output.</p>
-        <span>Snooze 15 min</span>
-      </div>
-    </div>
-  );
-}
 function Tomorrow() {
   return (
     <div className="art tomorrow">
@@ -98,41 +86,31 @@ function Tomorrow() {
 export function Features() {
   return (
     <section id="workspaces" className="wrap features">
-      <div className="why">
-        <h2>
-          A back button <br />
-          for <span>your work.</span>
-        </h2>
-        <p>
-          When a quick question turns into a second project, park the windows
-          you need later. Keep chat open. Come back to the same layout and the
-          note you left yourself.
-        </p>
+      <div id="features">
+        <PillarIntro
+          index={0}
+          title={
+            <>
+              A back button <br />
+              for <span>your work.</span>
+            </>
+          }
+        >
+          When a quick question turns into a second project, park the first one.
+          Get a nudge when your build finishes and pick up where you left off.
+        </PillarIntro>
       </div>
-      <DeskStack />
-      <div className="stackText">
-        <h3>Three interruptions deep?</h3>
-        <p>
-          Resume one project beside your current windows, or review what to put
-          away first. Pin files, links and screenshots to its Shelf Space so
-          they come back with it.
-        </p>
-      </div>
+      <Scene tool={tools.workspaces}>
+        <DeskStack />
+      </Scene>
       <div className="pair">
+        <Scene tool={tools.developers} />
         <article>
           <Code />
           <h3>Remember the exact line.</h3>
           <p>
             Attach a link, folder or file to your project. The optional VS Code
             extension lets you copy a line and column to open again later.
-          </p>
-        </article>
-        <article>
-          <Build />
-          <h3>Step away from a build.</h3>
-          <p>
-            Follow a running job and get a nudge when it ends. Connect Claude
-            Code, Codex or Gemini CLI to see when an agent needs you.
           </p>
         </article>
       </div>
@@ -144,6 +122,10 @@ export function Features() {
             Save a checkpoint before shutdown. Next time, review the files,
             folders and links you attached. Pause flags files whose size or
             timestamp changed.
+          </p>
+          <p>
+            Set a focus timer to return to the project, or leave a cue that
+            appears when you reopen a folder.
           </p>
           <p>
             Save your edits first. A checkpoint can’t recreate a closed tab or a

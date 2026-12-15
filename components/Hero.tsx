@@ -1,12 +1,16 @@
 "use client";
 import Image from "next/image";
-import { Mouse, Play } from "lucide-react";
+import {
+  Mouse,
+  Play,
+  HardDrive,
+  UserRoundCheck,
+  ChartNoAxesColumn,
+  SlidersHorizontal,
+} from "lucide-react";
 import { Brand } from "./Marks";
 import { Release, ReleaseInfo } from "./Release";
 import { ToolDock } from "./film/ToolDock";
-import { beats, end } from "./film/frames";
-import type { CSSProperties } from "react";
-import { Scene } from "./film/Scene";
 import { useFilm } from "./film/useFilm";
 import Link from "next/link";
 import ribbons from "../public/ribbons.png";
@@ -14,27 +18,7 @@ import ribbons from "../public/ribbons.png";
 export function Hero() {
   const ref = useFilm();
   return (
-    <section
-      ref={ref}
-      id="top"
-      className="reel"
-      style={{ "--length": end } as CSSProperties}
-    >
-      {beats.map(({ id }, index) => (
-        <div
-          key={id}
-          className="chapterAnchor"
-          id={"show-" + id}
-          style={{ "--step": index + 1 } as CSSProperties}
-        >
-          {index === 0 && (
-            <>
-              <span id="features" />
-              <span id="how" />
-            </>
-          )}
-        </div>
-      ))}
+    <section ref={ref} id="top" className="reel">
       <div className="pin">
         <div className="silk">
           <Image src={ribbons} fill alt="" sizes="100vw" preload />
@@ -67,18 +51,23 @@ export function Hero() {
             </nav>
             <Release compact />
           </header>
-          <h1>
-            A top drawer <br />
-            for Windows<span>.</span>
-          </h1>
+          <div className="headline">
+            <p>
+              Windows 11 <i /> 100% local processing <i /> Free
+            </p>
+            <h1>
+              The utility notch <br />
+              Windows 11 is missing<span>.</span>
+            </h1>
+          </div>
           <div className="projectChip">
             <ToolDock />
           </div>
           <div className="pitch">
             <p>
-              Switch projects, redact screenshots and mute your mic{" "}
-              <br className="wide" />
-              from one little notch at the top of your screen.
+              Park whole workspaces, drop files to merge PDFs, redact
+              screenshots, mute your mic and track coding agents from the top of
+              your screen.
             </p>
             <div className="heroActions">
               <Release />
@@ -87,13 +76,29 @@ export function Hero() {
               </a>
             </div>
             <ReleaseInfo />
+            <ul className="trustStrip">
+              <li>
+                <HardDrive />
+                Works offline
+              </li>
+              <li>
+                <UserRoundCheck />
+                No account
+              </li>
+              <li>
+                <ChartNoAxesColumn />
+                Zero telemetry
+              </li>
+              <li>
+                <SlidersHorizontal />
+                Choose your alerts
+              </li>
+            </ul>
           </div>
           <a className="scrollHint" href="#how">
             <Mouse size={19} /> Scroll to explore
           </a>
         </div>
-
-        <Scene />
       </div>
     </section>
   );

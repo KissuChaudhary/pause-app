@@ -25,7 +25,6 @@
 }
 .ticket,
 .locations,
-.nudge,
 .locator,
 .codeSheet {
   background: linear-gradient(145deg, #302923e6, #141313fa);
@@ -132,54 +131,6 @@
   font-size: clamp(11px, 2.95cqw, 16px);
   transform: rotate(4deg);
 }
-.process {
-  background:
-    radial-gradient(ellipse at 44% 20%, #fff9e4, transparent 70%),
-    linear-gradient(120deg, #faecd9, #ffd1b5);
-}
-.alarmObject {
-  position: absolute;
-  top: 4%;
-  width: 48%;
-  aspect-ratio: 1;
-  background: url(/objects.png) 100% 100% / 200%;
-  filter: drop-shadow(0 12px 18px #7021063b);
-  transform: rotate(11deg);
-}
-.nudge,
-.locations {
-  position: absolute;
-  width: 74%;
-  font-size: clamp(11.5px, 3.2cqw, 18px);
-}
-.nudge {
-  bottom: 9%;
-  padding: 1.25em 1.6em;
-  background: linear-gradient(155deg, #3a241dd6, #160f0aea);
-}
-.nudge small,
-.locations small,
-.locations > span > svg {
-  margin-left: auto;
-}
-.nudge small {
-  color: #e8d8d3;
-}
-.nudge strong {
-  display: block;
-  font-size: 1.27em;
-  margin-top: 0.6em;
-}
-.features .nudge p {
-  color: #eee;
-  font-size: 0.94em;
-}
-.nudge > span {
-  display: block;
-  font-size: 0.88em;
-  color: #ffc79c;
-  margin-top: 0.7em;
-}
 .tomorrow {
   aspect-ratio: 1.49;
 }
@@ -251,10 +202,6 @@
     --shift: 14%;
     --drop: 52%;
   }
-  .nudge {
-    width: 84%;
-    padding: 1.1em 1.3em;
-  }
   .codeSheet {
     padding: 1.25em;
   }
@@ -263,9 +210,7 @@
   @media (prefers-reduced-motion: no-preference) {
     .ticket,
     .locator,
-    .nudge,
     .locations > span,
-    .alarmObject,
     .art > img,
     .codeSheet {
       animation: unfold linear both;
@@ -283,9 +228,7 @@
       animation-name: zoomOut;
       animation-range: entry 0% exit 100%;
     }
-    .alarmObject {
-      animation-name: tilt;
-    }
+
     .codeSheet {
       animation-name: codeIn;
     }
@@ -317,11 +260,7 @@
         scale: 1.28;
       }
     }
-    @keyframes tilt {
-      from {
-        transform: translateY(38%) rotate(-42deg);
-      }
-    }
+
     @keyframes codeIn {
       from {
         transform: translateY(47%) rotate(16deg);

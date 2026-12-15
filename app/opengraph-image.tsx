@@ -2,7 +2,8 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const alt = "Pause for Windows. A top drawer for Windows.";
+export const alt =
+  "Pause for Windows. The utility notch Windows 11 is missing.";
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
 
@@ -63,18 +64,18 @@ export default async function ShareImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            fontSize: 99,
+            fontSize: 82,
             alignItems: "center",
             lineHeight: 1,
             letterSpacing: -3,
             fontWeight: 700,
           }}
         >
-          <span>A top drawer</span>
-          <span>for Windows.</span>
+          <span>The utility notch</span>
+          <span>Windows 11 is missing.</span>
         </div>
         <div style={{ display: "flex", fontSize: 27, color: "#243b36" }}>
-          Windows 11　·　Projects, screenshots, PDFs and audio
+          Free for Windows 11　·　Local processing　·　No account
         </div>
       </div>
     </div>,

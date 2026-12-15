@@ -1,42 +1,72 @@
 import Image from "next/image";
 
-const previews: Record<string, [string, number, string]> = {
+type Shot = [file: string, height: number, description: string];
+const previews: Record<string, Shot[]> = {
   workspaces: [
-    "review",
-    642,
-    "The window selection and next step inside Pause",
+    ["projects", 447, "Two parked workspaces with notes and Resume controls"],
   ],
   capture: [
-    "redacted",
-    483,
-    "The address on a receipt blurred in the screenshot preview",
+    [
+      "redacted",
+      483,
+      "The address on a receipt blurred in the screenshot preview",
+    ],
   ],
   commands: [
-    "orange",
-    457,
-    "Command Studio displaying HEX, RGB and HSL values for a shade of orange",
+    [
+      "orange",
+      457,
+      "Command Studio with HEX, RGB and HSL values for a shade of orange",
+    ],
   ],
   shelf: [
-    "feedback",
-    446,
-    "A merged PDF on the Shelf with actions to open, copy or edit it",
+    [
+      "shelfimages",
+      447,
+      "Two image previews on the Shelf with Copy Text, Compress and Zip actions",
+    ],
   ],
-  audio: ["outputs", 446, "The audio output menu with headphones selected"],
+  clipboard: [
+    [
+      "clipboard",
+      447,
+      "A saved color swatch and recent text from Calendar and Notes",
+    ],
+  ],
+  files: [
+    [
+      "fileactions",
+      447,
+      "Image actions including conversion to JPG and EXIF removal",
+    ],
+  ],
+  continuity: [
+    ["checkpoints", 493, "Two saved checkpoints and their next steps"],
+  ],
+  developers: [
+    [
+      "agents",
+      447,
+      "Claude Code requesting approval while Codex reviews checkout and a build finishes",
+    ],
+    ["ports", 457, "Three local development servers in Command Studio"],
+  ],
+  audio: [["outputs", 447, "The audio output menu with headphones selected"]],
   focus: [
-    "editor",
-    362,
-    "The context cue editor with an optional app, window title, folder and time",
+    [
+      "editor",
+      363,
+      "The context cue editor with an optional app, window title, folder and time",
+    ],
   ],
-  pdf: ["pdf", 479, "The PDF Studio merge queue and output filename"],
-  settings: ["keyboard", 464, "Shortcut settings with the letter grid open"],
+  pdf: [["pdf", 479, "The PDF Studio merge queue and output filename"]],
+  settings: [["keyboard", 465, "Shortcut settings with the letter grid open"]],
 };
 
 export function Preview({ section }: { section: string }) {
-  const shot = previews[section];
-  if (!shot) return null;
-  const [file, height, alt] = shot;
-  return (
-    <figure className="appPreview">
+  const images = previews[section];
+  return images?.map(([file, height, alt]) => (
+    <figure key={file} className="appPreview">
       <Image
         unoptimized
         src={`/notch/${file}.png`}
@@ -45,5 +75,5 @@ export function Preview({ section }: { section: string }) {
         alt={alt}
       />
     </figure>
-  );
+  ));
 }

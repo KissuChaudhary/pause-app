@@ -13,6 +13,7 @@ import "./projects.css";
 import "./tour.css";
 import "./samples.css";
 import "./everyday.css";
+import "./pillars.css";
 
 const domain =
   process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
     process.env.SITE_URL ||
       (domain ? "https://" + domain : "http://localhost:3000"),
   ),
-  title: "Pause — A top drawer for Windows",
+  title: "Pause — The utility notch Windows 11 is missing",
   description:
-    "A single notch for Windows 11. Switch projects, redact screenshots, merge PDFs and mute your mic without losing your place. Free to use. No account required.",
+    "Park a workspace, catch coding agent alerts, merge PDFs and redact screenshots from one notch. Free for Windows 11, with local processing and no account.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

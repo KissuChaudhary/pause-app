@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { end, frame, moment } from "./frames";
+import { frame, moment } from "./frames";
 
 function apply(node: HTMLElement, values: Record<string, number>) {
   for (const [key, value] of Object.entries(values)) {
     const name = "--" + key;
-    const css = value.toFixed(5);
+    const css = value.toFixed(4);
     if (node.style.getPropertyValue(name) !== css)
       node.style.setProperty(name, css);
   }
@@ -15,54 +15,37 @@ export function useFilm() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const reel = ref.current;
-    if (!reel) return;
-    const intro = reel.querySelector<HTMLElement>(".opening")!;
-    const stage = reel.querySelector<HTMLElement>(".pin")!;
-    const scenes = Array.from(stage.querySelectorAll<HTMLElement>(".chapter"));
-    let tick = 0,
-      previous = -1;
+    if (!reel || !window.matchMedia) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const scenes = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-film]"),
+    );
+    let tick = 0;
     function render() {
       tick = 0;
       if (!reel) return;
-      const { top, height } = reel.getBoundingClientRect();
-      const distance = height - stage.offsetHeight;
-      const pinned = stage.offsetHeight > 0 && distance > 1;
-      const p = pinned
-        ? Math.max(0, Math.min(end, (-top * end) / distance))
-        : 0;
-      const position = pinned ? p : -2;
-      if (previous === position) return;
-      previous = position;
-      const values = frame(p);
-      apply(stage, values);
-      const hiddenIntro = values.intro >= 0.95;
-      if (intro.inert !== hiddenIntro) intro.inert = hiddenIntro;
-      if (!hiddenIntro && stage.dataset.tool) delete stage.dataset.tool;
-      scenes.forEach((scene, index) => {
-        const { active, ...values } = moment(p, index);
-        scene.toggleAttribute("data-current", !pinned || !!active);
-        if (!pinned || !active) return;
-        apply(scene, values);
-        if (stage.dataset.tool !== scene.dataset.tool)
-          stage.dataset.tool = scene.dataset.tool;
-      });
+      const height = window.innerHeight;
+      const top = reel.getBoundingClientRect().top;
+      const positions = scenes.map(
+        (el) => 1 - el.getBoundingClientRect().top / height,
+      );
+      apply(reel, frame(still.matches ? 0 : -top / height));
+      scenes.forEach((node, i) =>
+        apply(node, moment(still.matches ? 1 : positions[i])),
+      );
     }
     function request() {
       if (!tick) tick = window.requestAnimationFrame(render);
     }
     render();
-    const observer = window.ResizeObserver
-      ? new window.ResizeObserver(request)
-      : null;
-    observer?.observe(stage);
-    observer?.observe(reel);
-    window.addEventListener("resize", request);
     window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    still.addEventListener("change", request);
     return () => {
       if (tick) window.cancelAnimationFrame(tick);
-      observer?.disconnect();
-      window.removeEventListener("resize", request);
       window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+      still.removeEventListener("change", request);
     };
   }, []);
   return ref;

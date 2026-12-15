@@ -208,7 +208,7 @@
   font-size: clamp(49px, 6vw, 99px);
 }
 .preview > p {
-  margin: 23px 0 32px;
+  margin: 23px 0 16px;
   font-size: clamp(18px, 1.7vw, 26px);
   letter-spacing: -0.035em;
   color: #524c48;

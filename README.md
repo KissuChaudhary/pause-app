@@ -21,9 +21,9 @@ For a new release, publish the `.exe` installer, portable ZIP and their SHA-256 
 
 ## Product walkthrough
 
-The hero dock unfolds into a Windows desktop. Scroll to see a receipt redacted, two PDFs merged, a mic muted, a color sampled and a workspace resumed. Each dock icon jumps to its scene. The scroll positions and native screen pairs live in `components/film/frames.ts`. Reverse scrolling follows the same path. Short screens, reduced motion and disabled scripting use an unpinned walkthrough.
+The stacked dock jumps to feature demonstrations. The six comparisons under the hero lead to three sections for returning to work, handling files and controlling Windows. Native screen pairs in `components/film/frames.ts` play as each card scrolls into view and reverse on the way back. Reduced motion and disabled scripting show the result directly. The category index uses the same three sections from `components/catalog/pillars.ts`.
 
-The hands-on samples cover screenshot redaction, PDF order, mic and volume controls, color formats and workspace parking. The workspace examples cover checkout, design and research. The /features directory shows all entries before filtering. Edit components/catalog/collection.ts to update the guide. The screenshots in public/notch come from native test fixtures. The Windows app only offers windows it can identify, and the user confirms the switch.
+The hands-on samples cover screenshot redaction, PDF order, mic and volume controls, agent alerts, color formats and workspace parking. The workspace examples cover checkout, design and research. The /features directory shows all entries before filtering. Edit components/catalog/collection.ts to update the guide. The screenshots in public/notch come from native test fixtures. The Windows app only offers windows it can identify, and the user confirms the switch.
 
 ## Manual checks
 

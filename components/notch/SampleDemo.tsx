@@ -1,12 +1,21 @@
+"use client";
 import { useRef, useState } from "react";
 import { MousePointer2, X } from "lucide-react";
-import { Capture, Call, Documents, ColorStudio, Workspace } from "./Samples";
+import {
+  Agent,
+  Capture,
+  Call,
+  Documents,
+  ColorStudio,
+  Workspace,
+} from "./Samples";
 import type { Beat } from "../film/frames";
 
 export function SampleDemo({ tool }: { tool: Beat }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const Pane = {
+    developers: Agent,
     capture: Capture,
     pdf: Documents,
     audio: Call,
@@ -17,7 +26,7 @@ export function SampleDemo({ tool }: { tool: Beat }) {
     <>
       <button
         className="watch"
-        aria-label={"Try " + tool.label}
+        aria-label={"Try " + tool.name}
         onClick={() => {
           setOpen(true);
           dialog.current?.showModal();

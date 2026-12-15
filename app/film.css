@@ -1,105 +1,50 @@
-.reel {
-  --stride: 88svh;
-  --displayScale: 0;
-  --unfold: 0;
-  --progress: 0;
-  --bezel: clamp(5px, 0.56vw, 10px);
-  --curve: clamp(22px, 2.1vw, 39px);
-}
-.chapterAnchor,
-.chapterAnchor span {
-  position: absolute;
-  top: calc(var(--step) * var(--stride));
-  scroll-margin-top: -28px;
-  width: 1px;
-  height: 1px;
-}
-.chapterAnchor span {
-  top: 0;
-}
-.chapter {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  --action: 0;
-}
-.cinema {
-  position: absolute;
-  inset: 0 0 30%;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  opacity: clamp(0, calc(var(--displayScale) * 3), 1);
-  perspective: 1400px;
-}
-.stageFrame {
-  position: relative;
-  width: min(86vw, 105svh, 1120px);
-  aspect-ratio: 1.7;
-  transform: translateY(calc((1 - var(--displayScale)) * 24%))
-    rotateX(calc((1 - var(--displayScale)) * 52deg))
-    rotateZ(calc((1 - var(--displayScale)) * -9deg))
-    scale(calc(0.16 + var(--displayScale) * 0.84));
-}
-.monitor,
-.screenClip {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  container-type: inline-size;
-  border: var(--bezel) solid transparent;
-  border-radius: var(--curve);
-}
-.monitor {
+.screenArt {
+  background: #ea8048;
+  display: block;
   isolation: isolate;
-  background: #f3864e;
-  border-color: #121111;
+  border: 6px solid #1e1c1c;
   box-shadow:
-    0 0 0 1px #999,
-    0 0 0 3px #e1dfdf,
-    0 0 0 4px #827d78,
-    0 24px 54px -20px #44190052,
-    0 8px 14px -6px #3318003d;
+    0 0 0 2px #e5dfdb,
+    0 0 0 3px #99938e,
+    0 18px 32px -20px #401a0745;
 }
-.monitor > img {
-  object-fit: cover;
+.screenArt > img {
   filter: hue-rotate(var(--hue, 0deg));
-  transition: filter 0.48s cubic-bezier(0.22, 0.72, 0.18, 1);
-  transform: scale(1.18) translateX(calc(7% - 14% * var(--progress)));
 }
-.pin[data-tool="pdf"] {
+.chapter[data-tool="pdf"] {
   --hue: -17deg;
 }
-.pin[data-tool="audio"] {
-  --hue: 132deg;
+.chapter[data-tool="audio"] {
+  --hue: 144deg;
 }
-.pin[data-tool="commands"] {
-  --hue: -83deg;
+.chapter[data-tool="developers"] {
+  --hue: -119deg;
 }
-.pin[data-tool="workspaces"] {
-  --hue: -143deg;
+.chapter[data-tool="commands"] {
+  --hue: -92deg;
 }
-.monitor .taskbar {
-  font-size: 2.1cqw;
-  height: 4.6cqw;
-  gap: 2cqw;
+.screenArt .taskbar {
+  font-size: 3cqw;
+  height: 7cqw;
+  gap: 2.4cqw;
 }
-.monitor .taskbar aside {
-  font-size: 1.23cqw;
+.screenArt .taskbar aside {
+  display: none;
 }
-.monitor .taskbar :is(.appIcon, svg) {
-  max-width: 2.65cqw;
-  max-height: 2.65cqw;
+.screenArt .taskbar :is(svg, .appIcon) {
+  max-width: 3.5cqw;
+  max-height: 3.5cqw;
 }
+
 .nativeShot {
   position: relative;
-  width: min(72cqw, 740px);
+  width: 90cqw;
   margin: auto;
   filter: drop-shadow(0 14px 20px #33160050);
   transform-origin: 50% 0%;
   clip-path: inset(
-    0 calc((1 - var(--unfold)) * 46%) calc((1 - var(--unfold)) * 94%) round 0 0
-      1.8cqw 1.8cqw
+    0 calc((1 - var(--unfold, 1)) * 46%) calc((1 - var(--unfold, 1)) * 94%)
+      round 0 0 1.8cqw 1.8cqw
   );
 }
 .nativeShot img {
@@ -111,7 +56,7 @@
   position: absolute;
   inset: 0;
   height: 100%;
-  opacity: var(--action);
+  opacity: var(--action, 1);
   transition: opacity 0.14s ease-out;
 }
 .filmPointer {
@@ -135,305 +80,100 @@
     calc(-110% * (1 - var(--reach, 0)))
   );
 }
+.chapter[data-tool="capture"] .nativeShot:after {
+  content: "";
+  position: absolute;
+  left: 66%;
+  top: 66%;
+  width: calc(22% * var(--reach, 0));
+  height: calc(8% * var(--reach, 0));
+  border: 1px solid #ff7618;
+  opacity: calc(var(--pointer, 0) * (1 - var(--action, 1)));
+  background: #ff930b28;
+  border-radius: 3px;
+}
+.chapter[data-tool="capture"] .filmPointer {
+  z-index: 1;
+}
+
 .chapter .toolTile {
   position: absolute;
-  bottom: 9%;
-  right: -5%;
-  font-size: min(3.4vw, 4.25svh, 46px);
-  box-shadow:
-    inset 0 3px 3px #fffd,
-    inset 0 -4px 6px #0002,
-    0 7px 0 var(--bottom),
-    0 21px 28px -6px #49130060;
-  transition: none;
+  bottom: 5.5%;
+  right: 2%;
+  font-size: 4.3cqw;
   transform: translateY(calc(var(--reach, 0) * -8%))
     rotate(calc(-12deg + var(--reach, 0) * 6deg))
     scale(calc(1 - var(--press, 0) * 0.07));
+  transition: none;
+  box-shadow:
+    inset 0 2px 2px #fff9,
+    inset 0 -3px 4px #0002,
+    0 4px 0 var(--bottom),
+    0 13px 23px -5px #49130067;
 }
-.caption {
+.chapter[data-tool="capture"] .toolTile,
+.chapter[data-tool="pdf"] .toolTile {
+  right: auto;
+  left: 1.2%;
+  bottom: 4%;
+  font-size: 3.55cqw;
+}
+.coast .nativeShot {
+  width: min(50cqw, 630px);
   position: absolute;
-  inset: 70% 3% 1%;
-  display: grid;
-  text-align: center;
-  justify-items: center;
-  align-content: center;
-  gap: clamp(8px, 1.25svh, 18px);
+  top: 0;
+  z-index: 2;
 }
-.caption small {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: clamp(13px, 1.75svh, 17px);
-  font-weight: 740;
-  letter-spacing: -0.025em;
-  color: #94411d;
+.coast .shelf {
+  top: auto;
+  bottom: -2%;
+  height: 42%;
+  scale: 0.79;
 }
-.caption small span {
-  font-variant-numeric: tabular-nums;
+.coast {
+  aspect-ratio: 1.83;
 }
-.caption small span:after {
-  content: "";
-  display: inline-block;
-  width: 24px;
-  height: 1px;
-  background: #efa779;
-  margin-left: 10px;
-  vertical-align: middle;
+.coast .ticket {
+  --drop: 0%;
 }
-.caption h2 {
-  font-size: clamp(32px, min(4vw, 5.6svh), 68px);
-  line-height: 1.08;
-  font-weight: 780;
-  letter-spacing: -0.063em;
-  text-wrap: balance;
+.coast .ticket:first-child,
+.coast .ticket:last-child {
+  --drop: 2%;
 }
-.caption p {
-  font-size: clamp(15px, min(1.44vw, 2.06svh), 21px);
-  letter-spacing: -0.025em;
-  line-height: 1.43;
-  color: #514b45;
-  max-width: 39em;
-  text-wrap: balance;
+.coast .ticket:first-child {
+  --shift: -101%;
 }
-.sceneActions,
-.sceneActions a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
+.coast .ticket:last-child {
+  --shift: 101%;
 }
-.sceneActions {
-  gap: 24px;
-  margin-top: 0.6svh;
-  font-size: clamp(13px, 1.7svh, 16px);
-  font-weight: 710;
-  letter-spacing: -0.03em;
-}
-.sceneActions :is(button, a, dialog) {
-  pointer-events: auto;
-}
-.sceneActions .watch {
-  height: clamp(34px, 4.45svh, 44px);
-  padding: 0 17px;
-  font-size: inherit;
-}
-.sceneActions a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.guideLink {
-  margin: 42px auto 0;
-  width: fit-content;
-}
-@media (max-aspect-ratio: 11/10) {
-  .cinema {
-    bottom: 37%;
+@media (max-width: 800px) {
+  .coast {
+    aspect-ratio: 1.08;
   }
-  .stageFrame {
-    width: min(89vw, 75svh);
-    aspect-ratio: 1.4;
+  .coast .nativeShot {
+    width: 94cqw;
   }
-  .nativeShot {
-    width: 89cqw;
-  }
-  .caption {
-    inset: 61% 5% 2%;
-    gap: 1.7svh;
-  }
-  .caption h2 {
-    font-size: min(6vw, 5svh);
-  }
-  .caption p {
-    font-size: clamp(16px, 2.6vw, 20px);
-    max-width: 30em;
-  }
-  .monitor .taskbar {
-    height: 6cqw;
-  }
-  .monitor .taskbar aside {
-    display: none;
-  }
-}
-@media (max-aspect-ratio: 3/4), (max-width: 630px) {
-  .cinema {
-    bottom: 45%;
-    align-items: end;
-    padding-bottom: 3.5svh;
-  }
-  .stageFrame {
-    width: min(92vw, 57svh);
-    aspect-ratio: 1.22;
-  }
-  .nativeShot {
-    width: 100cqw;
-  }
-  .caption {
-    inset: 56% 4% 0;
-    align-content: start;
-  }
-  .chapter .toolTile {
-    font-size: min(5.6vw, 3.9svh);
-    right: -1%;
-    bottom: -5%;
-  }
-  .caption h2 {
-    font-size: min(8.8vw, 4.9svh);
-  }
-  .caption p {
-    font-size: clamp(14px, 2.1svh, 19px);
-  }
-  .monitor .taskbar {
-    height: 8.2cqw;
-    gap: 3.45cqw;
-    font-size: 3.7cqw;
-  }
-  .monitor .taskbar :is(.appIcon, svg) {
-    max-width: 4.7cqw;
-    max-height: 4.7cqw;
-  }
-}
-@media (max-height: 740px) {
-  .caption {
-    gap: 6px;
-  }
-  .caption p {
-    font-size: 14px;
-    max-width: 46em;
-  }
-  .caption h2 {
-    font-size: min(7.5vw, 4.9svh);
-  }
-  .sceneActions {
-    margin-top: 4px;
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (min-height: 591px) and (scripting: enabled) {
-  .reel {
-    height: calc(100svh + var(--stride) * var(--length));
-  }
-  .chapter[data-current] .nativeShot {
-    animation: openTool 0.42s cubic-bezier(0.22, 0.8, 0.16, 1);
-  }
-  .chapter[data-current] .toolTile {
-    animation: floatTool 0.48s cubic-bezier(0.2, 0.84, 0.2, 1.19);
-  }
-  .chapter[data-current] .caption {
-    animation: readTool 0.35s cubic-bezier(0.2, 0.72, 0.2, 1);
-  }
-  .chapter[data-tool="capture"] .nativeShot:after {
-    content: "";
-    position: absolute;
-    left: 66%;
-    top: 66%;
-    width: calc(22% * var(--reach, 0));
-    height: calc(8% * var(--reach, 0));
-    border: 1px solid #ff7618;
-    opacity: calc(var(--pointer, 0) * (1 - var(--action)));
-    background: #ff930b28;
-    border-radius: 3px;
-  }
-  .chapter[data-tool="capture"] .filmPointer {
-    z-index: 1;
-  }
-
-  .chapter {
-    visibility: hidden;
-  }
-  .chapter[data-current] {
-    visibility: visible;
-  }
-  .pin {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
-}
-@media (prefers-reduced-motion: reduce),
-  (max-height: 590px),
-  (scripting: none) {
-  .reel {
-    display: flex;
-    flex-direction: column;
-  }
-  .reel .pin {
-    display: contents;
-  }
-  .opening {
-    height: max(100svh, 620px);
-    position: relative;
-  }
-  .silk,
-  .props {
-    height: max(100svh, 620px);
-  }
-  .pin > .cinema {
-    display: none;
-  }
-  .chapterAnchor {
-    position: relative;
-    top: 0;
-    scroll-margin-top: 0;
-    order: var(--step);
-  }
-  .chapter {
-    position: relative;
-    order: var(--step);
-    margin: 36px auto 62px;
-    width: 94%;
-  }
-  .chapter .cinema,
-  .caption {
-    position: relative;
-    inset: auto;
-    opacity: 1;
-    transform: none;
-    padding: 0;
-  }
-  .stageFrame {
-    transform: none;
-    width: min(90vw, 970px);
-  }
-  .screenClip {
-    background: #fb8b58 url(/ember.png) center / cover;
-    border-color: #181818;
-  }
-  .chapter .nativeShot {
-    clip-path: none;
-  }
-  .nativeShot img + img {
-    transition: none;
-    opacity: 1;
-  }
-  .chapter .toolTile,
-  .filmPointer {
-    display: none;
-  }
-  .caption {
-    padding: 34px 3% 0;
-    gap: 12px;
-  }
-}
-
-@keyframes floatTool {
-  from {
-    translate: 0 34%;
+  .coast .shelf {
+    height: 29%;
+    bottom: 3.6%;
     scale: 0.77;
-    rotate: 12deg;
+  }
+  .coast .ticket:first-child {
+    --shift: -38%;
+    --angle: -10deg;
+  }
+  .coast .ticket:last-child {
+    --shift: 38%;
+    --angle: 10deg;
+    z-index: 0;
   }
 }
-@keyframes openTool {
-  from {
-    translate: 0 -3%;
-    scale: 0.97 0.93;
+@media (max-width: 480px) {
+  .coast {
+    aspect-ratio: 0.95;
   }
-  70% {
-    translate: 0;
-    scale: 1 1.007;
-  }
-}
-@keyframes readTool {
-  from {
-    translate: 0 13px;
-    opacity: 0.6;
+  .coast .shelf {
+    bottom: 5%;
+    scale: 0.74;
   }
 }

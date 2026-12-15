@@ -3,15 +3,64 @@ import { useState, useRef, useEffect } from "react";
 import { Search, X, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Preview } from "./Preview";
-import { collection } from "./collection";
+import { collection, type Group } from "./collection";
+import { pillars, badges } from "./pillars";
+
+const sections = pillars.map((pillar) => ({
+  name: pillar.name,
+  tools: pillar.ids.map((id) => collection.find((g) => g.id === id)!),
+}));
+const ordered = sections.flatMap((section) => section.tools);
+function CategoryLinks({
+  groups,
+  active,
+}: {
+  groups: Group[];
+  active: string;
+}) {
+  return (
+    <aside aria-label="Feature categories">
+      {sections.map(({ name, tools }) => {
+        const visible = tools.filter((tool) =>
+          groups.some((g) => g.id === tool.id),
+        );
+        return visible.length ? (
+          <div key={name} className="categorySet">
+            <h2>{name}</h2>
+            {visible.map(({ name, id, icon: Icon }) => (
+              <a
+                key={id}
+                href={"#" + id}
+                aria-current={active === id ? "location" : undefined}
+              >
+                <Icon size={17} aria-hidden />
+                {name}
+              </a>
+            ))}
+          </div>
+        ) : null;
+      })}
+      <Link className="guideTry" href="/#features">
+        See it in action <ArrowUpRight size={16} />
+      </Link>
+    </aside>
+  );
+}
 
 function matches(query: string) {
   const words = query.toLowerCase().trim().split(/\s+/);
-  return collection
+  return ordered
     .map((group) => ({
       ...group,
       items: group.items.filter(([title, copy]) => {
-        const text = [group.name, group.heading, group.path, title, copy]
+        const text = [
+          group.name,
+          group.heading,
+          group.path,
+          badges[group.id],
+          title,
+          copy,
+        ]
           .join(" ")
           .toLowerCase();
         return words.every((w) => text.includes(w));
@@ -89,22 +138,7 @@ export function Directory() {
         </div>
       ) : (
         <div className="catalogLayout">
-          <aside aria-label="Feature categories">
-            {groups.map(({ name, id, icon: Icon }) => (
-              <a
-                key={id}
-                href={"#" + id}
-                aria-current={active === id ? "location" : undefined}
-              >
-                <Icon size={17} aria-hidden />
-                {name}
-              </a>
-            ))}
-            <Link className="guideTry" href="/#features">
-              See it in action
-              <ArrowUpRight size={16} />
-            </Link>
-          </aside>
+          <CategoryLinks groups={groups} active={active} />
           <div className="sections">
             {groups.map(({ id, name, heading, path, icon: Icon, items }) => (
               <section id={id} className="guideSection" key={id}>
@@ -113,6 +147,9 @@ export function Directory() {
                     <Icon size={21} />
                   </i>
                   {name}
+                  {badges[id] && (
+                    <span className="guideBadge">{badges[id]}</span>
+                  )}
                 </div>
                 <h2>{heading}</h2>
                 <p>{path}</p>
