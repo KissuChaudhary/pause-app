@@ -1,0 +1,320 @@
+.sampleNotch {
+  --accent: #ffb068;
+  font-size: clamp(14px, 1.2vw, 17px);
+  width: min(82%, 460px);
+  background: linear-gradient(140deg, #28282c, #0d0d10 78%);
+  color: white;
+  padding: 1.28em 1.4em 1.4em;
+  position: relative;
+  border-radius: 0 0 1.8em 1.8em;
+  box-shadow:
+    0 18px 42px #1423254d,
+    0 3px 12px #1b08022e;
+  color-scheme: dark;
+}
+.sampleNotch:before,
+.sampleNotch:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 20px;
+}
+.sampleNotch:before {
+  right: 100%;
+  background: radial-gradient(
+    circle at left bottom,
+    transparent 69%,
+    #28282c 72%
+  );
+}
+.sampleNotch:after {
+  left: 100%;
+  background: radial-gradient(
+    circle at right bottom,
+    transparent 69%,
+    #141417 72%
+  );
+}
+.sampleNotch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.92em;
+  letter-spacing: -0.02em;
+  font-weight: 710;
+  background: #ffffff12;
+  border-radius: 0.75em;
+  padding: 0.68em;
+}
+.sampleNotch button:hover {
+  filter: brightness(1.1);
+}
+.sampleNotch button:active {
+  transform: scale(0.976);
+}
+.sampleNotch svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.samplePane {
+  display: grid;
+  gap: 1.02em;
+  grid-template-rows: auto 10.8em 2.65em;
+}
+.sampleTop {
+  display: flex;
+  align-items: center;
+  font-size: 1.06em;
+  font-weight: 700;
+  gap: 0.7em;
+}
+.sampleTop small {
+  margin-left: auto;
+  font-size: 0.76em;
+  letter-spacing: -0.01em;
+  color: #ccc;
+  font-weight: 540;
+}
+.sampleTop .mark {
+  font-size: 0.9em;
+}
+.sampleTop .mark i {
+  box-shadow: none;
+  background: var(--accent);
+}
+.sampleNotch .doIt,
+.formats button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #181616;
+}
+.receipt,
+.sampleColor,
+.sampleWork,
+.sampleFiles > div,
+.soundDemo {
+  border-radius: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff12;
+}
+.receipt {
+  background: #fffaf3;
+  color: #291b15;
+  align-items: stretch;
+  padding: 1.2em;
+}
+.receipt > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.receipt > div:first-child {
+  font-size: 1.21em;
+  letter-spacing: -0.05em;
+}
+.receipt b:before {
+  content: "";
+  display: inline-block;
+  width: 0.76em;
+  height: 0.76em;
+  margin-right: 0.37em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffc657, #ff5219);
+}
+.receipt > div + div {
+  font-size: 0.91em;
+  margin-top: 0.4em;
+  color: #5b5149;
+}
+.receipt > div:last-child {
+  border-top: 1px dashed #b6aaa0;
+  margin-top: 1.25em;
+  padding-top: 1em;
+}
+.receipt em {
+  font-style: normal;
+  font-weight: 680;
+}
+.receipt .covered {
+  width: 8.2em;
+  color: transparent;
+  background: repeating-conic-gradient(
+      #646362 0 25%,
+      #aaa7a2 0 50%,
+      #77726b 0 75%,
+      #332d29 0
+    )
+    0 0/0.65em 0.65em;
+  border-radius: 3px;
+}
+.sampleFiles,
+.formats,
+.soundDemo label,
+.meter,
+.sampleWork > div,
+.sampleColor > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.sampleFiles {
+  align-items: stretch;
+  gap: 1.35em;
+  position: relative;
+}
+.sampleFiles > div {
+  flex: 1;
+  gap: 0.63em;
+  font-size: 0.9em;
+  font-weight: 640;
+}
+.sampleFiles i {
+  height: 6.45em;
+  width: 4.65em;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      #28695d 0 32%,
+      transparent 32% 47%,
+      white 47% 58%,
+      transparent 58% 75%,
+      white 75%
+    ),
+    repeating-linear-gradient(white 0 6%, #74958c 6% 9%);
+}
+.sampleFiles i.gold {
+  filter: hue-rotate(245deg);
+}
+.sampleFiles button {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  background: #424044;
+  border: 3px solid #18181a;
+  border-radius: 50%;
+}
+.sampleFiles [role="status"] svg {
+  width: 3em;
+  height: 3em;
+  color: var(--accent);
+}
+.soundDemo {
+  gap: 1.7em;
+}
+.meter {
+  gap: 0.34em;
+  height: 44px;
+}
+.meter i {
+  width: 0.25em;
+  background: #60da9f;
+  border-radius: 1em;
+  animation: voice 0.75s ease-in-out infinite alternate;
+}
+.meter[data-muted="true"] i {
+  animation: none;
+  background: var(--accent);
+}
+@keyframes voice {
+  to {
+    transform: scaleY(0.38);
+  }
+}
+.soundDemo label {
+  width: 86%;
+  accent-color: var(--accent);
+  font-size: 0.9em;
+}
+.soundDemo b {
+  width: 3em;
+  text-align: right;
+}
+.soundDemo input {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.sampleColor {
+  color: #191614;
+  gap: 1em;
+  transition: background 0.25s;
+}
+.sampleColor strong {
+  font-size: 1.6em;
+  letter-spacing: -0.05em;
+}
+.sampleColor button {
+  border-radius: 50%;
+  border: 2px solid white;
+  width: 2em;
+  height: 2em;
+  padding: 0;
+  box-shadow: 0 2px 6px #0003;
+}
+.formats button {
+  flex: 1;
+  height: 100%;
+}
+.sampleWork > div {
+  margin-bottom: 0.85em;
+}
+.sampleWork .appIcon {
+  width: 2.1em;
+  height: 2.1em;
+}
+.sampleWork span {
+  font-size: 0.88em;
+  color: #ccc;
+  margin-top: 0.3em;
+}
+@media (max-width: 550px) {
+  .sampleNotch {
+    font-size: clamp(12px, 3.6vw, 15px);
+    padding: 1.15em;
+    width: 88%;
+  }
+  .sampleTop small {
+    font-size: 0.78em;
+  }
+  .receipt {
+    padding: 1em;
+  }
+}
+
+html:has(.sampleDialog[open]) {
+  overflow: hidden;
+}
+.sampleDialog {
+  width: min(560px, 94vw);
+  background: #f7e3cf url(/coast.png) center / cover;
+}
+.sampleNotch {
+  margin: 0 auto 32px;
+  text-align: left;
+}
+.sampleBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 12px 12px;
+  padding: 10px 12px 10px 18px;
+  color: #32241b;
+  background: #fffcf2ed;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+.sampleBottom button {
+  padding: 7px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #180c0112;
+}

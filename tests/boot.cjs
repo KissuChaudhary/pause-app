@@ -6,6 +6,7 @@ const dom = new JSDOM("<!doctype html><html><body></body></html>", {
 const { window } = dom;
 Object.assign(globalThis, {
   window,
+  self: window,
   document: window.document,
   HTMLElement: window.HTMLElement,
   Node: window.Node,

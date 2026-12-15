@@ -1,0 +1,215 @@
+.everyday article > a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 18px;
+  color: #a63b0c;
+  font-weight: 700;
+}
+.everyday article > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dropArt {
+  background:
+    radial-gradient(ellipse at 45% 15%, #fffbef, transparent 70%),
+    linear-gradient(140deg, #fff0cc, #ffc28a);
+}
+.dropFile,
+.shelfLip,
+.answerPane {
+  position: absolute;
+  font-size: clamp(11px, 3.25cqw, 19px);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+.dropFile {
+  width: 26%;
+  height: 41%;
+  border-radius: 1.15em;
+  box-shadow:
+    0 12px 27px #71380730,
+    inset 0 2px 3px #ffffff8c;
+  background: linear-gradient(155deg, #ff9e53, #fd4e0f);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.62em;
+  top: 20%;
+  transform: translateX(-89%) rotate(-14deg);
+  transition: transform 0.5s cubic-bezier(0.22, 0.76, 0.16, 1);
+}
+.dropFile svg {
+  width: 2.35em;
+  height: 2.35em;
+  stroke-width: 1.5;
+}
+.dropFile:nth-child(2) {
+  transform: rotate(5deg);
+  top: 13%;
+  background: linear-gradient(150deg, #fcfdff, #ebecf4);
+  color: #1b1c1f;
+  z-index: 2;
+}
+.dropFile:nth-child(2) svg {
+  color: #487fae;
+}
+.dropFile:nth-child(3) {
+  transform: translateX(89%) rotate(17deg);
+  background: linear-gradient(150deg, #454440, #151313);
+}
+.shelfLip {
+  top: 59%;
+  width: 86%;
+  height: 24%;
+  border-radius: 1.45em;
+  color: white;
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  padding: 0 1.4em;
+  background: linear-gradient(140deg, #49433def, #151414ee 80%);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    0 16px 32px -8px #59250959;
+  z-index: 3;
+}
+.shelfLip svg {
+  width: 1.5em;
+  height: 1.5em;
+  color: #ffc88d;
+  fill: currentColor;
+}
+.shelfLip small {
+  margin-left: auto;
+  color: #ddd;
+  font-weight: 550;
+}
+.answerArt {
+  background:
+    radial-gradient(ellipse at top right, #fff6d9 0%, transparent 80%),
+    linear-gradient(150deg, #c5e5f4, #afbce4);
+}
+.answerPane {
+  top: 20%;
+  width: 78%;
+  padding: 1.25em 1.45em;
+  border-radius: 1.6em;
+  background: linear-gradient(145deg, #323236, #121214);
+  color: white;
+  box-shadow:
+    0 18px 33px -9px #2a203d55,
+    inset 0 1px 2px #fff6;
+  transform: rotate(-4deg);
+}
+.answerPane > div,
+.answerPane span,
+.answerKeys {
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+}
+.answerPane svg {
+  color: #ffab78;
+  width: 1.2em;
+  height: 1.2em;
+}
+.answerPane i {
+  width: 2px;
+  height: 1.3em;
+  background: #ffab78;
+  margin-left: -0.37em;
+}
+.answerPane div + div {
+  border-top: 1px solid #fff2;
+  margin-top: 1em;
+  padding-top: 0.9em;
+  justify-content: space-between;
+}
+.answerPane strong {
+  font-size: 2.1em;
+  line-height: 1.1;
+}
+.answerPane span {
+  font-size: 0.82em;
+  background: #ffffff15;
+  padding: 0.6em 0.88em;
+  border-radius: 0.7em;
+}
+.answerKeys {
+  position: absolute;
+  top: 65%;
+  right: 12%;
+  transform: rotate(7deg);
+  gap: 1.25cqw;
+  filter: drop-shadow(0 7px 6px #41275524);
+}
+.answerKeys kbd {
+  font-size: 3.55cqw;
+  padding: 0.52em 0.7em;
+  min-width: 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dropArt:hover .dropFile:first-child {
+    transform: translate(-94%, -8%) rotate(-18deg);
+  }
+  .dropArt:hover .dropFile:nth-child(2) {
+    transform: translateY(-12%) rotate(2deg);
+  }
+  .dropArt:hover .dropFile:nth-child(3) {
+    transform: translate(98%, -7%) rotate(21deg);
+  }
+}
+
+@media (min-width: 761px) {
+  .everyday article {
+    display: flex;
+    flex-direction: column;
+  }
+  .everyday article p {
+    flex: 1;
+  }
+  .everyday article > a {
+    align-self: start;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .features .art,
+    .features .why,
+    .features .examples,
+    .keyArea,
+    .preview {
+      animation: liftIntoView linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 62%;
+    }
+    .dropFile,
+    .answerKeys,
+    .ticket,
+    .alarmObject,
+    .locator,
+    .locations {
+      animation: unpack linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+@keyframes liftIntoView {
+  from {
+    translate: 0 40px;
+    scale: 0.97;
+  }
+}
+@keyframes unpack {
+  from {
+    translate: 0 18%;
+    scale: 0.87;
+    rotate: -5deg;
+  }
+}

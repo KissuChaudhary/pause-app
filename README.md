@@ -21,16 +21,16 @@ For a new release, publish the `.exe` installer, portable ZIP and their SHA-256 
 
 ## Product walkthrough
 
-Scrolling unfolds a project card into a Windows desktop. A client request interrupts checkout work. Pause parks the three project windows, leaves Chat visible, suggests only the new invoice and portal on return, then restores the layout and next step. The five beats are in `components/film/frames.ts`. Reverse scrolling follows the same path. Short screens and reduced motion use a static walkthrough.
+The hero dock unfolds into a Windows desktop. Scroll to see a receipt redacted, two PDFs merged, a mic muted, a color sampled and a workspace resumed. Each dock icon jumps to its scene. The scroll positions and native screen pairs live in `components/film/frames.ts`. Reverse scrolling follows the same path. Short screens, reduced motion and disabled scripting use an unpinned walkthrough.
 
-The optional browser demos cover checkout, design and research. All feature examples, answers and shortcuts are readable without interaction. The Windows app only offers windows it can identify, and the user confirms the switch.
+The hands-on samples cover screenshot redaction, PDF order, mic and volume controls, color formats and workspace parking. The workspace examples cover checkout, design and research. The /features directory shows all entries before filtering. Edit components/catalog/collection.ts to update the guide. The screenshots in public/notch come from native test fixtures. The Windows app only offers windows it can identify, and the user confirms the switch.
 
 ## Manual checks
 
-1. Scroll in both directions, stopping at each transition. Check that the final note, answers and closing action remain readable at narrow widths.
+1. Scroll in both directions, stopping at each transition. Check that each dock link lands on the correct tool, the action reverses and captions fit on narrow screens.
 2. Pause the default three windows, review the interruption and switch. The invoice and portal should park, chat should stay open and the note should return.
 3. Go back, change the window selection and review again. Only two new windows should be suggested, even after a previous custom selection.
-4. Test Resume only from the review, then Previous step. It should go back to the review. Try the same from the edge preview and expect the interruption screen.
+4. Test Resume only from the review, then Previous step. It should go back to the review. Try the same from the notch preview and expect the interruption screen.
 5. Try an empty selection, editing the note, Enter, keyboard navigation, Escape in the demo dialog, mobile touch and reduced motion.
 
 This repository contains the website only. The Windows app, local workspace data and release binaries stay separate.

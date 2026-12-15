@@ -2,35 +2,35 @@ import { Mark } from "./Marks";
 const questions = [
   [
     "Is the whole app free?",
-    "Yes. All features are included. No account, subscription or license key. You can use Pause for personal projects or work.",
+    "Yes. All features are included for personal and work use. No subscription, license key or account. The optional PDF and Media packs are free too.",
   ],
   [
     "How do I install Pause?",
-    "On Windows 11 x64, run Pause-0.1-Setup.exe to install per-user without an administrator prompt (or use the portable ZIP). The installer is unsigned, so Windows SmartScreen may show a publisher warning—choose More info, then Run anyway. Press Ctrl + Alt + P to start. For updates, quit Pause from the tray before running the new installer.",
+    "On Windows 11 x64, run Pause-0.1-Setup.exe to install per-user or extract the portable ZIP and open Pause.exe. Both are unsigned. Check the SHA-256 checksum on the release page before running. Updating? Quit Pause from the tray first.",
   ],
   [
-    "How does Pause know what changed?",
-    "It compares open windows when you pause and when you return. A window you restore from the taskbar can count as new. A new tab inside an existing window won’t. You get the final say.",
+    "Where do I start?",
+    "Move to the top of your screen to open the notch. Drag a file there to see what you can do with it, or press Ctrl + Alt + K to find a tool. Ctrl + Alt + P parks a project.",
   ],
   [
-    "Can I still use my taskbar?",
-    "Yes. Bring a window back yourself and it leaves the parked group. If Pause quits, your apps stay on the taskbar. Reopen Pause in the same Windows session to recover surviving groups.",
+    "Does Pause upload my files?",
+    "Your files, screenshots and notes stay on your PC. Text recognition, image tools and PDF processing run locally. Clipboard history is optional. Downloading a tool pack needs an internet connection.",
   ],
   [
-    "What if I paused the wrong thing?",
-    "Choose Undo in the tray to reverse the last supported action. Bring back all restores every available group. Removing a card leaves its apps running.",
+    "What does Pause do to my windows?",
+    "It minimizes the windows you choose. They stay on the taskbar. When you switch back, Pause suggests newly visible windows to park. You decide what stays open.",
   ],
   [
-    "Can I hide the stack?",
-    "Yes. Use shortcuts alone or put the stack on either edge. Choose Frost, Black, Light or Graphite and pick an accent colour.",
+    "Can I get my windows back?",
+    "Yes. Resume a project, open an individual window from the taskbar or choose Bring back all in the tray. Undo reverses the last supported action. Save your edits as usual.",
   ],
   [
-    "Is it recording my screen?",
-    "No. Pause draws the miniatures from app icons and window positions. Your notes, settings and window details stay on your PC.",
+    "Will it remember a project after a restart?",
+    "Save a checkpoint for files, folders, links and a next step. Session snapshots also let you review apps and locations to reopen after a Windows restart. Neither can recover unsaved edits or running processes.",
   ],
   [
-    "Will my build keep running?",
-    "Pause only minimizes windows. Each app decides what runs in the background. Save your work as usual. Pause can’t recover unsaved edits, closed windows or exact Snap groups.",
+    "Can I change how the notch looks?",
+    "Choose a top notch or a floating Island, set its size, theme and accent, and switch between Glide and reduced motion. You can also turn off hover or hide Pause in fullscreen.",
   ],
 ];
 export function Questions() {
@@ -50,8 +50,7 @@ export function Questions() {
           </div>
         </div>
         <h2>
-          Good
-          <br /> questions<span>.</span>
+          Good <br /> questions<span>.</span>
         </h2>
         <div className="threadProgress" aria-hidden="true">
           <div />

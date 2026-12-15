@@ -85,15 +85,6 @@
   border-top: 1px solid #aaa5;
   padding-top: 0.7em;
 }
-.coast .spine {
-  width: 2.4cqw;
-  height: 7.3cqw;
-  gap: 0.45cqw;
-}
-.coast .spine span {
-  width: 1.15cqw;
-  height: 1.35cqw;
-}
 .source {
   background:
     radial-gradient(ellipse at 80% 0%, #ffeec7, transparent 70%),
@@ -235,14 +226,6 @@
     --shift: 20%;
     --drop: 54%;
     z-index: 2;
-  }
-  .coast .spine {
-    width: 4cqw;
-    height: 15cqw;
-  }
-  .coast .spine span {
-    width: 2.6cqw;
-    height: 2.8cqw;
   }
   .tomorrow {
     aspect-ratio: 1.32;

@@ -118,8 +118,7 @@ export default function Demo({
           : count(shared.length) + " stay") + " open. Click a window to change."
       );
     }
-    if (step === 1)
-      return "Two new windows opened. Try the stack on the right.";
+    if (step === 1) return "Two new windows opened. Try the notch at the top.";
     if (step === 2)
       return aside.length ? (
         <button onClick={() => resume(true)}>

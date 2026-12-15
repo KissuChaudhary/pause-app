@@ -5,12 +5,14 @@ export function Guide() {
       <div className="keyArea">
         <div className="wrap">
           <h2>
-            Keep your hands{" "}
-            <br />
+            Keep your hands <br />
             on the keys<span>.</span>
           </h2>
           <div className="bindings">
             {[
+              ["Command Studio", "K"],
+              ["Mute microphone", "M"],
+              ["New context cue", "C"],
               ["Pause windows", "P"],
               ["Review your return", "R"],
               ["See parked projects", "D"],

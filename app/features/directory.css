@@ -1,0 +1,333 @@
+.directory {
+  letter-spacing: -0.028em;
+  --soft: #5d5855;
+}
+.directoryBanner {
+  background:
+    linear-gradient(transparent 72%, white),
+    url(/ribbons.png) center 45%/100% 100% no-repeat;
+  padding-bottom: 132px;
+}
+.guideHeading {
+  text-align: center;
+  padding: clamp(55px, 6vw, 102px) 10px 22px;
+}
+.guideHeading h1,
+.directoryEnd h2 {
+  font-size: clamp(45px, 6.8vw, 104px);
+  letter-spacing: -0.064em;
+  font-weight: 795;
+  line-height: 1.04;
+}
+.guideHeading span {
+  color: var(--hot);
+}
+.guideHeading p {
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 540;
+  color: var(--soft);
+  margin-top: 18px;
+}
+.browserGuide {
+  margin-top: -114px;
+  position: relative;
+}
+.findTool {
+  max-width: 544px;
+  margin: 0 auto;
+  text-align: center;
+}
+.findTool .searchBox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 21px;
+  color: white;
+  background: linear-gradient(155deg, #383533, #151414 70%);
+  box-shadow:
+    inset 0 1.5px 1px #fffa,
+    0 1px 1px 1px #171614,
+    0 14px 32px -10px #4b220346;
+  padding: 0 23px;
+  height: 62px;
+}
+.findTool .searchBox:focus-within {
+  outline: 3px solid var(--hot);
+  outline-offset: 4px;
+}
+.findTool svg {
+  color: #ff9a63;
+  flex: none;
+}
+.findTool input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  outline: 0;
+}
+.findTool input::placeholder {
+  color: #dedad6;
+}
+.findTool button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+}
+.findTool span {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+  margin-top: 18px;
+}
+.catalogLayout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: clamp(42px, 7vw, 125px);
+  margin: clamp(56px, 7vw, 108px) auto 80px;
+  max-width: 1090px;
+}
+.catalogLayout aside {
+  position: sticky;
+  top: 26px;
+  align-self: start;
+  display: grid;
+  gap: 2px;
+  max-height: calc(100svh - 52px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.catalogLayout aside a,
+.guideLabel,
+.endLinks a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.catalogLayout aside a {
+  padding: 11px 15px;
+  border-radius: 14px;
+  font-size: 15px;
+  color: var(--soft);
+  font-weight: 635;
+}
+.catalogLayout aside a:hover {
+  background: #f8f6f4;
+  color: var(--ink);
+}
+.catalogLayout aside a[aria-current] {
+  background: #fff0e5;
+  color: #9d380e;
+}
+.catalogLayout aside .guideTry {
+  color: #aa3a0a;
+  margin-top: 12px;
+}
+.guideSection {
+  scroll-margin-top: 22px;
+}
+.guideSection + .guideSection {
+  margin-top: 98px;
+}
+.guideLabel {
+  font-size: 17px;
+  font-weight: 720;
+}
+.guideLabel i {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #ffb662, #ff581a 72%);
+  color: white;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 2px #fffa,
+    0 2px 4px #91360024;
+}
+.guideSection h2,
+.nothing h2 {
+  font-size: clamp(32px, 3.3vw, 48px);
+  font-weight: 765;
+  letter-spacing: -0.055em;
+  line-height: 1.09;
+  margin: 19px 0 12px;
+  text-wrap: balance;
+}
+.guideSection p {
+  font-size: 14px;
+  color: #8c421d;
+  font-weight: 655;
+}
+.guideSection dl {
+  margin: 30px 0 0;
+}
+.guideSection dl > div {
+  border-top: 1px solid var(--line);
+  padding: 23px 0;
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  gap: 5%;
+}
+.guideSection dt {
+  font-size: 18px;
+  line-height: 1.34;
+  font-weight: 725;
+  letter-spacing: -0.038em;
+}
+.guideSection dd {
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--soft);
+  margin: 0;
+  font-weight: 505;
+  letter-spacing: -0.015em;
+}
+.backIndex {
+  display: none;
+}
+.nothing {
+  text-align: center;
+  margin: 88px auto;
+}
+.nothing button {
+  margin: 25px auto;
+}
+.directoryEnd {
+  text-align: center;
+  padding: 80px 0 30px;
+  background: linear-gradient(#fff, #fff0de);
+}
+.directoryEnd h2 {
+  font-size: clamp(38px, 5vw, 74px);
+}
+.directoryEnd .heroActions {
+  margin: 32px 0 19px;
+}
+.directoryEnd small {
+  display: block;
+  color: var(--soft);
+}
+.endLinks {
+  margin-top: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 660;
+  font-size: 14px;
+}
+@media (max-width: 850px) {
+  .directoryBanner {
+    background-size: 125% 100%;
+  }
+  .catalogLayout {
+    display: block;
+    margin-top: 32px;
+  }
+  .catalogLayout aside {
+    display: flex;
+    flex-wrap: wrap;
+    position: static;
+    justify-content: center;
+    gap: 7px;
+    max-height: none;
+    margin-bottom: 55px;
+  }
+  .catalogLayout aside a {
+    font-size: 13px;
+    gap: 6px;
+    padding: 9px 11px;
+    background: #f7f5f3;
+  }
+  .catalogLayout aside .guideTry {
+    display: none;
+  }
+  .guideSection + .guideSection {
+    margin-top: 60px;
+  }
+  .backIndex {
+    display: inline-block;
+    color: #a23a0a;
+    font-size: 14px;
+    font-weight: 660;
+  }
+}
+@media (max-width: 580px) {
+  .directoryBanner {
+    background-size: 140% 100%;
+  }
+  .guideHeading h1 {
+    font-size: 10.5vw;
+  }
+  .guideHeading p {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+  .findTool .searchBox {
+    height: 54px;
+    padding: 0 17px;
+  }
+  .findTool input {
+    font-size: 16px;
+  }
+  .catalogLayout aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .catalogLayout aside a {
+    padding: 10px 8px;
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+  .guideSection dl > div {
+    display: block;
+    padding: 19px 0;
+  }
+  .guideSection dt {
+    margin-bottom: 7px;
+  }
+  .guideSection dd {
+    font-size: 15px;
+  }
+}
+
+.appPreview {
+  margin: 26px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  overflow: hidden;
+  border-radius: 23px;
+  padding-bottom: 6%;
+  background: linear-gradient(145deg, #ffebcd, #ff884a);
+}
+.appPreview img {
+  display: block;
+  width: min(86%, 530px);
+  height: auto;
+  filter: drop-shadow(0 14px 22px #150d0726);
+}
+#shelf .appPreview,
+#focus .appPreview {
+  background: linear-gradient(130deg, #c4e6dc, #f3f6dc);
+}
+#pdf .appPreview,
+#settings .appPreview {
+  background: linear-gradient(125deg, #f1ddd2, #e8dfef 66%, #bed0f3);
+}
+@media (max-width: 500px) {
+  .appPreview img {
+    width: 99%;
+  }
+  .appPreview {
+    border-radius: 12px;
+  }
+}
+
+@media (scripting: none) {
+  .findTool,
+  .catalogLayout aside .guideTry {
+    display: none;
+  }
+}

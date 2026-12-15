@@ -4,7 +4,7 @@ export const projects = [
     task: "checkout",
     note: "Finish the checkout animation",
     interruption: "A client needs an invoice",
-    detail: "The invoice and portal open. Your project waits at the edge.",
+    detail: "The invoice and portal open. Your project waits in the notch.",
     apps: [
       "VS Code",
       "Chrome",

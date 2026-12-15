@@ -1,67 +1,91 @@
 export const beats = [
-  [
-    "9:41 AM",
-    "A client needs an invoice.",
-    "You’re halfway through a checkout animation. Your code, browser and design are open. You still need chat.",
-  ],
-  [
-    "Ctrl + Alt + P",
-    "Put three windows on hold.",
-    "Select the project windows and leave a note for later. They minimize to the taskbar. Chat stays open.",
-  ],
-  [
-    "9:46 AM",
-    "Take care of the client.",
-    "Open the invoice and the client portal. Your checkout project waits in a little stack at the edge of the screen.",
-  ],
-  [
-    "Ctrl + Alt + R",
-    "See what changed.",
-    "Pause compares the windows open before and after your interruption. It suggests the invoice and portal. You choose what to put away.",
-  ],
-  [
-    "10:02 AM",
-    "Back to checkout.",
-    "Confirm once. The two new windows tuck away, your project returns to its layout and your note reminds you what to do next.",
-  ],
+  {
+    id: "capture",
+    label: "Capture",
+    name: "Screenshots",
+    title: "Share the receipt. Hide the address.",
+    body: "Drag over private details to blur them. Copy the redacted screenshot or pin it above your work. The original stays intact.",
+    before: "capture",
+    after: "redacted",
+    height: 483,
+    point: [88, 74],
+  },
+  {
+    id: "pdf",
+    label: "PDFs",
+    name: "PDF Studio",
+    title: "Two PDFs. One attachment.",
+    body: "Drop two files on the notch. Reorder, merge and drag the result into an email. The optional PDF Pack runs locally.",
+    before: "pdf",
+    after: "merged",
+    height: 479,
+    point: [86, 92],
+  },
+  {
+    id: "audio",
+    label: "Audio",
+    name: "Media & meetings",
+    title: "Am I on mute?",
+    body: "Check your mic at a glance. Mute with Ctrl + Alt + M, change headphones or turn down the music without leaving your call.",
+    before: "live",
+    after: "muted",
+    height: 447,
+    point: [24, 63],
+  },
+  {
+    id: "commands",
+    label: "Colors",
+    name: "Color picker",
+    title: "That color. Exactly.",
+    body: "Pick a pixel anywhere on your screen. Pause gives you its HEX, RGB and HSL values, ready to paste into your design.",
+    before: "violet",
+    after: "orange",
+    height: 457,
+    point: [84, 19],
+  },
+  {
+    id: "workspaces",
+    label: "Projects",
+    name: "Workspaces",
+    title: "Right where you left off.",
+    body: "Park a group of windows with a note for later. Resume the project when you’re ready and the windows return to their places.",
+    before: "projects",
+    after: "project",
+    height: 447,
+    point: [82, 48],
+  },
 ] as const;
 
+export type Beat = (typeof beats)[number];
+export const end = beats.length + 0.55;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
-// All transforms are absolute functions of scroll position, including reverse scrubbing.
-export function frame(position: number) {
-  const p = clamp(position / 5) * 5;
-  function ramp(a: number, b: number) {
-    const t = clamp((p - a) / (b - a));
-    return t * t * (3 - 2 * t);
-  }
-  function hold(a: number, b: number, c: number, d: number) {
-    return ramp(a, b) * (1 - ramp(c, d));
-  }
-  const chapter = [1.37, 2.32, 3.18, 4.18].filter((at) => p >= at).length;
-  return {
-    chapter,
-    intro: ramp(0, 0.49),
-    silk: ramp(0.07, 0.91),
-    collect: ramp(0.07, 0.8),
-    trail: ramp(0.18, 0.91),
-    dock: ramp(0.67, 1.22),
-    displayScale: ramp(0.55, 1.17),
-    launch: ramp(0.78, 1.24),
-    launchLate: ramp(0.87, 1.29),
-    park: hold(1.96, 2.46, 4.24, 4.63),
-    parkLate: hold(2.04, 2.54, 4.3, 4.7),
-    invoice: hold(2.39, 2.81, 4.1, 4.56),
-    portal: hold(2.56, 2.98, 4.18, 4.63),
-    spine: ramp(2.23, 2.54),
-    select: hold(1.36, 1.66, 1.98, 2.36),
-    review: hold(3.12, 3.5, 4.03, 4.39),
-    note: ramp(4.39, 4.68),
-    caption: ramp(0.76, 1.06),
-    request: hold(0.94, 1.27, 1.96, 2.4),
-    documents: hold(2.24, 2.76, 3.04, 3.48),
-    clock: hold(3.04, 3.49, 4.05, 4.47),
+function ramp(p: number, a: number, b: number) {
+  const t = clamp((p - a) / (b - a));
+  return t * t * (3 - 2 * t);
+}
 
-    wash: hold(1.9, 2.7, 3.12, 3.88),
-    finish: ramp(4.07, 4.9),
+// One scroll unit per tool. Dock links land on whole numbers, before the action.
+export function frame(position: number) {
+  const p = Math.min(end, Math.max(0, position));
+  return {
+    intro: ramp(p, 0, 0.48),
+    silk: ramp(p, 0.07, 0.86),
+    collect: ramp(p, 0.06, 0.68),
+    trail: ramp(p, 0.18, 0.76),
+    dock: ramp(p, 0.52, 0.88),
+    displayScale: ramp(p, 0.42, 0.88),
+    unfold: ramp(p, 0.72, 0.96),
+    progress: clamp((p - 0.75) / (end - 0.75)),
+  };
+}
+
+export function moment(position: number, index: number) {
+  const t = position - index - 1;
+  return {
+    active: t >= -0.25 && (t < 0.75 || index === beats.length - 1) ? 1 : 0,
+    reach: ramp(t, 0, 0.23),
+    press: ramp(t, 0.18, 0.24) - ramp(t, 0.24, 0.32),
+    action: t >= 0.25 ? 1 : 0,
+    pointer: ramp(t, 0, 0.08) - ramp(t, 0.35, 0.48),
   };
 }

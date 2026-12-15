@@ -15,11 +15,10 @@ export function Finale() {
           <Mark />
         </div>
         <h2>
-          Go ahead.
-          <br />
-          Take the call<span>.</span>
+          Everything <br />
+          within reach<span>.</span>
         </h2>
-        <p>Your project will be right here.</p>
+        <p>Free for Windows 11. No account needed.</p>
         <div className="heroActions">
           <Release />
           <TryDemo secondary />
@@ -34,6 +33,7 @@ export function Finale() {
           <Brand />
         </a>
         <span>© 2026 Pause</span>
+        <a href="/features">Features</a>
         <a href="#answers">FAQ</a>
         <a href="#top">
           Back to top <ArrowUp size={16} />

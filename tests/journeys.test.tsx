@@ -8,24 +8,29 @@ import {
   within,
 } from "@testing-library/react";
 import Home from "../app/page";
-import { frame, beats } from "../components/film/frames";
+import { Directory } from "../components/catalog/Directory";
+import { collection } from "../components/catalog/collection";
+import { frame, beats, moment, end } from "../components/film/frames";
 import { TryDemo } from "../components/TryDemo";
 afterEach(cleanup);
 
 test("the complete story, shortcuts, comparisons and answers render before interaction", () => {
   const { container } = render(<Home />);
   assert.equal(
-    container.querySelector("details,[role=tab],[aria-pressed]"),
+    container.querySelector(
+      "#workspaces details,#workspaces [role=tab],#workspaces [aria-pressed]",
+    ),
     null,
   );
-  for (const [, title, body] of beats) {
+  for (const { title, body } of beats) {
     screen.getByRole("heading", { name: title });
     screen.getByText(body);
   }
   assert.equal(container.querySelectorAll("dd").length, 8);
-  assert.equal(container.querySelectorAll(".bindings div").length, 4);
+  assert.equal(container.querySelectorAll(".bindings div").length, 7);
   screen.getByText("Shift");
-  screen.getByText(/Virtual desktops are handy/);
+  screen.getByText(/When a quick question/);
+  screen.getByRole("heading", { name: /A top drawer for Windows/ });
   for (const title of [
     /Remember the exact line/,
     /Step away from a build/,
@@ -37,50 +42,54 @@ test("the complete story, shortcuts, comparisons and answers render before inter
     assert.ok(container.querySelector(el.getAttribute("href")!));
 });
 
-test("scrolling opens the desktop, parks work, reviews the interruption and brings the project back", () => {
-  const scenes = [1.3, 1.8, 3, 3.7, 5].map(frame);
-  assert.deepEqual(
-    scenes.map((s) => s.chapter),
-    [0, 1, 2, 3, 4],
-  );
-  assert.deepEqual(
-    scenes.map((s) => s.park),
-    [0, 0, 1, 1, 0],
-  );
-  assert.deepEqual(
-    scenes.map((s) => s.portal),
-    [0, 0, 1, 1, 0],
-  );
-  assert.deepEqual(
-    scenes.map((s) => s.invoice),
-    [0, 0, 1, 1, 0],
-  );
-  assert.deepEqual(
-    scenes.map((s) => s.select),
-    [0, 1, 0, 0, 0],
-  );
-  assert.deepEqual(
-    scenes.map((s) => s.review),
-    [0, 0, 0, 1, 0],
-  );
-  assert.deepEqual(
-    scenes.map((s) => s.note),
-    [0, 0, 0, 0, 1],
-  );
-  assert.equal(scenes[4].launchLate, 1);
-});
-test("scrubbing backwards is deterministic with bounded values and no blank handoff", () => {
-  const positions = Array.from({ length: 501 }, (_, i) => i / 100);
-  const forward = positions.map(frame);
-  assert.deepEqual(forward, positions.reverse().map(frame).reverse());
-  for (const values of forward) {
-    for (const [key, n] of Object.entries(values))
-      if (key !== "chapter") assert.ok(n >= 0 && n <= 1, key);
-    assert.ok(values.displayScale >= values.dock);
-    assert.ok(!(values.select && values.review));
+test("each dock link leads to a scroll scene with a native before and after", () => {
+  const { container } = render(<Home />);
+  assert.equal(container.querySelector(".toolSwitch,[role=tab]"), null);
+  assert.equal(container.querySelectorAll(".chapter").length, 5);
+  for (const tool of beats) {
+    assert.equal(
+      screen
+        .getByRole("link", { name: "See " + tool.label })
+        .getAttribute("href"),
+      "#show-" + tool.id,
+    );
+    const chapter = container.querySelector("#scene-" + tool.id)!;
+    const shots = [...chapter.querySelectorAll(".nativeShot img")].map((im) =>
+      im.getAttribute("src"),
+    );
+    assert.deepEqual(shots, [
+      "/notch/" + tool.before + ".png",
+      "/notch/" + tool.after + ".png",
+    ]);
+    assert.equal(
+      chapter.querySelector("a")?.getAttribute("href"),
+      "/features#" + tool.id,
+    );
   }
+});
+test("each scroll stop resolves to one tool and the same state in either direction", () => {
+  const positions = Array.from({ length: 556 }, (_, i) => i / 100);
+  function sample(p: number) {
+    return [frame(p), ...beats.map((_, i) => moment(p, i))];
+  }
+  const forward = positions.map(sample);
+  assert.deepEqual(forward, positions.reverse().map(sample).reverse());
+  for (const [p, states] of forward.entries()) {
+    for (const state of states)
+      for (const n of Object.values(state)) assert.ok(n >= 0 && n <= 1);
+    if (p >= 75)
+      assert.equal(
+        states.slice(1).filter((s) => "active" in s && s.active).length,
+        1,
+      );
+  }
+  beats.forEach((_, i) => {
+    assert.equal(moment(i + 1, i).active, 1);
+    assert.equal(moment(i + 1, i).action, 0);
+    assert.equal(moment(i + 1.45, i).action, 1);
+  });
   assert.deepEqual(frame(-1), frame(0));
-  assert.deepEqual(frame(12), frame(5));
+  assert.deepEqual(frame(12), frame(end));
 });
 function openDemo(index: number) {
   const { container } = render(<TryDemo index={index} />);
@@ -169,4 +178,82 @@ test("all download actions link directly to the same public Windows release", ()
   assert.equal(notes.length, 2);
   for (const link of notes)
     assert.equal(link.getAttribute("href"), releases + "/tag/v0.1");
+});
+
+test("the five sample tools change only their own sample data", () => {
+  const { container } = render(<Home />);
+  function open(label: string) {
+    const dialog = container.querySelector<HTMLDialogElement>(
+      "#scene-" + label + " dialog",
+    )!;
+    dialog.showModal = () => dialog.setAttribute("open", "");
+    dialog.close = () => {
+      dialog.removeAttribute("open");
+      fireEvent(dialog, new window.Event("close"));
+    };
+    fireEvent.click(
+      within(dialog.closest("article")!).getByRole("button", { name: /Try/ }),
+    );
+    return within(dialog);
+  }
+  let demo = open("capture");
+  const click = (name: string) =>
+    fireEvent.click(demo.getByRole("button", { name }));
+  click("Redact address");
+  demo.getByText("Address hidden");
+  click("Undo redaction");
+  demo.getByText("28 Meadow Lane");
+  click("Close demo");
+  demo = open("pdf");
+  click("Swap PDF order");
+  click("Merge 2 PDFs");
+  demo.getByText("Estimate + Proposal.pdf");
+  click("Edit files");
+  demo.getByText("1 · Estimate");
+  click("Close demo");
+  demo = open("audio");
+  click("Mute mic");
+  click("Unmute mic");
+  fireEvent.change(demo.getByRole("slider"), { target: { value: "36" } });
+  demo.getByText("36%");
+  click("Close demo");
+  demo = open("commands");
+  click("#52D88F");
+  click("RGB");
+  demo.getByText("82, 216, 143");
+  click("Close demo");
+  demo = open("workspaces");
+  click("Pause 3 windows");
+  click("Resume project");
+  demo.getByText("Checkout redesign");
+  for (const link of container.querySelectorAll('a[href^="/features#"]')) {
+    assert.ok(
+      collection.some((g) => link.getAttribute("href") === "/features#" + g.id),
+    );
+  }
+});
+
+test("every category has a working anchor, and search can narrow and restore the guide", () => {
+  const { container } = render(<Directory />);
+  const search = screen.getByRole("textbox", { name: "Search features" });
+  const filter = (value: string) =>
+    fireEvent.change(search, { target: { value } });
+  assert.equal(collection.length, 12);
+  assert.equal(
+    container.querySelectorAll("dt").length,
+    collection.reduce((n, g) => n + g.items.length, 0),
+  );
+  for (const group of collection) {
+    const link = screen.getByRole("link", { name: group.name });
+    assert.equal(link.getAttribute("href"), "#" + group.id);
+    assert.ok(container.querySelector("#" + group.id));
+  }
+  filter("OCR");
+  screen.getByText("Copy text offline");
+  filter("pdf rotate");
+  screen.getByText("Rotate and unlock");
+  filter("something missing");
+  screen.getByText("No matching tools.");
+  fireEvent.keyDown(search, { key: "Escape" });
+  assert.equal(container.querySelectorAll(".guideSection").length, 12);
 });

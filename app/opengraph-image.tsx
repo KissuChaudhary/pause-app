@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const alt = "Pause for Windows. A back button for your work.";
+export const alt = "Pause for Windows. A top drawer for Windows.";
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
 
@@ -70,11 +70,11 @@ export default async function ShareImage() {
             fontWeight: 700,
           }}
         >
-          <span>A back button</span>
-          <span>for your work.</span>
+          <span>A top drawer</span>
+          <span>for Windows.</span>
         </div>
         <div style={{ display: "flex", fontSize: 27, color: "#243b36" }}>
-          Free for Windows 11　·　All features included
+          Windows 11　·　Projects, screenshots, PDFs and audio
         </div>
       </div>
     </div>,

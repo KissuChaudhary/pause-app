@@ -37,7 +37,7 @@ test("going back clears invisible selections", () => {
   assert.equal(screen.queryByText("Chat"), null);
   btn("Pause 2 windows & switch");
 });
-test("edge preview restores the note and goes back to the interruption", () => {
+test("notch preview restores the note and goes back to the interruption", () => {
   render(<Demo />);
   const input = screen.getByRole("textbox");
   fireEvent.change(input, { target: { value: "Check total" } });

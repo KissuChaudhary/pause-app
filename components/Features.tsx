@@ -35,11 +35,6 @@ function DeskStack() {
           </div>
         ))}
       </div>
-      <div className="spine">
-        <span />
-        <span />
-        <span />
-      </div>
     </div>
   );
 }
@@ -102,26 +97,25 @@ function Tomorrow() {
 
 export function Features() {
   return (
-    <section id="features" className="wrap features">
+    <section id="workspaces" className="wrap features">
       <div className="why">
         <h2>
-          Alt + Tab finds a window.
-          <br />
-          Pause brings back <span>the project.</span>
+          A back button <br />
+          for <span>your work.</span>
         </h2>
         <p>
-          Virtual desktops are handy when you’ve already split up your work. For
-          a request that lands halfway through a task, pick the windows right
-          where they are. Keep shared apps in reach.
+          When a quick question turns into a second project, park the windows
+          you need later. Keep chat open. Come back to the same layout and the
+          note you left yourself.
         </p>
       </div>
       <DeskStack />
       <div className="stackText">
         <h3>Three interruptions deep?</h3>
         <p>
-          Hover over the edge to see what’s parked. Resume one project beside
-          your current windows, or choose Switch to review what to put away
-          first.
+          Resume one project beside your current windows, or review what to put
+          away first. Pin files, links and screenshots to its Shelf Space so
+          they come back with it.
         </p>
       </div>
       <div className="pair">
@@ -137,8 +131,8 @@ export function Features() {
           <Build />
           <h3>Step away from a build.</h3>
           <p>
-            Pick a running process. Pause nudges you when it ends so you can
-            check the result. Or set a reminder for a time that suits you.
+            Follow a running job and get a nudge when it ends. Connect Claude
+            Code, Codex or Gemini CLI to see when an agent needs you.
           </p>
         </article>
       </div>
@@ -160,7 +154,7 @@ export function Features() {
       <div className="examples" id="demo">
         <h2>Take a detour.</h2>
         <p>
-          Try a different interruption in your browser. Your real desktop stays
+          Try a workspace switch in your browser. Your real desktop stays
           untouched.
         </p>
         <div>

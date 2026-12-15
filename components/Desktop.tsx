@@ -30,9 +30,8 @@ type SceneProps = {
   step: number;
   selected: number[];
   parked: number[];
-  film?: boolean;
 };
-export function Desktop({ project, step, selected, parked, film }: SceneProps) {
+export function Desktop({ project, step, selected, parked }: SceneProps) {
   const interruption = step === 1 || step === 2;
   function away(id: number) {
     if (step === 0) return id >= 4;
@@ -137,52 +136,46 @@ export function Desktop({ project, step, selected, parked, film }: SceneProps) {
               <div>
                 <strong>Client chat</strong>
                 <span>
-                  {film ? (
-                    <>
-                      <span className="requestText">
-                        Could you send my invoice?
-                      </span>
-                      <span className="thanksText">
-                        Thanks for the quick reply!
-                      </span>
-                    </>
-                  ) : step === 0 ? (
-                    "Could you send my invoice?"
-                  ) : step === 3 ? (
-                    "Thanks for the quick reply!"
-                  ) : (
-                    "I’ll need it for the meeting."
-                  )}
+                  {step === 0
+                    ? "Could you send my invoice?"
+                    : step === 3
+                      ? "Thanks for the quick reply!"
+                      : "I’ll need it for the meeting."}
                 </span>
               </div>
             </div>
           </>
         )}
       </div>
-      <div className="taskbar">
-        <Windows />
-        <Search />
-        {Array.from(new Set([6, 1, ...project.icons])).map((id) => (
-          <AppIcon key={id} id={id} />
-        ))}
-        <span className="mark">
-          <i />
-          <i />
-        </span>
-        <aside>
-          <Wifi />
-          <Volume2 />
-          <BatteryFull />
-          {film ? (
-            <>
-              <span className="requestText">9:41 AM</span>
-              <span className="thanksText">10:02 AM</span>
-            </>
-          ) : (
-            "9:41 AM"
-          )}
-        </aside>
-      </div>
+      <Taskbar icons={project.icons} />
+    </div>
+  );
+}
+
+export function Taskbar({
+  icons,
+  time = "9:41 AM",
+}: {
+  icons: readonly number[];
+  time?: string;
+}) {
+  return (
+    <div className="taskbar">
+      <Windows />
+      <Search />
+      {Array.from(new Set([6, 1, ...icons])).map((id) => (
+        <AppIcon key={id} id={id} />
+      ))}
+      <span className="mark">
+        <i />
+        <i />
+      </span>
+      <aside>
+        <Wifi />
+        <Volume2 />
+        <BatteryFull />
+        {time}
+      </aside>
     </div>
   );
 }

@@ -5,10 +5,10 @@
   scroll-margin-top: 4vh;
 }
 .deck {
-  width: min(465px, 95%);
+  width: min(505px, 95%);
   background: linear-gradient(120deg, #342820ed, #11100ff5);
   border: 1px solid #ffffff66;
-  border-radius: 30px;
+  border-radius: 0 0 30px 30px;
   padding: 22px;
   box-shadow:
     0 40px 66px -12px #17040199,
@@ -287,7 +287,7 @@ label.context span {
 @media (max-width: 540px) {
   .deck {
     padding: 16px;
-    border-radius: 23px;
+    border-radius: 0 0 23px 23px;
   }
   .windows {
     height: 119px;
@@ -330,8 +330,9 @@ label.context span {
 }
 .edge {
   position: absolute;
-  right: -1px;
-  top: 34%;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -339,11 +340,12 @@ label.context span {
 .grip {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 66px;
-  padding: 10px 0;
+  width: 65px;
+  height: 30px;
+  grid-auto-flow: column;
+  padding: 0 14px;
   background: #281a16;
-  border-radius: 13px 0 0 13px;
+  border-radius: 0 0 13px 13px;
   color: var(--mint);
   box-shadow:
     0 3px 14px #0004,
@@ -357,8 +359,11 @@ label.context span {
 }
 .edgeCard {
   position: absolute;
-  right: 100%;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
   width: min(250px, 67vw);
+  color: white;
   background: #211916fa;
   box-shadow:
     0 12px 36px #0008,
@@ -396,9 +401,7 @@ label.context span {
 .edgeCard button:hover {
   background: #ffcfac;
 }
-.windows[data-state="1"] {
-  padding-right: 30px;
-}
+
 .window,
 .context:not(label) {
   animation: enter 0.24s cubic-bezier(0.18, 0.8, 0.2, 1);
@@ -424,9 +427,6 @@ label.context span {
   }
 }
 @media (max-width: 540px) {
-  .edge {
-    top: 29%;
-  }
   .hint {
     height: 32px;
   }
@@ -473,5 +473,15 @@ label.context span {
   }
   .edgeCard button {
     padding: 7px 9px;
+  }
+}
+
+.demo .device {
+  align-items: start;
+  padding-top: 0;
+}
+@media (max-width: 610px) {
+  .demo .device .deck {
+    padding-top: 31px;
   }
 }
