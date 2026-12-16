@@ -337,7 +337,7 @@ export const collection: Group[] = [
       ],
       [
         "Coding agent alerts",
-        "Connect Claude Code, Codex CLI, Gemini CLI or PowerShell builds with the local hooks in Settings. Send a test alert. Check progress, approval requests, errors and completions, then jump back or dismiss.",
+        "Connect Antigravity App in one click with an isolated read-only local plugin (prompts and replies are never read or stored), or wire Claude Code, Codex CLI, Gemini CLI or PowerShell builds in Settings. Catch waiting questions, posted plans and brief completion alerts while subagents stay silent, test local pipe transport, and return to the verified window or pick when multiple windows are open.",
       ],
       [
         "Dev Ports",

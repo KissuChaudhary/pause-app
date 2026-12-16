@@ -12,5 +12,21 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   images: { unoptimized: true },
+  async headers() {
+    return [
+      {
+        source: "/",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+        ],
+      },
+      {
+        source: "/features",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+        ],
+      },
+    ];
+  },
 };
 export default nextConfig;

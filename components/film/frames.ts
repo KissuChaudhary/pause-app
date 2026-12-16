@@ -15,7 +15,7 @@ export const tools = {
     label: "Agents & Commands",
     name: "Coding agents",
     title: "Let the terminal call you back.",
-    body: "Get a nudge when a build ends or an agent needs approval. Connect Claude Code, Codex CLI or Gemini CLI with local hooks. Jump back when it’s your turn.",
+    body: "Connect Antigravity App in one click or hook Claude Code, Codex CLI and Gemini CLI locally. Get a calm nudge for waiting questions, posted plans and completions — while subagents stay quiet — and return to the right window.",
     before: "working",
     after: "agents",
     height: 447,
