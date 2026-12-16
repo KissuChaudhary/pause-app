@@ -15,14 +15,8 @@ import "./samples.css";
 import "./everyday.css";
 import "./pillars.css";
 
-const domain =
-  process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.SITE_URL ||
-      (domain ? "https://" + domain : "https://midstep.app"),
-  ),
+  metadataBase: new URL(process.env.SITE_URL || "https://midstep.app"),
   applicationName: "Midstep",
   title: "Midstep — The utility notch Windows 11 is missing",
   description:

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "npx --yes wrangler@4.173.1 pages dev out --ip 127.0.0.1",
     "check": "tsc --noEmit",
     "lint": "eslint app components",
     "test": "node --require ./tests/boot.cjs --import tsx --test tests/demo.test.tsx tests/journeys.test.tsx"

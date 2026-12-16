@@ -4,5 +4,6 @@ node_modules/
 *.tsbuildinfo
 out/
 .vercel/
+.wrangler/
 next-env.d.ts
 *.log

@@ -1,5 +1,7 @@
 import { Mark } from "./Marks";
-const installQuestion = "Why does the download still say Pause?";
+import { checksums, file, notch, product, version } from "./releaseTarget";
+
+const installQuestion = "How do I check the unsigned download?";
 const questions = [
   [
     "Is the whole app free?",
@@ -8,16 +10,13 @@ const questions = [
   [
     installQuestion,
     <>
-      Midstep is the new name for Pause. The public v0.1 download still uses the
-      Pause name. It’s unsigned, so Windows may show an
-      unknown publisher warning. Compare the file’s SHA-256 hash with the{" "}
-      <a href="https://github.com/KissuChaudhary/pause-app/releases/tag/v0.1">
-        release checksums
-      </a>{" "}
-      before opening it. On Windows 11 x64, run Pause-0.1-Setup.exe to install
-      per-user or extract the ZIP and open Pause.exe. Updating? Quit Pause from
-      the tray first. After installing, open Settings → System and look for
-      Pause 0.1 · Notch 00.7.1.
+      Midstep is the new name for Pause. Both downloads are unsigned, so Windows
+      may show an unknown publisher warning. Compare the file’s SHA-256
+      hash with the <a href={checksums}>release checksums</a> before opening it.
+      Updating? Quit Pause or Midstep from the tray first.
+      On Windows 11 x64, run {file} to install per-user or extract the ZIP and
+      open {product}.exe. In Settings → System, look for {product} {version} ·
+      Notch {notch}.
     </>,
   ],
   [

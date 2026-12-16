@@ -31,7 +31,7 @@ test("the complete story, shortcuts, comparisons and answers render before inter
   screen.getByText("Shift");
   screen.getByText(/When a quick question/);
   screen.getByRole("heading", { name: "Peek. Pull. Let go." });
-  screen.getByText(/Pause 0.1 · Notch 00.7.1/);
+  screen.getByText(/Midstep 0.1 · Notch 00.8.3/);
   screen.getByText(/Midstep is the new name for Pause/);
   assert.ok(screen.getAllByText("Midstep").length > 0);
   screen.getByRole("heading", {
@@ -162,7 +162,7 @@ test("FAQ explains the free Windows release and the browser demo remains availab
   const end = container.querySelector<HTMLElement>("#preview")!;
   within(end).getByRole("button", { name: "Try it live" });
   within(faq).getByText(/All features are included/);
-  within(faq).getByText(/run Pause-0.1-Setup.exe to install per-user/);
+  within(faq).getByText(/run Midstep-0.1-Setup.exe to install per-user/);
   assert.doesNotMatch(
     container.textContent || "",
     /private preview|private testing/i,
@@ -171,17 +171,17 @@ test("FAQ explains the free Windows release and the browser demo remains availab
 
 test("all download actions link directly to the same public Windows release", () => {
   render(<Home />);
-  const filename = "Pause-0.1-Setup.exe";
-  const portable = "Pause-0.1-win-x64.zip";
+  const filename = "Midstep-0.1-Setup.exe";
+  const portable = "Midstep-0.1-win-x64.zip";
   const releases = "https://github.com/KissuChaudhary/pause-app/releases";
   const downloads = screen.getAllByRole("link", {
-    name: /Download Pause installer free for Windows 11 x64/,
+    name: /Download Midstep installer free for Windows 11 x64/,
   });
   assert.equal(downloads.length, 3);
   for (const link of downloads) {
     assert.equal(
       link.getAttribute("href"),
-      releases + "/download/v0.1/" + filename,
+      releases + "/download/v0.1.0/" + filename,
     );
     assert.equal(link.getAttribute("download"), filename);
   }
@@ -190,14 +190,14 @@ test("all download actions link directly to the same public Windows release", ()
   for (const link of portableLinks) {
     assert.equal(
       link.getAttribute("href"),
-      releases + "/download/v0.1/" + portable,
+      releases + "/download/v0.1.0/" + portable,
     );
     assert.equal(link.getAttribute("download"), portable);
   }
   const notes = screen.getAllByRole("link", { name: "v0.1" });
   assert.equal(notes.length, 2);
   for (const link of notes)
-    assert.equal(link.getAttribute("href"), releases + "/tag/v0.1");
+    assert.equal(link.getAttribute("href"), releases + "/tag/v0.1.0");
 });
 
 test("the six sample tools change only their own sample data", () => {

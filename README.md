@@ -11,13 +11,17 @@ Use Node.js 24.15 or newer on the 24.x LTS line and npm. Run `npm ci`, then `npm
 - `npm run check` runs strict TypeScript.
 - `npm run build` and `npm start` serve the production build.
 
-## Vercel
+## Local Windows release review
 
-Import the repository root using the Next.js preset and default build settings. No secrets or environment variables are required for the public download. The fonts and illustrations ship with this repository. Social cards use the Vercel production host automatically. For a custom domain set `SITE_URL` to the full HTTPS origin before deploying.
+With the native project in the adjacent Pause folder, run `../Pause/packaging/review-site.ps1` in PowerShell. It builds a fresh local copy with the Midstep packages, checks their SHA-256 files and serves it on loopback. Use `-Port` to change the port. Stop the printed server PID when finished. The public build links to the published GitHub assets. Keep `NEXT_PUBLIC_MIDSTEP_REVIEW` unset in shared environments.
 
-[Download Pause 0.1 (public release before Midstep cutover) for Windows 11 x64](https://github.com/KissuChaudhary/pause-app/releases/download/v0.1/Pause-0.1-Setup.exe) for free. Run the per-user installer (no administrator prompt required), or use the [portable ZIP](https://github.com/KissuChaudhary/pause-app/releases/download/v0.1/Pause-0.1-win-x64.zip). Both builds are unsigned. [Release notes and checksums](https://github.com/KissuChaudhary/pause-app/releases/tag/v0.1).
+## Cloudflare Pages
 
-For a new release, publish the `.exe` installer, portable ZIP and their SHA-256 files on GitHub Releases first. Verify the public downloads, then update the version and size in `components/Release.tsx` and check the download tests. The GitHub source archives contain this website only.
+Use direct upload to the **midstep** project. Production uses the main branch label. No Git push is required. Build with `SITE_URL=https://midstep.pages.dev` until the custom domain is active. Set it to `https://midstep.app` after that and rebuild for social previews. Leave `NEXT_PUBLIC_MIDSTEP_REVIEW` unset and keep binaries outside the site.
+
+Run `npm run build` and inspect `out`. Use `npx wrangler@4.173.1 pages deploy out --project-name midstep --branch staging` to test on a preview URL. After checking both pages, the share image and both downloads, upload that same folder with `--branch main` for production. Keep the previous deployment available for rollback.
+
+[Midstep 0.1 downloads and checksums](https://github.com/KissuChaudhary/pause-app/releases/tag/v0.1.0) live on GitHub. Preserve previous release links. For future releases verify the installer and portable ZIP against their SHA-256 files, then update `components/releaseTarget.ts`, the displayed package size, installation FAQ and tests.
 
 ## Product walkthrough
 

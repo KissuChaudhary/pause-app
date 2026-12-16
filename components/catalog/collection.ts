@@ -249,11 +249,11 @@ export const collection: Group[] = [
       ],
       [
         "Context cues",
-        "Press Ctrl + Alt + C in a document or folder. Write your note, check the target and press Enter. In the Midstep preview, add “in 25m” to wait for both the time and the matching document.",
+        "Press Ctrl + Alt + C in a document or folder. Write your note, check the target and press Enter. Add “in 25m” to wait for both the time and the matching document.",
       ],
       [
         "Act when ready",
-        "Snooze a cue or mark it done. In the Midstep preview, click a verified folder to open it, undo a completion or restore a note from Completed for up to 14 days (50 notes).",
+        "Snooze a cue or mark it done. Click a verified folder to open it, undo a completion or restore a note from Completed for up to 14 days (50 notes).",
       ],
     ],
   },
