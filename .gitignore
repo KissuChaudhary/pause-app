@@ -5,5 +5,8 @@ node_modules/
 out/
 .vercel/
 .wrangler/
+.open-next/
+.dev.vars*
+public/review-downloads/
 next-env.d.ts
 *.log

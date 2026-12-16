@@ -15,11 +15,15 @@ Use Node.js 24.15 or newer on the 24.x LTS line and npm. Run `npm ci`, then `npm
 
 With the native project in the adjacent Pause folder, run `../Pause/packaging/review-site.ps1` in PowerShell. It builds a fresh local copy with the Midstep packages, checks their SHA-256 files and serves it on loopback. Use `-Port` to change the port. Stop the printed server PID when finished. The public build links to the published GitHub assets. Keep `NEXT_PUBLIC_MIDSTEP_REVIEW` unset in shared environments.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-Use direct upload to the **midstep** project. Production uses the main branch label. No Git push is required. Build with `SITE_URL=https://midstep.pages.dev` until the custom domain is active. Set it to `https://midstep.app` after that and rebuild for social previews. Leave `NEXT_PUBLIC_MIDSTEP_REVIEW` unset and keep binaries outside the site.
+One Next.js application serves the homepage and feature directory through OpenNext. The production Worker is [midstep](https://midstep.sangukissu.workers.dev). The previous Pages deployment remains available for rollback. Deploy directly from this directory. Keep the old Git integration disconnected from the release process.
 
-Run `npm run build` and inspect `out`. Use `npx wrangler@4.173.1 pages deploy out --project-name midstep --branch staging` to test on a preview URL. After checking both pages, the share image and both downloads, upload that same folder with `--branch main` for production. Keep the previous deployment available for rollback.
+- Install with `npm ci`. Run `npm test`, `npm run check` and `npm run lint` before publishing.
+- `npm run build:cf` builds the Worker with OpenNext. For a local preview use `npm run preview` on a supported Linux or WSL setup. On Windows the local workerd emulator can crash. Use `npm run build` and `npm start` for local Next.js checks and verify the actual Worker after deploying.
+- `npm run deploy` builds, stages the read-only prerendered cache and runs Wrangler. This avoids the Windows emulator during upload. The cache is for public prerendered content only. If moving to ISR or external cache bindings, revisit `scripts/prepare-worker.mjs` before deploying.
+- Confirm both routes, in-app navigation, the six demos, social card and GitHub downloads on the deployed Worker. Keep `NEXT_PUBLIC_MIDSTEP_REVIEW` unset.
+- After attaching `midstep.app` to the Worker, build with `SITE_URL=https://midstep.app` and update the default origin in `app/layout.tsx` and the link in the GitHub release notes. The domain is managed separately in Cloudflare.
 
 [Midstep 0.1 downloads and checksums](https://github.com/KissuChaudhary/pause-app/releases/tag/v0.1.0) live on GitHub. Preserve previous release links. For future releases verify the installer and portable ZIP against their SHA-256 files, then update `components/releaseTarget.ts`, the displayed package size, installation FAQ and tests.
 

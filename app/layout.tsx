@@ -16,7 +16,7 @@ import "./everyday.css";
 import "./pillars.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "https://midstep.app"),
+  metadataBase: new URL(process.env.SITE_URL || "https://midstep.sangukissu.workers.dev"),
   applicationName: "Midstep",
   title: "Midstep — The utility notch Windows 11 is missing",
   description:
