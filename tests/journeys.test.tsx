@@ -185,7 +185,7 @@ test("FAQ explains the free Windows release and the browser demo remains availab
   );
   assert.match(
     install.textContent!,
-    /58805068DAC8FD715253D1F4241EB7614D090464FBB9165AD3BD676BA3D89DB0/,
+    /F491DA92B4AEB0294C25DB50A1A5785774095535AB041F59CFC4FC5E96FC45DD/,
   );
   assert.match(install.textContent!, /doesn’t certify/);
   assert.doesNotMatch(install.textContent!, /turn off|disable/i);
