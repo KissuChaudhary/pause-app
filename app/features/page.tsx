@@ -9,7 +9,7 @@ import "./directory.css";
 export const metadata: Metadata = {
   title: "All features — Midstep for Windows",
   description:
-    "Find every tool in the Midstep notch. Browse workspace switching, local PDF and image tools, calls, focus, clipboard, developer tools and Windows shortcuts.",
+    "Search every Midstep tool for Windows 11. Find workspace shortcuts, Catch, screenshot redaction, local PDF tools, Dev and coding agent alerts.",
 };
 export default function FeaturesPage() {
   return (
@@ -24,7 +24,7 @@ export default function FeaturesPage() {
               Overview
             </Link>
             <Link href="/#features">See it in action</Link>
-            <Link href="/#answers">Questions</Link>
+            <Link href="/whats-new">Try Midstep</Link>
           </nav>
           <Release compact />
         </header>

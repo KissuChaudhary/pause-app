@@ -20,7 +20,7 @@ const previews: Record<string, Shot[]> = {
     [
       "redacted",
       483,
-      "The address on a receipt blurred in the screenshot preview",
+      "The address on a receipt covered by a solid mosaic in the screenshot preview",
     ],
   ],
   commands: [
@@ -52,18 +52,30 @@ const previews: Record<string, Shot[]> = {
     ],
   ],
   continuity: [
-    ["saved-work", 513, "History with a recent return, saved work and a previous session"],
+    [
+      "saved-work",
+      513,
+      "History with a recent return, saved work and a previous session",
+    ],
   ],
   recovery: [
-    ["previous-session", 513, "Three ready files selected and a changed editor position left unchecked"],
+    [
+      "previous-session",
+      513,
+      "Three ready files selected and a changed editor position left unchecked",
+    ],
   ],
   developers: [
     [
-      "agents",
+      "agents-waiting",
       447,
-      "Claude Code requesting approval while Codex reviews checkout and a build finishes",
+      "Dev with an Antigravity question waiting in one project and a Vite server in another",
     ],
-    ["ports", 457, "Three local development servers in Command Studio"],
+    [
+      "dev-stop",
+      447,
+      "Dev asks before stopping a Node.js process that owns two ports",
+    ],
   ],
   audio: [["outputs", 447, "The audio output menu with headphones selected"]],
   focus: [

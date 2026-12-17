@@ -128,6 +128,10 @@
 .guideSection {
   scroll-margin-top: 22px;
 }
+.anchorAlias {
+  display: block;
+  scroll-margin-top: 22px;
+}
 .guideSection + .guideSection {
   margin-top: 98px;
 }
@@ -413,4 +417,22 @@
   .categorySet h2 {
     grid-column: 1/-1;
   }
+}
+
+.guideAvailability {
+  text-align: center;
+  color: var(--soft);
+  font-size: 14px;
+  margin-top: 10px;
+}
+.guideAvailability a {
+  color: #9e3708;
+  font-weight: 730;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+}
+.guideAvailability a:hover {
+  text-decoration: underline;
 }

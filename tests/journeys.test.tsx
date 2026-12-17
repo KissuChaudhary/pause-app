@@ -7,6 +7,7 @@ import {
   screen,
   within,
 } from "@testing-library/react";
+import UpdatesPage from "../app/whats-new/page";
 import Home from "../app/page";
 import { Directory } from "../components/catalog/Directory";
 import { collection } from "../components/catalog/collection";
@@ -22,23 +23,42 @@ test("the complete story, shortcuts, comparisons and answers render before inter
     ),
     null,
   );
-  for (const { title, body } of Object.values(tools)) {
+  for (const { id, title, body } of Object.values(tools)) {
+    if (id === "commands") continue; // the color picker lives on /features
     screen.getByRole("heading", { name: title });
     screen.getByText(body);
   }
-  assert.equal(container.querySelectorAll("dd").length, 8);
+  assert.equal(container.querySelectorAll("dd").length, 9);
   assert.equal(container.querySelectorAll(".bindings div").length, 7);
   screen.getByText("Shift");
   screen.getByText(/When a quick question/);
+  assert.equal(screen.queryByRole("heading", { name: "Take a detour." }), null);
+  assert.ok(screen.getAllByText(/Midstep never answers for you/).length >= 2);
+  assert.equal(container.querySelector("#demo"), null);
+  assert.equal(
+    screen.queryByRole("heading", { name: "That color. Exactly." }),
+    null,
+  );
+  screen.getByRole("heading", { name: /Built to never/ });
+  for (const promise of [
+    /Never closes a window/,
+    /Never answers for you/,
+    /Never touches the original/,
+  ])
+    screen.getByRole("heading", { name: promise });
+  assert.equal(
+    screen.getByRole("link", { name: "See Catch" }).getAttribute("href"),
+    "#catch",
+  );
   screen.getByRole("heading", { name: "Peek. Pull. Let go." });
-  screen.getByText(/Midstep 0.1.2 · Notch 00.8.4/);
-  screen.getByText(/Midstep is the new name for Pause/);
+  screen.getByText(/Midstep 0.1.0 installs per user on Windows 11 x64/);
+  assert.equal(screen.queryByText(/new name for Pause|Notch 00\./), null);
   assert.ok(screen.getAllByText("Midstep").length > 0);
   screen.getByRole("heading", {
     name: /The utility notch Windows 11 is missing/,
   });
   for (const title of [
-    /Remember the exact line/,
+    /Switch without losing your place/,
     /Let the terminal call you back/,
     /Three interruptions/,
     /Leave a starting point/,
@@ -104,12 +124,7 @@ test("six comparisons lead into three jobs before the final category link", () =
     container.querySelector(".preview .exploreLink")?.getAttribute("href"),
     "/features",
   );
-  assert.equal(
-    container
-      .querySelector(".pitch .releaseInfo a:last-child")
-      ?.getAttribute("href"),
-    "/#install",
-  );
+  assert.equal(container.querySelectorAll(".pitch .releaseInfo a").length, 0);
 });
 function openDemo(index: number) {
   const { container } = render(<TryDemo index={index} />);
@@ -156,51 +171,61 @@ test("FAQ explains the free Windows release and the browser demo remains availab
   const faq = screen.getByRole("region", {
     name: "Frequently asked questions",
   });
-  assert.equal(faq.querySelectorAll("dt").length, 8);
+  assert.equal(faq.querySelectorAll("dt").length, 9);
   assert.equal(faq.querySelectorAll("button,summary").length, 0);
   assert.ok(faq.textContent?.includes("stay on your PC"));
   const end = container.querySelector<HTMLElement>("#preview")!;
   within(end).getByRole("button", { name: "Try it live" });
-  within(faq).getByText(/All features are included/);
-  within(faq).getByText(/run Midstep-0.1.2-Setup.exe to install per-user/);
+  within(faq).getByText(/Every feature is included/);
+  const install = container.querySelector<HTMLElement>("#install")!;
+  assert.match(install.textContent!, /SmartScreen/);
+  assert.match(
+    install.textContent!,
+    /Get-FileHash \.\\Midstep-0\.1\.0-Setup\.exe/,
+  );
+  assert.match(
+    install.textContent!,
+    /D893A0C78E666C4001CE4C3E624C4A07BFE75027F0641C53AD132B3683AC9887/,
+  );
+  assert.match(install.textContent!, /doesn’t certify/);
+  assert.doesNotMatch(install.textContent!, /turn off|disable/i);
   assert.doesNotMatch(
     container.textContent || "",
-    /private preview|private testing/i,
+    /private preview|private testing|in testing|preview only|not included in|portable|manual setup|coming soon/i,
   );
 });
 
 test("all download actions link directly to the same public Windows release", () => {
-  render(<Home />);
-  const filename = "Midstep-0.1.2-Setup.exe";
-  const portable = "Midstep-0.1.2-win-x64.zip";
-  const releases = "https://github.com/KissuChaudhary/pause-app/releases";
-  const downloads = screen.getAllByRole("link", {
-    name: /Download Midstep installer free for Windows 11 x64/,
-  });
-  assert.equal(downloads.length, 3);
-  for (const link of downloads) {
-    assert.equal(
-      link.getAttribute("href"),
-      releases + "/download/v0.1.2/" + filename,
-    );
-    assert.equal(link.getAttribute("download"), filename);
+  for (const Page of [Home, UpdatesPage]) {
+    const { container, unmount } = render(<Page />);
+    const filename = "Midstep-0.1.0-Setup.exe";
+    const releases = "https://github.com/KissuChaudhary/pause-app/releases";
+    const downloads = screen.getAllByRole("link", {
+      name: /Download Midstep installer free for Windows 11 x64 \(unsigned EXE, 73 MB\)/,
+    });
+    assert.ok(downloads.length >= 2);
+    for (const link of downloads) {
+      assert.equal(
+        link.getAttribute("href"),
+        releases + "/download/v0.1.0/" + filename,
+      );
+      assert.equal(link.getAttribute("download"), filename);
+    }
+    for (const info of container.querySelectorAll(".releaseInfo"))
+      assert.equal(info.textContent, "Windows 11 x64 · Midstep 0.1.0");
+    for (const a of container.querySelectorAll("a[href]")) {
+      const href = a.getAttribute("href")!;
+      assert.doesNotMatch(
+        href,
+        /\.zip$|\/archive\/|\/releases\/tag\/|v0\.1\.2|v1\.0\.0/,
+        href,
+      );
+    }
+    unmount();
   }
-  const portableLinks = screen.getAllByRole("link", { name: "Portable ZIP" });
-  assert.equal(portableLinks.length, 2);
-  for (const link of portableLinks) {
-    assert.equal(
-      link.getAttribute("href"),
-      releases + "/download/v0.1.2/" + portable,
-    );
-    assert.equal(link.getAttribute("download"), portable);
-  }
-  const notes = screen.getAllByRole("link", { name: "v0.1.2" });
-  assert.equal(notes.length, 2);
-  for (const link of notes)
-    assert.equal(link.getAttribute("href"), releases + "/tag/v0.1.2");
 });
 
-test("the six sample tools change only their own sample data", () => {
+test("the sample tools change only their own sample data", () => {
   const { container } = render(<Home />);
   function open(label: string) {
     const dialog = container.querySelector<HTMLDialogElement>(
@@ -237,16 +262,11 @@ test("the six sample tools change only their own sample data", () => {
   fireEvent.change(demo.getByRole("slider"), { target: { value: "36" } });
   demo.getByText("36%");
   click("Close demo");
-  demo = open("commands");
-  click("#52D88F");
-  click("RGB");
-  demo.getByText("82, 216, 143");
-  click("Close demo");
   demo = open("developers");
-  click("Jump to terminal");
+  click("Return to Antigravity");
   demo.getByText("Run the test suite?");
   click("Back to alert");
-  demo.getByText("Needs approval");
+  demo.getByText("Question waiting");
   click("Close demo");
   demo = open("workspaces");
   click("Pause 3 windows");
@@ -319,4 +339,52 @@ test("every category has a working anchor, and search can narrow and restore the
   screen.getByText("No matching tools.");
   fireEvent.keyDown(search, { key: "Escape" });
   assert.equal(container.querySelectorAll(".guideSection").length, 12);
+});
+
+test("Catch is a reversible sample with no desktop access", () => {
+  const { container } = render(<Home />);
+  const sample = within(container.querySelector<HTMLElement>("#catch")!);
+  sample.getByText(/Try the sample/);
+  fireEvent.click(sample.getByRole("button", { name: "Shake the files" }));
+  sample.getByText(/Catch has both files/);
+  fireEvent.click(sample.getByRole("button", { name: "Attach both" }));
+  sample.getByText("2 files attached");
+  fireEvent.click(sample.getByRole("button", { name: "Try again" }));
+  sample.getByRole("button", { name: "Shake the files" });
+});
+
+test("the walkthrough links to searchable features and old preview anchors still land", () => {
+  const feed = render(<UpdatesPage />);
+  const anchors = [
+    ...feed.container.querySelectorAll('a[href^="/features#"]'),
+  ].map((el) => el.getAttribute("href")!.replace("/features", ""));
+  screen.getByRole("heading", { level: 1, name: /Try Midstep/ });
+  screen.getByRole("heading", { name: "Your first five minutes" });
+  assert.equal(feed.container.querySelectorAll(".firstSteps li").length, 5);
+  assert.doesNotMatch(
+    feed.container.textContent || "",
+    /in testing|preview only|not included|manual setup|planned/i,
+  );
+  feed.unmount();
+  const { container } = render(<Directory />);
+  for (const id of anchors) assert.ok(container.querySelector(id), id);
+  for (const { id } of collection) {
+    assert.ok(container.querySelector("#" + id + "-preview"), id);
+  }
+  assert.equal(container.querySelectorAll(".futureGroup").length, 0);
+  const search = screen.getByRole("textbox", { name: "Search features" });
+  for (const [query, title] of [
+    ["shake pointer", "Catch files anywhere"],
+    ["zoom opacity", "Pin a floating reference"],
+    ["dev 3000", "Find a server from search"],
+    ["alt arrow", "Reorder without guessing"],
+    ["repair startup", "Repair startup and check for updates"],
+    ["stop ports", "Stop the right process"],
+    ["codex allow alerts", "Connect your coding tools"],
+  ]) {
+    fireEvent.change(search, { target: { value: query } });
+    screen.getByText(title);
+  }
+  fireEvent.change(search, { target: { value: "manual setup" } });
+  screen.getByText("No matching tools.");
 });

@@ -1,39 +1,67 @@
-import { SlidersHorizontal, HardDrive, PackageOpen } from "lucide-react";
+import {
+  AppWindow,
+  MessageSquareReply,
+  Images,
+  Undo2,
+  ShieldCheck,
+  Eraser,
+} from "lucide-react";
+
+const promises = [
+  [
+    AppWindow,
+    "Never closes a window.",
+    "Parking a workspace only minimizes its windows. Unsaved work stays exactly where you left it.",
+  ],
+  [
+    MessageSquareReply,
+    "Never answers for you.",
+    "Agent alerts take you to the request in Codex, Claude Code or Gemini, so you see what you’re approving.",
+  ],
+  [
+    Images,
+    "Never touches the original.",
+    "Hiding details, compressing, converting and merging all make a copy. A hidden detail is covered, not blurred, so it can’t be recovered.",
+  ],
+  [
+    Undo2,
+    "Lets you take it back.",
+    "Removing from the Shelf can be undone, and a deleted download goes to the Recycle Bin.",
+  ],
+  [
+    ShieldCheck,
+    "Checks before it stops anything.",
+    "Dev shows every port a process owns, asks first and checks the process again before stopping it.",
+  ],
+  [
+    Eraser,
+    "Cleans up after itself.",
+    "Disconnecting an agent or uninstalling removes only the lines Midstep added and keeps a copy of the settings file from before.",
+  ],
+] as const;
 
 export function Local() {
   return (
-    <section className="wrap local">
+    <section className="wrap local" id="careful">
       <h2>
-        Lightweight by design.
+        Built to never
         <br />
-        <span>Yours to strip down.</span>
+        <span>cost you work.</span>
       </h2>
       <div>
-        <article>
-          <SlidersHorizontal />
-          <h3>Keep what you use.</h3>
-          <p>
-            Switch mic radar, cues, clipboard history and file alerts on or off.
-            Dock the notch or float it as an Island.
-          </p>
-        </article>
-        <article>
-          <PackageOpen />
-          <h3>Heavy tools are opt-in.</h3>
-          <p>
-            Install the free qpdf pack for PDF tools or FFmpeg for GIFs.
-            Download either one from Settings when you need it.
-          </p>
-        </article>
-        <article>
-          <HardDrive />
-          <h3>It stays on your PC.</h3>
-          <p>
-            OCR, redaction and PDF tools process files locally. Clipboard
-            history is off by default. Midstep sends no usage telemetry.
-          </p>
-        </article>
+        {promises.map(([Icon, title, body]) => (
+          <article key={title}>
+            <Icon aria-hidden />
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ))}
       </div>
+      <p className="localNote">
+        Files are processed on your PC. No account, no usage telemetry, and
+        clipboard history stays off until you turn it on. Switch off what you
+        don’t use, and add the PDF or Media Pack only when you need it.
+      </p>
     </section>
   );
 }

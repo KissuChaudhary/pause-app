@@ -35,6 +35,7 @@ export function Finale() {
         </a>
         <span>© 2026 Midstep</span>
         <a href="/features">Features</a>
+        <a href="/whats-new">Try Midstep</a>
         <a href="#answers">FAQ</a>
         <a href="#top">
           Back to top <ArrowUp size={16} />

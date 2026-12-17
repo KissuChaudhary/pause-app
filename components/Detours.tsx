@@ -3,47 +3,53 @@ import {
   ArrowRight,
   Files,
   ScanText,
-  FolderDown,
   Layers,
   Terminal,
-  Calculator,
+  ClipboardPaste,
+  Hand,
 } from "lucide-react";
 const comparisons = [
+  [
+    Hand,
+    "shelf",
+    "Hunting for files to attach",
+    "Shake one to Catch it, then drop both in",
+    "#catch",
+  ],
   [
     Layers,
     "workspaces",
     "Clearing windows for a call",
     "Park a workspace in Meeting Mode",
+    "#show-workspaces",
   ],
   [
     Terminal,
     "developers",
     "Checking the terminal again",
-    "Get Claude Code, Codex and build alerts",
+    "Get agent and build alerts",
+    "#show-developers",
   ],
   [
     Files,
     "pdf",
     "Uploading two PDFs to a website",
     "Merge them locally in PDF Studio",
+    "#show-pdf",
   ],
   [
     ScanText,
     "capture",
     "Opening an editor after a snip",
-    "Blur, copy text or pin the shot",
+    "Hide details, copy text or pin the shot",
+    "#show-capture",
   ],
   [
-    FolderDown,
-    "shelf",
-    "Digging through Downloads",
-    "Catch new files on the Shelf",
-  ],
-  [
-    Calculator,
+    ClipboardPaste,
     "calculator",
-    "Looking up math, time zones or colors",
-    "Ask Command Studio",
+    "Saving a copied image just to attach it",
+    "Paste it on the Shelf and drag it out",
+    "#show-shelf",
   ],
 ] as const;
 export function Detours() {
@@ -54,8 +60,8 @@ export function Detours() {
       </h2>
       <NotchPeek />
       <div className="comparisons">
-        {comparisons.map(([Icon, id, before, after]) => (
-          <a key={id} href={"#show-" + id}>
+        {comparisons.map(([Icon, id, before, after, href]) => (
+          <a key={href} href={href}>
             <i className="toolTile" data-tool={id}>
               <Icon aria-hidden />
             </i>

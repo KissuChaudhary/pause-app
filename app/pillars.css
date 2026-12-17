@@ -214,6 +214,11 @@
   letter-spacing: -0.018em;
   text-wrap: pretty;
 }
+.local .localNote {
+  max-width: 760px;
+  margin: clamp(26px, 3vw, 44px) auto 0;
+  text-align: center;
+}
 @media (min-width: 901px) {
   #show-shelf .art {
     order: 2;
@@ -302,4 +307,32 @@
       animation-range: entry 0% cover 23%;
     }
   }
+}
+
+.catchStory {
+  margin-top: clamp(55px, 7vw, 106px);
+}
+.catchFlag {
+  display: block;
+  font-weight: 750;
+  font-size: 15px;
+  color: #a13e13;
+  margin: 0 0 12px;
+}
+@media (max-width: 900px) {
+  .catchFlag {
+    margin: 22px 0 0;
+  }
+  .catchStory .sceneBody h3 {
+    margin-top: 10px;
+  }
+}
+@media (min-width: 941px) and (max-width: 1120px) {
+  .navbar.wrap nav {
+    gap: 19px;
+    font-size: 14px;
+  }
+}
+.controls .chapter.wideStory {
+  margin-top: clamp(55px, 7vw, 106px);
 }

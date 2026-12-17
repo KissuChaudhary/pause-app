@@ -149,6 +149,18 @@
   padding: 1.05em 1.28em;
   background: #f7f5f2;
   border-radius: 1.4em 1.4em 1.4em 0.35em;
+  min-width: 0;
+}
+.exchange code {
+  font: 600 0.86em/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0;
+  padding: 0.08em 0.36em;
+  border-radius: 0.4em;
+  background: #ece7e1;
+}
+.exchange code.digest {
+  overflow-wrap: anywhere;
+  user-select: all;
 }
 .finale {
   min-height: 100svh;

@@ -22,10 +22,10 @@ One Next.js application serves the homepage and feature directory through OpenNe
 - Install with `npm ci`. Run `npm test`, `npm run check` and `npm run lint` before publishing.
 - `npm run build:cf` builds the Worker with OpenNext. For a local preview use `npm run preview` on a supported Linux or WSL setup. On Windows the local workerd emulator can crash. Use `npm run build` and `npm start` for local Next.js checks and verify the actual Worker after deploying.
 - `npm run deploy` builds, stages the read-only prerendered cache and runs Wrangler. This avoids the Windows emulator during upload. The cache is for public prerendered content only. If moving to ISR or external cache bindings, revisit `scripts/prepare-worker.mjs` before deploying.
-- Confirm both routes, in-app navigation, the six demos, social card and GitHub downloads on the deployed Worker. Keep `NEXT_PUBLIC_MIDSTEP_REVIEW` unset.
-- After attaching `midstep.app` to the Worker, build with `SITE_URL=https://midstep.app` and update the default origin in `app/layout.tsx` and the link in the GitHub release notes. The domain is managed separately in Cloudflare.
+- Confirm the homepage, /features and /whats-new, in-app navigation, the six demos, social card and GitHub downloads on the deployed Worker. Keep `NEXT_PUBLIC_MIDSTEP_REVIEW` unset.
+- The site origin defaults to `https://midstep.app`. Keep the release notes and social preview consistent with that domain.
 
-[Midstep 0.1 downloads and checksums](https://github.com/KissuChaudhary/pause-app/releases/tag/v0.1.0) live on GitHub. Preserve previous release links. For future releases verify the installer and portable ZIP against their SHA-256 files, then update `components/releaseTarget.ts`, the displayed package size, installation FAQ and tests.
+The one public download is the Midstep installer on [GitHub Releases](https://github.com/KissuChaudhary/pause-app/releases/latest). The site offers no ZIP and never links GitHub’s generated source archives. For a new release, verify the installer against its SHA-256, then update `components/releaseTarget.ts` (version, size, digest), which feeds every CTA, the installation FAQ and the tests.
 
 ## Product walkthrough
 
@@ -33,11 +33,17 @@ The stacked dock jumps to feature demonstrations. The six comparisons under the 
 
 The hands-on samples cover screenshot redaction, PDF order, mic and volume controls, agent alerts, color formats and workspace parking. The workspace examples cover checkout, design and research. The /features directory shows all entries before filtering. Edit components/catalog/collection.ts to update the guide. The screenshots in public/notch come from native test fixtures. The Windows app only offers windows it can identify, and the user confirms the switch.
 
+## Preview and release workflow
+
+- Keep `components/catalog/collection.ts` accurate for the published version in `components/releaseTarget.ts`. List only behavior in the public download. Older `/features#<category>-preview` links resolve to the matching category.
+- The homepage and `/whats-new` share a browser-only Catch sample. Its controls work by pointer, touch and keyboard. The five images in `public/notch/preview` are unmodified Windows fixtures with fictional data from the r4.1 Release verification (Dev, Focus and search), r4 Shelf probe and r3 mosaic probe.
+- Before promoting a feature, check actual availability and recovery behavior against the released download. Move verified rows to collection, replace obsolete instructions and screenshots, update the corresponding links on /whats-new, remove any superseded preview flags and rerun the anchor tests. Keep unverified providers separate from connected ones.
+
 ## After each feature update
 
 1. Compare the tested Windows build with the homepage, interactive examples, shortcut list, FAQ and searchable feature guide. Show the most useful new action on the homepage and keep the exact controls and exceptions in the guide.
 2. Refresh affected screenshots with native fixtures using sample data. Preserve the top edge and remove only transparent canvas padding. Check the scroll sequence in both directions, reduced motion, and desktop and mobile layouts.
-3. Check the linked release before promising availability. When publishing downloads, verify both public binaries against the tested build and update the release notes, installer size, version check and SHA-256 files together.
+3. Check the linked release before promising availability. When publishing downloads, verify the public installer against the tested build and update the release notes, installer size, version check and SHA-256 files together.
 4. Run the tests, type check, lint and production build. Verify the deployed homepage, guide search, affected interactive example and download links.
 
 ## Manual checks

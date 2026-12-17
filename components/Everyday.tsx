@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { Scene } from "./film/Scene";
 import { tools } from "./film/frames";
+import { CatchDemo } from "./updates/CatchDemo";
 import { PillarIntro } from "./PillarIntro";
 
 function Shelf() {
@@ -36,8 +37,9 @@ function Shelf() {
       <div className="sceneBody">
         <h3>From Downloads to done.</h3>
         <p>
-          Catch a download and drag it into your next message. Keep links,
-          images and folders together in a Shelf Space.
+          Catch a download and drag it into your next message. Copied an image?
+          Paste it on the Shelf with Ctrl + V and drag it out as a file. Keep
+          links, images and folders together in a Shelf Space.
         </p>
         <p>
           Compress a photo, strip its metadata or zip the whole folder. Turn a
@@ -118,6 +120,30 @@ export function Everyday() {
           Fix a screenshot, combine PDFs or shrink an attachment right at the
           top of your screen. Your files stay on your PC.
         </PillarIntro>
+        <article className="wideStory catchStory" id="catch">
+          <CatchDemo />
+          <div className="sceneBody">
+            <span className="catchFlag">Catch · Try the sample</span>
+            <h3>Give a file a shake.</h3>
+            <p>
+              A proposal in Downloads. A cover in Pictures. Start dragging
+              either one and shake the pointer. Catch opens right beside it.
+              Drop in the other file and drag both into your email.
+            </p>
+            <p>
+              Shake the sample cards here. On your PC, it works the same way
+              from Explorer, and the originals stay where they are.
+            </p>
+            <div className="sceneActions">
+              <Link href="/whats-new">
+                Try Midstep <ArrowUpRight size={16} />
+              </Link>
+              <Link href="/features#shelf">
+                How Catch works <ArrowUpRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </article>
         <div className="pair">
           <Scene tool={tools.pdf} />
           <Scene tool={tools.capture} />
@@ -137,10 +163,7 @@ export function Everyday() {
           working in stays in front.
         </PillarIntro>
         <Answers />
-        <div className="pair">
-          <Scene tool={tools.audio} />
-          <Scene tool={tools.commands} />
-        </div>
+        <Scene tool={tools.audio} wide />
       </section>
     </>
   );

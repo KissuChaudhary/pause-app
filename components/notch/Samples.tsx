@@ -237,7 +237,13 @@ export function Workspace() {
       <div className="workActions">
         {paused && (
           <button aria-pressed={kept} onClick={() => setKept(!kept)}>
-            {kept ? <><Check /> Saved</> : "Keep for later"}
+            {kept ? (
+              <>
+                <Check /> Saved
+              </>
+            ) : (
+              "Keep for later"
+            )}
           </button>
         )}
         {last.length > 0 && (
@@ -271,26 +277,26 @@ export function Agent() {
   return (
     <>
       <Top
-        title={opened ? "Terminal" : "Focus & agents"}
+        title={opened ? "Antigravity" : "Focus & agents"}
         detail="Product launch"
       />
       <div className="agentPreview" role="status">
         {opened ? (
           <>
-            <b>Claude Code</b>
+            <b>Antigravity App</b>
             <code>Run the test suite?</code>
-            <span>Review the request in the terminal.</span>
+            <span>Answer the question in Antigravity.</span>
           </>
         ) : (
           <>
-            <b>Claude Code</b>
-            <strong>Run the test suite</strong>
-            <span>Needs approval</span>
+            <b>Antigravity App</b>
+            <strong>Product launch</strong>
+            <span>Question waiting</span>
           </>
         )}
       </div>
       <button className="doIt" onClick={() => jump(!opened)}>
-        {opened ? "Back to alert" : "Jump to terminal"}
+        {opened ? "Back to alert" : "Return to Antigravity"}
       </button>
     </>
   );

@@ -41,12 +41,18 @@ export function NativeScreen({ tool }: { tool: Beat }) {
 export function Scene({
   tool,
   children,
+  wide,
 }: {
   tool: Beat;
   children?: ReactNode;
+  wide?: boolean;
 }) {
   return (
-    <article className="chapter" id={"show-" + tool.id} data-tool={tool.id}>
+    <article
+      className={wide ? "chapter wideStory" : "chapter"}
+      id={"show-" + tool.id}
+      data-tool={tool.id}
+    >
       {children ?? (
         <div className="art screenArt" data-film="">
           <Image src={ember} alt="" fill sizes="(max-width:900px) 90vw,560px" />
@@ -60,7 +66,7 @@ export function Scene({
         <p>{tool.body}</p>
         <div className="sceneActions">
           <SampleDemo tool={tool} />
-          <Link href={"/features#" + tool.id}>
+          <Link href={"/features#" + ("more" in tool ? tool.more : tool.id)}>
             {tool.id === "developers"
               ? "Agent alerts & Dev Ports"
               : "Learn more"}

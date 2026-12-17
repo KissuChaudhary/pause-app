@@ -21,6 +21,7 @@ export function SampleDemo({ tool }: { tool: Beat }) {
     audio: Call,
     commands: ColorStudio,
     workspaces: Workspace,
+    switch: Workspace,
   }[tool.id];
   return (
     <>

@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Search, X, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { version } from "../releaseTarget";
 import { Preview } from "./Preview";
 import { collection, type Group } from "./collection";
 import { pillars, badges } from "./pillars";
@@ -50,9 +51,8 @@ function CategoryLinks({
 function matches(query: string) {
   const words = query.toLowerCase().trim().split(/\s+/);
   return ordered
-    .map((group) => ({
-      ...group,
-      items: group.items.filter(([title, copy]) => {
+    .map((group) => {
+      function hit(title: string, copy: string, release: string) {
         const text = [
           group.name,
           group.heading,
@@ -60,12 +60,17 @@ function matches(query: string) {
           badges[group.id],
           title,
           copy,
+          release,
         ]
           .join(" ")
           .toLowerCase();
-        return words.every((w) => text.includes(w));
-      }),
-    }))
+        return words.every((word) => text.includes(word));
+      }
+      return {
+        ...group,
+        items: group.items.filter(([title, copy]) => hit(title, copy, version)),
+      };
+    })
     .filter((group) => group.items.length > 0);
 }
 
@@ -120,7 +125,7 @@ export function Directory() {
             aria-label="Search features"
             ref={input}
             type="text"
-            placeholder="Find a tool, like OCR or PDF"
+            placeholder="Search Catch, OCR, Dev…"
             value={term}
             onChange={(event) => search(event.target.value)}
             onKeyDown={(e) => {
@@ -139,6 +144,12 @@ export function Directory() {
             : groups.length + " categories"}
         </span>
       </div>
+      <p className="guideAvailability">
+        Everything here is in Midstep {version}.{" "}
+        <Link href="/whats-new">
+          Try Midstep <ArrowUpRight size={14} />
+        </Link>
+      </p>
       {count === 0 ? (
         <div className="nothing">
           <h2>No matching tools.</h2>
@@ -152,6 +163,8 @@ export function Directory() {
           <div className="sections">
             {groups.map(({ id, name, heading, path, icon: Icon, items }) => (
               <section id={id} className="guideSection" key={id}>
+                {/* Keeps earlier /features#<category>-preview links working. */}
+                <span id={id + "-preview"} className="anchorAlias" />
                 <div className="guideLabel">
                   <i>
                     <Icon size={21} />
@@ -162,7 +175,7 @@ export function Directory() {
                   )}
                 </div>
                 <h2>{heading}</h2>
-                <p>{path}</p>
+                {items.length > 0 && <p>{path}</p>}
                 {!term.trim() && <Preview section={id} />}
                 {itemGroups(items, !!term.trim()).map(({ preview, rows }) => (
                   <div key={preview ?? id}>

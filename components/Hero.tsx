@@ -47,13 +47,14 @@ export function Hero() {
               <Link className="featureNav" href="/features">
                 All features
               </Link>
+              <Link href="/whats-new">Try Midstep</Link>
               <a href="#answers">Questions</a>
             </nav>
             <Release compact />
           </header>
           <div className="headline">
             <p>
-              Windows 11 <i /> 100% local processing <i /> Free
+              Windows 11 <i /> Local file processing <i /> Free
             </p>
             <h1>
               The utility notch <br />
@@ -65,9 +66,9 @@ export function Hero() {
           </div>
           <div className="pitch">
             <p>
-              Park whole workspaces, drop files to merge PDFs, redact
-              screenshots, mute your mic and track coding agents from the top of
-              your screen.
+              Shake a file to catch it, park whole workspaces, merge PDFs, hide
+              private details in screenshots and know when your coding agent
+              needs you, all from the top of your screen.
             </p>
             <div className="heroActions">
               <Release />
@@ -79,7 +80,7 @@ export function Hero() {
             <ul className="trustStrip">
               <li>
                 <HardDrive />
-                Works offline
+                Files stay on your PC
               </li>
               <li>
                 <UserRoundCheck />

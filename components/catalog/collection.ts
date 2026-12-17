@@ -52,6 +52,14 @@ export const collection: Group[] = [
         "Click an attached filename on the workspace to open it. Choose Keep for later to keep the next step and attachments after Resume. Open Saved on the card or find the copy under Saved for later in Workspaces.",
       ],
       [
+        "Focus on a parked project",
+        "Choose Focus for… on a parked workspace and set a timer for your detour. When it ends, your next step appears with Resume and Switch. Nothing moves until you choose.",
+      ],
+      [
+        "Attach straight from Shelf",
+        "Open a file’s menu and choose Attach to followed by the workspace name. Save an important attachment to a permanent folder first.",
+      ],
+      [
         "Resume alongside your work",
         "Resume brings back a project in its previous layout and leaves your current windows alone. Click a smaller project’s name to resume it, or drag from Resume to another row and release there.",
       ],
@@ -86,7 +94,7 @@ export const collection: Group[] = [
     path: "Shelf  /  Screenshots  /  Win + Shift + S",
     items: [
       [
-        "Catch a screenshot",
+        "Find a new screenshot",
         "Start a snip in Midstep or use Windows Snipping Tool. When the screenshot saves, a thumbnail appears in the notch. Hover to keep it there or drag it into another app.",
       ],
       [
@@ -94,12 +102,16 @@ export const collection: Group[] = [
         "Extract text from an image with local OCR. Copy the words straight into a message or document without retyping them.",
       ],
       [
-        "Redact a copy",
-        "Draw over a detail and preview the pixelation. Undo the last area, copy the edited image, save a copy or pin it. The original file stays intact.",
+        "Hide more than one detail",
+        "Choose Redact and draw over each area. The opaque mosaic uses a neutral pattern. Select a mask to adjust or delete it, undo the last change, or hold Original to compare.",
+      ],
+      [
+        "Drag the edited picture",
+        "Choose Done, then drag the image itself into another app. Copy, save, pin and text recognition use the masked version. The screenshot on disk stays unchanged.",
       ],
       [
         "Pin a floating reference",
-        "Keep an image above other windows, drag to move it and scroll to change opacity. Copy the image or text, drag the PNG into another app, then double-click or press Escape to dismiss.",
+        "Keep an image above other windows and drag it to move. Scroll to zoom from 40% to 200%, use − or + for a step or click the percentage to reset. Shift + scroll changes opacity. Use Drag to app to export it, then double-click or press Escape to dismiss.",
       ],
       [
         "Find a recent snip",
@@ -115,7 +127,15 @@ export const collection: Group[] = [
     path: "Shelf  /  Downloads or Shelf",
     items: [
       [
-        "Catch a download",
+        "Catch files anywhere",
+        "While dragging a file in Explorer, shake the pointer back and forth. Drop it into Catch beside your cursor. Add more from other folders, then drag the bundle out together as copies. The originals stay put.",
+      ],
+      [
+        "Paste without keeping a history",
+        "If an app won’t let you drag a picture, copy it first. Open Shelf or Catch and use Paste or Ctrl + V. Paste works even when clipboard history is off.",
+      ],
+      [
+        "Find a new download",
         "Open a new download, copy it, show its folder or drag it straight into an email. Browse recent files, preview images, keep them on the Shelf or delete the download.",
       ],
       [
@@ -123,8 +143,16 @@ export const collection: Group[] = [
         "Hold a file over the notch to see actions for that file type. Keep files, folders, images, links and text together, then drag items out when you need them.",
       ],
       [
-        "Make a Space",
-        "Use a parked workspace as a Space or create your own project collection. Drop items into it, pin existing items or remove a pin. Resume a workspace to surface its pinned items.",
+        "Select a batch",
+        "Choose Select, Ctrl-click individual files or Shift-click a range. Ctrl + Space toggles the focused card. Drag files and folders together, ZIP just those items or merge selected PDFs. Unselected files stay out of the batch.",
+      ],
+      [
+        "Create a Space and fill it",
+        "Choose + Space, name it and pick several items before moving them together. Or select items first and create a Space from Move to. A parked workspace can act as a Space too. Resume it to surface its pinned items. Undo restores each item’s previous Space.",
+      ],
+      [
+        "Drop on a Space",
+        "Drag a file from Explorer or a card from Shelf onto a Space name. Drop on All to clear the assignment. Changing a Space leaves the file in its original folder.",
       ],
       [
         "Move between folders",
@@ -134,6 +162,10 @@ export const collection: Group[] = [
         "Clean a link",
         "Strip common tracking parameters from a URL and copy the cleaned link. Check the domain before opening it.",
       ],
+      [
+        "Remove or recycle",
+        "Remove from Shelf takes the item off the list and offers Undo. Deleting a download sends the actual file to the Windows Recycle Bin. Save a separate copy of pasted images you need to keep.",
+      ],
     ],
   },
   {
@@ -141,11 +173,15 @@ export const collection: Group[] = [
     name: "Clipboard",
     icon: ClipboardList,
     heading: "Find the thing you copied before that.",
-    path: "Settings  /  Behavior  /  Local clipboard",
+    path: "Settings  /  Behavior  /  Clipboard history",
     items: [
       [
-        "Local clipboard history",
-        "Opt in to keep recent text, images and color picks on this PC. Copy an earlier item again, remove a single entry or clear the history.",
+        "One timeline",
+        "Opt in to keep recent text, images and color swatches on this PC in one list. Click to copy again, pin a reference image or keep a clip on Shelf. Remove a single entry or clear the history. Turning history off clears the list.",
+      ],
+      [
+        "Move through your clips",
+        "Use ↑ and ↓ to move between clips and Delete to remove one. Copying an older item brings it to the front.",
       ],
       [
         "Turn a clip into a reminder",
@@ -177,8 +213,16 @@ export const collection: Group[] = [
         "Drop multiple items on Zip Together or bundle the files and folders in a Shelf Space. Copy the ZIP, drag it out or save it to Downloads.",
       ],
       [
+        "Pack matching filenames",
+        "ZIP two files called notes.txt from different folders. Midstep gives each entry a distinct name in the archive and leaves the source files alone.",
+      ],
+      [
         "Video to GIF",
         "With the optional FFmpeg Media Pack, turn a short video clip into a GIF from its Shelf card. Processing runs on your PC.",
+      ],
+      [
+        "Save once, find it again",
+        "When a generated GIF has been saved, Show takes you to the saved copy. If recompressing a picture won’t help, Midstep keeps the original.",
       ],
     ],
   },
@@ -192,6 +236,10 @@ export const collection: Group[] = [
       [
         "Merge PDFs",
         "Check first-page previews, file sizes, page counts and lock indicators. Drag to reorder or use each file’s menu. Add or remove documents without losing the output name you typed.",
+      ],
+      [
+        "Reorder without guessing",
+        "When filenames match, check the parent folders. Drag a document to the insertion marker or use Alt + an arrow key. Undo the last removal or reorder without rebuilding your queue.",
       ],
       [
         "Optimize for size or web",
@@ -223,12 +271,16 @@ export const collection: Group[] = [
         "See the app using your microphone or camera when Windows reports it. A waveform shows mic activity. Click the mic or use the shortcut to mute the default Windows input.",
       ],
       [
+        "Check the mic before speaking",
+        "If Windows can’t confirm the microphone’s mute state, Midstep shows Mic Unknown. Check your call app before relying on mute.",
+      ],
+      [
         "Scroll for volume",
-        "Scroll over the resting notch or speaker icon to adjust system volume. Drag the slider, mute output, refresh devices or switch between headphones, speakers and monitor audio.",
+        "Scroll over the resting notch or speaker icon to adjust system volume. Use the larger slider, the wheel or arrow keys, mute output, refresh devices or switch between headphones, speakers and monitor audio.",
       ],
       [
         "Meeting Mode",
-        "Choose distracting windows to park in a Before Call group. Quiet screenshot and download alerts during the meeting, then return to the parked group.",
+        "Choose distracting windows to park in a Before Call group. Recognized meeting apps start unchecked, so your call stays in view. Check the selection before you start. Screenshot and download alerts stay quiet during the meeting, then return to the parked group.",
       ],
       [
         "Control playback",
@@ -244,8 +296,16 @@ export const collection: Group[] = [
     path: "Focus or Cues  /  Ctrl + Alt + C",
     items: [
       [
-        "Focus timer",
-        "Start a 5, 15, 25 or 45 minute session or enter a duration in search. Watch the countdown in the notch, pause, continue or cancel. Set a parked project to return to when time runs out.",
+        "Name your timer",
+        "Start from the clock in Workspaces or open Focus. Pick 5, 15, 25 or 45 minutes or enter your own length, and give the session a label. Watch the countdown in the notch, then pause, continue or cancel.",
+      ],
+      [
+        "Need five more minutes?",
+        "Pause, resume or extend a session. Undo an accidental stop. If you miss the finish alert, reopen Focus to return to your project or add five minutes.",
+      ],
+      [
+        "Reminder or countdown?",
+        "Use a workspace reminder for a specific time. Use Focus for a countdown you can pause. Either one can lead back to a parked project, and Midstep never switches windows on its own.",
       ],
       [
         "Context cues",
@@ -265,12 +325,20 @@ export const collection: Group[] = [
     path: "Search  /  Ctrl + Alt + K",
     items: [
       [
+        "Relevant now",
+        "Open Command Studio with an empty search to see what needs attention, such as an agent question or a workspace to resume. Use ↑ and ↓ to choose, then Enter to act.",
+      ],
+      [
         "Quick jump",
         "Find an open window, resume a workspace or look up a saved project, Shelf item, cue or agent. Start timers and create cues from the same keyboard-driven search.",
       ],
       [
         "Calculate and convert",
         "Try “18% of 3500”, “1440px to rem” or “72 f to c”. Convert lengths, storage units, temperatures and CSS values. Press Enter to copy the answer.",
+      ],
+      [
+        "Find a server from search",
+        "Type ports, localhost or a port number like 3000. Enter opens Dev, even if its tab is hidden. Back returns to your search. Type 3000 + 500 instead and you’ll get 3,500.",
       ],
       [
         "Check world time",
@@ -303,7 +371,7 @@ export const collection: Group[] = [
       ],
       [
         "Return to a line in VS Code",
-        "Run Copy working position in the optional VS Code extension. Look under Midstep or, in earlier versions, Pause. Paste the path, line and column into Attach and press Enter. Click the filename on the workspace to jump back.",
+        "Run Copy working position in the optional VS Code extension. Look under Midstep. Paste the path, line and column into Attach and press Enter. Click the filename on the workspace to jump back.",
       ],
       [
         "Find and edit saved work",
@@ -319,6 +387,10 @@ export const collection: Group[] = [
         "recovery",
       ],
       [
+        "Save a reference, keep the file",
+        "Saved items and sessions remember file locations. Save important images and generated files to a permanent folder before attaching them. If you move a file, use Locate to reconnect it.",
+      ],
+      [
         "Control session snapshots",
         "Save snapshot captures app names and paths, parked projects, notes and saved locations on this PC. Midstep keeps up to five snapshots and omits window titles. In Settings → Behavior, switch off automatic snapshots or choose whether to include Shelf locations. Shelf starts off for new users.",
       ],
@@ -329,19 +401,39 @@ export const collection: Group[] = [
     name: "Developer tools",
     icon: CodeXml,
     heading: "Know when a job needs you.",
-    path: "Settings → Agents  /  Command Studio → Dev Ports",
+    path: "Settings → Agents  /  Dev, optional  /  Command Studio",
     items: [
+      [
+        "One Dev view",
+        "See agent activity, builds and local servers grouped by project. Needs you brings waiting requests to the top. Turn on Dev tab in notch in Settings → Behavior, then press 6 with the notch open.",
+      ],
+      [
+        "Connect your coding tools",
+        "In Settings → Agents, choose Connect beside Antigravity App, Claude Code (local sessions), Codex or Gemini CLI, then Allow alerts. There are no config files to edit. Codex may ask you to approve the hooks inside Codex, and a new session may be needed before the first alert.",
+      ],
+      [
+        "Know when to come back",
+        "Questions and permission requests get your attention when the tool reports them. Finished appears for the main task, so each subagent doesn’t interrupt you. Antigravity also posts a separate notice when a plan is ready for review. Midstep listens for local activity events, not your conversation.",
+      ],
+      [
+        "Return to the app",
+        "Midstep never answers for you. Follow the project name in the notch or in Dev, and Return brings the matching app window forward so you can see what you’re approving. If several windows match, choose one, then pick the chat inside the app.",
+      ],
+      [
+        "Connected, detected or off",
+        "Detection alone doesn’t turn on alerts. Connected appears once Midstep receives an event. Disconnect removes only what Midstep added and leaves your own edits alone. Build scripts and connection details live under Advanced.",
+      ],
       [
         "Follow a running job",
         "Pick a process by name or PID while parking a project. Midstep alerts you when it exits so you can check the result. An exit alone doesn’t indicate success.",
       ],
       [
-        "Coding agent alerts",
-        "Connect Antigravity App in one click with an isolated read-only local plugin (prompts and replies are never read or stored), or wire Claude Code, Codex CLI, Gemini CLI or PowerShell builds in Settings. Catch waiting questions, posted plans and brief completion alerts while subagents stay silent, test local pipe transport, and return to the verified window or pick when multiple windows are open.",
+        "Know what’s on a port",
+        "Find local development servers by port, process or runtime. Check the process before opening a local site and see when one process owns several ports. System entries stay tucked away until you ask for them.",
       ],
       [
-        "Dev Ports",
-        "Find local development servers by port, process or runtime. Show or hide system entries, open a local URL, copy it or stop a development server.",
+        "Stop the right process",
+        "Review the process and its other ports before confirming Stop. Midstep checks the process again before acting. Stopping a process can close more than one server.",
       ],
     ],
   },
@@ -362,7 +454,7 @@ export const collection: Group[] = [
       ],
       [
         "Navigate by keyboard",
-        "With the panel open, press 1–5 for those five sections, Ctrl + Tab to cycle forward or Ctrl + Shift + Tab to go back. Press / to search. These shortcuts pause while you type in a field. In menus, use arrows, Enter and Esc.",
+        "With the panel open, press 1–5 for the five everyday sections, or 6 for Dev when it’s on. Ctrl + Tab cycles forward and Ctrl + Shift + Tab goes back. Press / to search. These shortcuts pause while you type in a field. In menus, use arrows, Enter and Esc.",
       ],
       [
         "Notch or Island",
@@ -373,7 +465,15 @@ export const collection: Group[] = [
         "Choose hover or click only. Choose Glide or reduced motion, hide Midstep in fullscreen and start it with Windows. Hover or focus an icon to see its hint in the header.",
       ],
       [
-        "Set your shortcuts",
+        "Choose your notch sections",
+        "Enable the optional sixth Dev destination, or keep the five everyday tools. Switch off Shake while dragging to open Catch in Settings → Behavior if you prefer dropping at the top.",
+      ],
+      [
+        "Undo a new look",
+        "Try another theme, accent or notch size. Use Undo to go back to the previous appearance.",
+      ],
+      [
+        "Customize global shortcuts",
         "Choose letters for Pause, Review, Parked workspaces and Bring back all. The shortcut grid checks conflicts and keeps the fixed commands available.",
       ],
       [
@@ -383,6 +483,10 @@ export const collection: Group[] = [
       [
         "Local tool packs",
         "Install the optional qpdf PDF Pack or FFmpeg Media Pack from Tools. Follow progress while using other panes. File processing happens locally.",
+      ],
+      [
+        "Repair startup and check for updates",
+        "If Windows points to a missing or different build, review the startup entry in Behavior. Repair it or remove it. In System, copy the build details or check for updates.",
       ],
     ],
   },
