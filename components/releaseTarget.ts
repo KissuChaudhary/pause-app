@@ -7,7 +7,7 @@ export const version = "0.1.0";
 export const file = `${product}-${version}-Setup.exe`;
 export const size = "73 MB";
 export const sha256 =
-  "D893A0C78E666C4001CE4C3E624C4A07BFE75027F0641C53AD132B3683AC9887";
+  "072F222E435AD61F2AA3A3CE1A6285A98715B67DF3A4DF90A16195812AA58CD6";
 
 export const download = review
   ? `/review-downloads/${file}`
