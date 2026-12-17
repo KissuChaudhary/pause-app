@@ -185,7 +185,7 @@ test("FAQ explains the free Windows release and the browser demo remains availab
   );
   assert.match(
     install.textContent!,
-    /F491DA92B4AEB0294C25DB50A1A5785774095535AB041F59CFC4FC5E96FC45DD/,
+    /5815DE5D60F9202318DE5042A18B7CCC874542D14F438CF0F8BB45AA3D3F4449/,
   );
   assert.match(install.textContent!, /doesn’t certify/);
   assert.doesNotMatch(install.textContent!, /turn off|disable/i);
@@ -199,7 +199,7 @@ test("all download actions link directly to the same public Windows release", ()
   for (const Page of [Home, UpdatesPage]) {
     const { container, unmount } = render(<Page />);
     const filename = "Midstep-0.1.0-Setup.exe";
-    const releases = "https://github.com/KissuChaudhary/pause-app/releases";
+    const releases = "https://github.com/KissuChaudhary/midstep-app-release/releases";
     const downloads = screen.getAllByRole("link", {
       name: /Download Midstep installer free for Windows 11 x64 \(unsigned EXE, 73 MB\)/,
     });

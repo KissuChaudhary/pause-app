@@ -25,7 +25,7 @@ One Next.js application serves the homepage and feature directory through OpenNe
 - Confirm the homepage, /features and /whats-new, in-app navigation, the six demos, social card and GitHub downloads on the deployed Worker. Keep `NEXT_PUBLIC_MIDSTEP_REVIEW` unset.
 - The site origin defaults to `https://midstep.app`. Keep the release notes and social preview consistent with that domain.
 
-The one public download is the Midstep installer on [GitHub Releases](https://github.com/KissuChaudhary/pause-app/releases/latest). The site offers no ZIP and never links GitHub’s generated source archives. For a new release, verify the installer against its SHA-256, then update `components/releaseTarget.ts` (version, size, digest), which feeds every CTA, the installation FAQ and the tests.
+The one public download is the Midstep installer on [GitHub Releases](https://github.com/KissuChaudhary/midstep-app-release/releases/latest). The site offers no ZIP and never links GitHub’s generated source archives. For a new release, verify the installer against its SHA-256, then update `components/releaseTarget.ts` (version, size, digest), which feeds every CTA, the installation FAQ and the tests.
 
 ## Product walkthrough
 

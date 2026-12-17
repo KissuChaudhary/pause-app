@@ -7,8 +7,8 @@ export const version = "0.1.0";
 export const file = `${product}-${version}-Setup.exe`;
 export const size = "73 MB";
 export const sha256 =
-  "F491DA92B4AEB0294C25DB50A1A5785774095535AB041F59CFC4FC5E96FC45DD";
+  "5815DE5D60F9202318DE5042A18B7CCC874542D14F438CF0F8BB45AA3D3F4449";
 
 export const download = review
   ? `/review-downloads/${file}`
-  : `https://github.com/KissuChaudhary/pause-app/releases/download/v${version}/${file}`;
+  : `https://github.com/KissuChaudhary/midstep-app-release/releases/download/v${version}/${file}`;
