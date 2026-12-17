@@ -91,9 +91,6 @@
 .features .examples {
   margin-bottom: 0;
 }
-#files > .pair {
-  margin-top: 0;
-}
 .chapter,
 .wideStory {
   scroll-margin-top: clamp(20px, 5svh, 70px);
